@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScriptScape - Master Japanese Scripts</title>
+  
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6TFNQMZ60Q"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6TFNQMZ60Q');
+  </script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #faf7f2;
+      --bg-card: #ffffff;
+      --text-primary: #1a1a1a;
+      --text-secondary: #6b6b6b;
+      --accent-red: #c7302a;
+      --accent-gold: #d4af37;
+      --border-light: #e5e1da;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+    }
+
+    #root {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      width: 100%;
+    }
+
+    .header {
+      text-align: center;
+      padding: 40px 20px 30px;
+      border-bottom: 2px solid var(--border-light);
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      font-size: 2.5rem;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .tagline {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      border: 1px solid var(--border-light);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .character-display {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .character {
+      font-size: 8rem;
+      line-height: 1;
+      margin-bottom: 24px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .romanization {
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-family: 'Crimson Pro', serif;
+    }
+
+    .word-display {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .word-text {
+      font-size: 3.5rem;
+      line-height: 1.3;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--border-light);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+      transition: width 0.3s ease;
+      border-radius: 4px;
+    }
+
+    .progress-text {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .button {
+      display: block;
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Source Sans 3', sans-serif;
+      margin-bottom: 12px;
+    }
+
+    .button-primary {
+      background: var(--accent-red);
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: #a82721;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(199, 48, 42, 0.3);
+    }
+
+    .button-primary:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .button-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--border-light);
+    }
+
+    .button-secondary:hover {
+      border-color: var(--accent-red);
+      transform: translateY(-2px);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.2rem;
+      border: 2px solid var(--border-light);
+      border-radius: 12px;
+      font-family: 'Source Sans 3', sans-serif;
+      margin-bottom: 16px;
+      transition: border-color 0.2s ease;
+      text-align: center;
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent-red);
+    }
+
+    .mode-selector {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .mode-card {
+      padding: 20px;
+      border: 2px solid var(--border-light);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: var(--bg-card);
+    }
+
+    .mode-card:hover {
+      border-color: var(--accent-red);
+      transform: translateY(-2px);
+    }
+
+    .mode-card.selected {
+      border-color: var(--accent-red);
+      background: #fff5f5;
+    }
+
+    .mode-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-family: 'Crimson Pro', serif;
+    }
+
+    .mode-description {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .feedback {
+      padding: 12px 20px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .feedback.correct {
+      background: #d4f4dd;
+      color: #1e7b34;
+    }
+
+    .feedback.incorrect {
+      background: #ffd6d6;
+      color: #c7302a;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 20px;
+      background: var(--bg-primary);
+      border-radius: 12px;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-red);
+      font-family: 'Crimson Pro', serif;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 480px) {
+      .character {
+        font-size: 6rem;
+      }
+
+      .word-text {
+        font-size: 2.5rem;
+      }
+
+      .logo {
+        font-size: 2rem;
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.4s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content {
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 32px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+      text-align: center;
+      font-family: 'Crimson Pro', serif;
+    }
+
+    .feedback-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .feedback-button {
+      padding: 16px;
+      border: 2px solid var(--border-light);
+      border-radius: 12px;
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 1.1rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .feedback-button:hover {
+      border-color: var(--accent-red);
+      transform: translateY(-2px);
+    }
+
+    .feedback-emoji {
+      font-size: 1.5rem;
+    }
+
+    .modal-textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--border-light);
+      border-radius: 8px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.95rem;
+      resize: vertical;
+      min-height: 60px;
+      margin-top: 12px;
+    }
+
+    .modal-textarea:focus {
+      outline: none;
+      border-color: var(--accent-red);
+    }
+
+    .modal-skip {
+      text-align: center;
+      margin-top: 16px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .modal-skip:hover {
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // ============ DATA STRUCTURES ============
+
+    const HIRAGANA_DATA = {
+      id: "hiragana",
+      name: "Hiragana",
+      script_direction: "ltr",
+      characters: [
+        { id: "a", character: "あ", romanization: "a", type: "vowel" },
+        { id: "i", character: "い", romanization: "i", type: "vowel" },
+        { id: "u", character: "う", romanization: "u", type: "vowel" },
+        { id: "e", character: "え", romanization: "e", type: "vowel" },
+        { id: "o", character: "お", romanization: "o", type: "vowel" },
+        { id: "ka", character: "か", romanization: "ka", type: "consonant" },
+        { id: "ki", character: "き", romanization: "ki", type: "consonant" },
+        { id: "ku", character: "く", romanization: "ku", type: "consonant" },
+        { id: "ke", character: "け", romanization: "ke", type: "consonant" },
+        { id: "ko", character: "こ", romanization: "ko", type: "consonant" },
+        { id: "sa", character: "さ", romanization: "sa", type: "consonant" },
+        { id: "shi", character: "し", romanization: "shi", type: "consonant" },
+        { id: "su", character: "す", romanization: "su", type: "consonant" },
+        { id: "se", character: "せ", romanization: "se", type: "consonant" },
+        { id: "so", character: "そ", romanization: "so", type: "consonant" },
+        { id: "ta", character: "た", romanization: "ta", type: "consonant" },
+        { id: "chi", character: "ち", romanization: "chi", type: "consonant" },
+        { id: "tsu", character: "つ", romanization: "tsu", type: "consonant" },
+        { id: "te", character: "て", romanization: "te", type: "consonant" },
+        { id: "to", character: "と", romanization: "to", type: "consonant" },
+        { id: "na", character: "な", romanization: "na", type: "consonant" },
+        { id: "ni", character: "に", romanization: "ni", type: "consonant" },
+        { id: "nu", character: "ぬ", romanization: "nu", type: "consonant" },
+        { id: "ne", character: "ね", romanization: "ne", type: "consonant" },
+        { id: "no", character: "の", romanization: "no", type: "consonant" },
+        { id: "ha", character: "は", romanization: "ha", type: "consonant" },
+        { id: "hi", character: "ひ", romanization: "hi", type: "consonant" },
+        { id: "fu", character: "ふ", romanization: "fu", type: "consonant" },
+        { id: "he", character: "へ", romanization: "he", type: "consonant" },
+        { id: "ho", character: "ほ", romanization: "ho", type: "consonant" },
+        { id: "ma", character: "ま", romanization: "ma", type: "consonant" },
+        { id: "mi", character: "み", romanization: "mi", type: "consonant" },
+        { id: "mu", character: "む", romanization: "mu", type: "consonant" },
+        { id: "me", character: "め", romanization: "me", type: "consonant" },
+        { id: "mo", character: "も", romanization: "mo", type: "consonant" },
+        { id: "ya", character: "や", romanization: "ya", type: "consonant" },
+        { id: "yu", character: "ゆ", romanization: "yu", type: "consonant" },
+        { id: "yo", character: "よ", romanization: "yo", type: "consonant" },
+        { id: "ra", character: "ら", romanization: "ra", type: "consonant" },
+        { id: "ri", character: "り", romanization: "ri", type: "consonant" },
+        { id: "ru", character: "る", romanization: "ru", type: "consonant" },
+        { id: "re", character: "れ", romanization: "re", type: "consonant" },
+        { id: "ro", character: "ろ", romanization: "ro", type: "consonant" },
+        { id: "wa", character: "わ", romanization: "wa", type: "consonant" },
+        { id: "wo", character: "を", romanization: "wo", type: "consonant" },
+        { id: "n", character: "ん", romanization: "n", type: "consonant" },
+        // Dakuten (゛)
+        { id: "ga", character: "が", romanization: "ga", type: "consonant" },
+        { id: "gi", character: "ぎ", romanization: "gi", type: "consonant" },
+        { id: "gu", character: "ぐ", romanization: "gu", type: "consonant" },
+        { id: "ge", character: "げ", romanization: "ge", type: "consonant" },
+        { id: "go", character: "ご", romanization: "go", type: "consonant" },
+        { id: "za", character: "ざ", romanization: "za", type: "consonant" },
+        { id: "ji", character: "じ", romanization: "ji", type: "consonant" },
+        { id: "zu", character: "ず", romanization: "zu", type: "consonant" },
+        { id: "ze", character: "ぜ", romanization: "ze", type: "consonant" },
+        { id: "zo", character: "ぞ", romanization: "zo", type: "consonant" },
+        { id: "da", character: "だ", romanization: "da", type: "consonant" },
+        { id: "dji", character: "ぢ", romanization: "dji", type: "consonant" },
+        { id: "dzu", character: "づ", romanization: "dzu", type: "consonant" },
+        { id: "de", character: "で", romanization: "de", type: "consonant" },
+        { id: "do", character: "ど", romanization: "do", type: "consonant" },
+        { id: "ba", character: "ば", romanization: "ba", type: "consonant" },
+        { id: "bi", character: "び", romanization: "bi", type: "consonant" },
+        { id: "bu", character: "ぶ", romanization: "bu", type: "consonant" },
+        { id: "be", character: "べ", romanization: "be", type: "consonant" },
+        { id: "bo", character: "ぼ", romanization: "bo", type: "consonant" },
+        // Handakuten (゜)
+        { id: "pa", character: "ぱ", romanization: "pa", type: "consonant" },
+        { id: "pi", character: "ぴ", romanization: "pi", type: "consonant" },
+        { id: "pu", character: "ぷ", romanization: "pu", type: "consonant" },
+        { id: "pe", character: "ぺ", romanization: "pe", type: "consonant" },
+        { id: "po", character: "ぽ", romanization: "po", type: "consonant" }
+      ],
+      words: [
+        { id: "w1", text: "あい", romanization: "ai", meaning: "love", kanji: "愛", contains_char_ids: ["a", "i"] },
+        { id: "w2", text: "いえ", romanization: "ie", meaning: "house", kanji: "家", contains_char_ids: ["i", "e"] },
+        { id: "w3", text: "うえ", romanization: "ue", meaning: "above", kanji: "上", contains_char_ids: ["u", "e"] },
+        { id: "w4", text: "おと", romanization: "oto", meaning: "sound", kanji: "音", contains_char_ids: ["o", "to"] },
+        { id: "w5", text: "かお", romanization: "kao", meaning: "face", kanji: "顔", contains_char_ids: ["ka", "o"] },
+        { id: "w6", text: "き", romanization: "ki", meaning: "tree", kanji: "木", contains_char_ids: ["ki"] },
+        { id: "w7", text: "くち", romanization: "kuchi", meaning: "mouth", kanji: "口", contains_char_ids: ["ku", "chi"] },
+        { id: "w8", text: "こえ", romanization: "koe", meaning: "voice", kanji: "声", contains_char_ids: ["ko", "e"] },
+        { id: "w9", text: "さけ", romanization: "sake", meaning: "alcohol", kanji: "酒", contains_char_ids: ["sa", "ke"] },
+        { id: "w10", text: "した", romanization: "shita", meaning: "tongue/below", kanji: "舌/下", contains_char_ids: ["shi", "ta"] },
+        { id: "w11", text: "すし", romanization: "sushi", meaning: "sushi", kanji: "寿司", contains_char_ids: ["su", "shi"] },
+        { id: "w12", text: "そら", romanization: "sora", meaning: "sky", kanji: "空", contains_char_ids: ["so", "ra"] },
+        { id: "w13", text: "たね", romanization: "tane", meaning: "seed", kanji: "種", contains_char_ids: ["ta", "ne"] },
+        { id: "w14", text: "ちち", romanization: "chichi", meaning: "father", kanji: "父", contains_char_ids: ["chi", "chi"] },
+        { id: "w15", text: "つき", romanization: "tsuki", meaning: "moon", kanji: "月", contains_char_ids: ["tsu", "ki"] },
+        { id: "w16", text: "て", romanization: "te", meaning: "hand", kanji: "手", contains_char_ids: ["te"] },
+        { id: "w17", text: "とり", romanization: "tori", meaning: "bird", kanji: "鳥", contains_char_ids: ["to", "ri"] },
+        { id: "w18", text: "なつ", romanization: "natsu", meaning: "summer", kanji: "夏", contains_char_ids: ["na", "tsu"] },
+        { id: "w19", text: "にく", romanization: "niku", meaning: "meat", kanji: "肉", contains_char_ids: ["ni", "ku"] },
+        { id: "w20", text: "ぬの", romanization: "nuno", meaning: "cloth", kanji: "布", contains_char_ids: ["nu", "no"] },
+        { id: "w21", text: "ねこ", romanization: "neko", meaning: "cat", kanji: "猫", contains_char_ids: ["ne", "ko"] },
+        { id: "w22", text: "のむ", romanization: "nomu", meaning: "drink", kanji: "飲む", contains_char_ids: ["no", "mu"] },
+        { id: "w23", text: "はな", romanization: "hana", meaning: "flower/nose", kanji: "花/鼻", contains_char_ids: ["ha", "na"] },
+        { id: "w24", text: "ひと", romanization: "hito", meaning: "person", kanji: "人", contains_char_ids: ["hi", "to"] },
+        { id: "w25", text: "ふね", romanization: "fune", meaning: "boat", kanji: "船", contains_char_ids: ["fu", "ne"] },
+        { id: "w26", text: "ほし", romanization: "hoshi", meaning: "star", kanji: "星", contains_char_ids: ["ho", "shi"] },
+        { id: "w27", text: "まち", romanization: "machi", meaning: "town", kanji: "町", contains_char_ids: ["ma", "chi"] },
+        { id: "w28", text: "みち", romanization: "michi", meaning: "road", kanji: "道", contains_char_ids: ["mi", "chi"] },
+        { id: "w29", text: "むし", romanization: "mushi", meaning: "insect", kanji: "虫", contains_char_ids: ["mu", "shi"] },
+        { id: "w30", text: "め", romanization: "me", meaning: "eye", kanji: "目", contains_char_ids: ["me"] },
+        { id: "w31", text: "もり", romanization: "mori", meaning: "forest", kanji: "森", contains_char_ids: ["mo", "ri"] },
+        { id: "w32", text: "やま", romanization: "yama", meaning: "mountain", kanji: "山", contains_char_ids: ["ya", "ma"] },
+        { id: "w33", text: "ゆき", romanization: "yuki", meaning: "snow", kanji: "雪", contains_char_ids: ["yu", "ki"] },
+        { id: "w34", text: "よる", romanization: "yoru", meaning: "night", kanji: "夜", contains_char_ids: ["yo", "ru"] },
+        { id: "w35", text: "らく", romanization: "raku", meaning: "easy", kanji: "楽", contains_char_ids: ["ra", "ku"] },
+        { id: "w36", text: "りく", romanization: "riku", meaning: "land", kanji: "陸", contains_char_ids: ["ri", "ku"] },
+        { id: "w37", text: "るす", romanization: "rusu", meaning: "absence", kanji: "留守", contains_char_ids: ["ru", "su"] },
+        { id: "w38", text: "れい", romanization: "rei", meaning: "zero/example", kanji: "零/例", contains_char_ids: ["re", "i"] },
+        { id: "w39", text: "ろく", romanization: "roku", meaning: "six", kanji: "六", contains_char_ids: ["ro", "ku"] },
+        { id: "w40", text: "わに", romanization: "wani", meaning: "crocodile", kanji: "鰐", contains_char_ids: ["wa", "ni"] },
+        { id: "w41", text: "みず", romanization: "mizu", meaning: "water", kanji: "水", contains_char_ids: ["mi", "zu"] },
+        { id: "w42", text: "かぜ", romanization: "kaze", meaning: "wind", kanji: "風", contains_char_ids: ["ka", "ze"] },
+        { id: "w43", text: "ひ", romanization: "hi", meaning: "fire/sun", kanji: "火/日", contains_char_ids: ["hi"] },
+        { id: "w44", text: "つち", romanization: "tsuchi", meaning: "earth/soil", kanji: "土", contains_char_ids: ["tsu", "chi"] },
+        { id: "w45", text: "ひる", romanization: "hiru", meaning: "noon", kanji: "昼", contains_char_ids: ["hi", "ru"] },
+        { id: "w46", text: "あさ", romanization: "asa", meaning: "morning", kanji: "朝", contains_char_ids: ["a", "sa"] },
+        { id: "w47", text: "いぬ", romanization: "inu", meaning: "dog", kanji: "犬", contains_char_ids: ["i", "nu"] },
+        { id: "w48", text: "うし", romanization: "ushi", meaning: "cow", kanji: "牛", contains_char_ids: ["u", "shi"] },
+        { id: "w49", text: "うま", romanization: "uma", meaning: "horse", kanji: "馬", contains_char_ids: ["u", "ma"] },
+        { id: "w50", text: "とら", romanization: "tora", meaning: "tiger", kanji: "虎", contains_char_ids: ["to", "ra"] },
+        { id: "w51", text: "がく", romanization: "gaku", meaning: "study", kanji: "学", contains_char_ids: ["ga", "ku"] },
+        { id: "w52", text: "ぎん", romanization: "gin", meaning: "silver", kanji: "銀", contains_char_ids: ["gi", "n"] },
+        { id: "w53", text: "ぐん", romanization: "gun", meaning: "army", kanji: "軍", contains_char_ids: ["gu", "n"] },
+        { id: "w54", text: "げん", romanization: "gen", meaning: "origin", kanji: "元", contains_char_ids: ["ge", "n"] },
+        { id: "w55", text: "ごご", romanization: "gogo", meaning: "afternoon", kanji: "午後", contains_char_ids: ["go", "go"] },
+        { id: "w56", text: "ざん", romanization: "zan", meaning: "mountain", kanji: "山", contains_char_ids: ["za", "n"] },
+        { id: "w57", text: "じかん", romanization: "jikan", meaning: "time", kanji: "時間", contains_char_ids: ["ji", "ka", "n"] },
+        { id: "w58", text: "ずっと", romanization: "zutto", meaning: "always", kanji: null, contains_char_ids: ["zu", "tsu", "to"] },
+        { id: "w59", text: "ぜん", romanization: "zen", meaning: "all", kanji: "全", contains_char_ids: ["ze", "n"] },
+        { id: "w60", text: "ぞう", romanization: "zou", meaning: "elephant", kanji: "象", contains_char_ids: ["zo", "u"] },
+        { id: "w61", text: "だれ", romanization: "dare", meaning: "who", kanji: "誰", contains_char_ids: ["da", "re"] },
+        { id: "w62", text: "でんき", romanization: "denki", meaning: "electricity", kanji: "電気", contains_char_ids: ["de", "n", "ki"] },
+        { id: "w63", text: "どこ", romanization: "doko", meaning: "where", kanji: null, contains_char_ids: ["do", "ko"] },
+        { id: "w64", text: "ばん", romanization: "ban", meaning: "evening", kanji: "晩", contains_char_ids: ["ba", "n"] },
+        { id: "w65", text: "びん", romanization: "bin", meaning: "bottle", kanji: "瓶", contains_char_ids: ["bi", "n"] },
+        { id: "w66", text: "ぶた", romanization: "buta", meaning: "pig", kanji: "豚", contains_char_ids: ["bu", "ta"] },
+        { id: "w67", text: "べんり", romanization: "benri", meaning: "convenient", kanji: "便利", contains_char_ids: ["be", "n", "ri"] },
+        { id: "w68", text: "ぼく", romanization: "boku", meaning: "I (male)", kanji: "僕", contains_char_ids: ["bo", "ku"] },
+        { id: "w69", text: "ぱん", romanization: "pan", meaning: "bread", kanji: null, contains_char_ids: ["pa", "n"] },
+        { id: "w70", text: "ぴんく", romanization: "pinku", meaning: "pink", kanji: null, contains_char_ids: ["pi", "n", "ku"] },
+        { id: "w71", text: "あめ", romanization: "ame", meaning: "rain/candy", kanji: "雨/飴", contains_char_ids: ["a", "me"] },
+        { id: "w72", text: "いま", romanization: "ima", meaning: "now", kanji: "今", contains_char_ids: ["i", "ma"] },
+        { id: "w73", text: "うみ", romanization: "umi", meaning: "sea", kanji: "海", contains_char_ids: ["u", "mi"] },
+        { id: "w74", text: "えき", romanization: "eki", meaning: "station", kanji: "駅", contains_char_ids: ["e", "ki"] },
+        { id: "w75", text: "おかね", romanization: "okane", meaning: "money", kanji: "お金", contains_char_ids: ["o", "ka", "ne"] },
+        { id: "w76", text: "かみ", romanization: "kami", meaning: "paper/hair/god", kanji: "紙/髪/神", contains_char_ids: ["ka", "mi"] },
+        { id: "w77", text: "きもの", romanization: "kimono", meaning: "kimono/clothes", kanji: "着物", contains_char_ids: ["ki", "mo", "no"] },
+        { id: "w78", text: "くに", romanization: "kuni", meaning: "country", kanji: "国", contains_char_ids: ["ku", "ni"] },
+        { id: "w79", text: "けさ", romanization: "kesa", meaning: "this morning", kanji: "今朝", contains_char_ids: ["ke", "sa"] },
+        { id: "w80", text: "こども", romanization: "kodomo", meaning: "child", kanji: "子供", contains_char_ids: ["ko", "do", "mo"] },
+        { id: "w81", text: "さかな", romanization: "sakana", meaning: "fish", kanji: "魚", contains_char_ids: ["sa", "ka", "na"] },
+        { id: "w82", text: "しお", romanization: "shio", meaning: "salt", kanji: "塩", contains_char_ids: ["shi", "o"] },
+        { id: "w83", text: "すぐ", romanization: "sugu", meaning: "immediately", kanji: null, contains_char_ids: ["su", "gu"] },
+        { id: "w84", text: "せかい", romanization: "sekai", meaning: "world", kanji: "世界", contains_char_ids: ["se", "ka", "i"] },
+        { id: "w85", text: "そと", romanization: "soto", meaning: "outside", kanji: "外", contains_char_ids: ["so", "to"] },
+        { id: "w86", text: "たかい", romanization: "takai", meaning: "expensive/tall", kanji: "高い", contains_char_ids: ["ta", "ka", "i"] },
+        { id: "w87", text: "ちず", romanization: "chizu", meaning: "map", kanji: "地図", contains_char_ids: ["chi", "zu"] },
+        { id: "w88", text: "つくえ", romanization: "tsukue", meaning: "desk", kanji: "机", contains_char_ids: ["tsu", "ku", "e"] },
+        { id: "w89", text: "てがみ", romanization: "tegami", meaning: "letter", kanji: "手紙", contains_char_ids: ["te", "ga", "mi"] },
+        { id: "w90", text: "とき", romanization: "toki", meaning: "time", kanji: "時", contains_char_ids: ["to", "ki"] },
+        { id: "w91", text: "なまえ", romanization: "namae", meaning: "name", kanji: "名前", contains_char_ids: ["na", "ma", "e"] },
+        { id: "w92", text: "にわ", romanization: "niwa", meaning: "garden", kanji: "庭", contains_char_ids: ["ni", "wa"] },
+        { id: "w93", text: "ねる", romanization: "neru", meaning: "to sleep", kanji: "寝る", contains_char_ids: ["ne", "ru"] },
+        { id: "w94", text: "のる", romanization: "noru", meaning: "to ride", kanji: "乗る", contains_char_ids: ["no", "ru"] },
+        { id: "w95", text: "はし", romanization: "hashi", meaning: "bridge/chopsticks", kanji: "橋/箸", contains_char_ids: ["ha", "shi"] },
+        { id: "w96", text: "ひま", romanization: "hima", meaning: "free time", kanji: "暇", contains_char_ids: ["hi", "ma"] },
+        { id: "w97", text: "ふゆ", romanization: "fuyu", meaning: "winter", kanji: "冬", contains_char_ids: ["fu", "yu"] },
+        { id: "w98", text: "へや", romanization: "heya", meaning: "room", kanji: "部屋", contains_char_ids: ["he", "ya"] },
+        { id: "w99", text: "ほん", romanization: "hon", meaning: "book", kanji: "本", contains_char_ids: ["ho", "n"] },
+        { id: "w100", text: "まど", romanization: "mado", meaning: "window", kanji: "窓", contains_char_ids: ["ma", "do"] }
+      ],
+      phrases: [
+        { id: "p1", text: "おはよう", romanization: "ohayou", meaning: "good morning", contains_char_ids: ["o", "ha", "yo", "u"] },
+        { id: "p2", text: "こんにちは", romanization: "konnichiwa", meaning: "hello", contains_char_ids: ["ko", "n", "ni", "chi", "ha"] },
+        { id: "p3", text: "ありがとう", romanization: "arigatou", meaning: "thank you", contains_char_ids: ["a", "ri", "ga", "to", "u"] },
+        { id: "p4", text: "さようなら", romanization: "sayounara", meaning: "goodbye", contains_char_ids: ["sa", "yo", "u", "na", "ra"] },
+        { id: "p5", text: "すみません", romanization: "sumimasen", meaning: "excuse me", contains_char_ids: ["su", "mi", "ma", "se", "n"] },
+        { id: "p6", text: "おやすみ", romanization: "oyasumi", meaning: "good night", contains_char_ids: ["o", "ya", "su", "mi"] },
+        { id: "p7", text: "いただきます", romanization: "itadakimasu", meaning: "let's eat", contains_char_ids: ["i", "ta", "da", "ki", "ma", "su"] },
+        { id: "p8", text: "ごちそうさま", romanization: "gochisousama", meaning: "thank you for the meal", contains_char_ids: ["go", "chi", "so", "u", "sa", "ma"] },
+        { id: "p9", text: "はじめまして", romanization: "hajimemashite", meaning: "nice to meet you", contains_char_ids: ["ha", "ji", "me", "ma", "shi", "te"] },
+        { id: "p10", text: "おねがいします", romanization: "onegaishimasu", meaning: "please", contains_char_ids: ["o", "ne", "ga", "i", "shi", "ma", "su"] },
+        { id: "p11", text: "がんばって", romanization: "ganbatte", meaning: "do your best", contains_char_ids: ["ga", "n", "ba", "tsu", "te"] },
+        { id: "p12", text: "だいじょうぶ", romanization: "daijoubu", meaning: "it's okay", contains_char_ids: ["da", "i", "jo", "u", "bu"] },
+        { id: "p13", text: "ごめんなさい", romanization: "gomennasai", meaning: "I'm sorry", contains_char_ids: ["go", "me", "n", "na", "sa", "i"] },
+        { id: "p14", text: "どうぞ", romanization: "douzo", meaning: "please (offering)", contains_char_ids: ["do", "u", "zo"] },
+        { id: "p15", text: "ばいばい", romanization: "baibai", meaning: "bye bye", contains_char_ids: ["ba", "i", "ba", "i"] },
+        { id: "p16", text: "わかりました", romanization: "wakarimashita", meaning: "I understood", contains_char_ids: ["wa", "ka", "ri", "ma", "shi", "ta"] },
+        { id: "p17", text: "どういたしまして", romanization: "douitashimashite", meaning: "you're welcome", contains_char_ids: ["do", "u", "i", "ta", "shi", "ma", "shi", "te"] },
+        { id: "p18", text: "いただきます", romanization: "itadakimasu", meaning: "let's eat (before meal)", contains_char_ids: ["i", "ta", "da", "ki", "ma", "su"] },
+        { id: "p19", text: "ごちそうさま", romanization: "gochisousama", meaning: "thank you for the meal", contains_char_ids: ["go", "chi", "so", "u", "sa", "ma"] },
+        { id: "p20", text: "いってきます", romanization: "ittekimasu", meaning: "I'm leaving", contains_char_ids: ["i", "tsu", "te", "ki", "ma", "su"] },
+        { id: "p21", text: "いってらっしゃい", romanization: "itterasshai", meaning: "go and come back", contains_char_ids: ["i", "tsu", "te", "ra", "sshi", "ya", "i"] },
+        { id: "p22", text: "ただいま", romanization: "tadaima", meaning: "I'm home", contains_char_ids: ["ta", "da", "i", "ma"] },
+        { id: "p23", text: "おかえり", romanization: "okaeri", meaning: "welcome home", contains_char_ids: ["o", "ka", "e", "ri"] },
+        { id: "p24", text: "おめでとう", romanization: "omedetou", meaning: "congratulations", contains_char_ids: ["o", "me", "de", "to", "u"] },
+        { id: "p25", text: "よろしく", romanization: "yoroshiku", meaning: "nice to meet you (casual)", contains_char_ids: ["yo", "ro", "shi", "ku"] },
+        { id: "p26", text: "どうも", romanization: "doumo", meaning: "thanks (casual)", contains_char_ids: ["do", "u", "mo"] },
+        { id: "p27", text: "ちょっと", romanization: "chotto", meaning: "a little/wait", contains_char_ids: ["cho", "tsu", "to"] },
+        { id: "p28", text: "まってください", romanization: "mattekudasai", meaning: "please wait", contains_char_ids: ["ma", "tsu", "te", "ku", "da", "sa", "i"] },
+        { id: "p29", text: "わかりません", romanization: "wakarimasen", meaning: "I don't understand", contains_char_ids: ["wa", "ka", "ri", "ma", "se", "n"] },
+        { id: "p30", text: "もういちど", romanization: "mouichido", meaning: "one more time", contains_char_ids: ["mo", "u", "i", "chi", "do"] },
+        { id: "p31", text: "ゆっくり", romanization: "yukkuri", meaning: "slowly", contains_char_ids: ["yu", "kku", "ri"] },
+        { id: "p32", text: "だいすき", romanization: "daisuki", meaning: "I love it", contains_char_ids: ["da", "i", "su", "ki"] },
+        { id: "p33", text: "きれい", romanization: "kirei", meaning: "beautiful", contains_char_ids: ["ki", "re", "i"] },
+        { id: "p34", text: "おいしい", romanization: "oishii", meaning: "delicious", contains_char_ids: ["o", "i", "shi", "i"] },
+        { id: "p35", text: "かわいい", romanization: "kawaii", meaning: "cute", contains_char_ids: ["ka", "wa", "i", "i"] },
+        { id: "p36", text: "すごい", romanization: "sugoi", meaning: "amazing", contains_char_ids: ["su", "go", "i"] },
+        { id: "p37", text: "たのしい", romanization: "tanoshii", meaning: "fun", contains_char_ids: ["ta", "no", "shi", "i"] },
+        { id: "p38", text: "むずかしい", romanization: "muzukashii", meaning: "difficult", contains_char_ids: ["mu", "zu", "ka", "shi", "i"] },
+        { id: "p39", text: "やさしい", romanization: "yasashii", meaning: "kind/easy", contains_char_ids: ["ya", "sa", "shi", "i"] },
+        { id: "p40", text: "あたらしい", romanization: "atarashii", meaning: "new", contains_char_ids: ["a", "ta", "ra", "shi", "i"] },
+        { id: "p41", text: "ふるい", romanization: "furui", meaning: "old", contains_char_ids: ["fu", "ru", "i"] },
+        { id: "p42", text: "おおきい", romanization: "ookii", meaning: "big", contains_char_ids: ["o", "o", "ki", "i"] },
+        { id: "p43", text: "ちいさい", romanization: "chiisai", meaning: "small", contains_char_ids: ["chi", "i", "sa", "i"] },
+        { id: "p44", text: "あつい", romanization: "atsui", meaning: "hot", contains_char_ids: ["a", "tsu", "i"] },
+        { id: "p45", text: "さむい", romanization: "samui", meaning: "cold", contains_char_ids: ["sa", "mu", "i"] },
+        { id: "p46", text: "いい", romanization: "ii", meaning: "good", contains_char_ids: ["i", "i"] },
+        { id: "p47", text: "わるい", romanization: "warui", meaning: "bad", contains_char_ids: ["wa", "ru", "i"] },
+        { id: "p48", text: "はやい", romanization: "hayai", meaning: "fast/early", contains_char_ids: ["ha", "ya", "i"] },
+        { id: "p49", text: "おそい", romanization: "osoi", meaning: "slow/late", contains_char_ids: ["o", "so", "i"] },
+        { id: "p50", text: "たかい", romanization: "takai", meaning: "expensive/tall", contains_char_ids: ["ta", "ka", "i"] },
+        { id: "p51", text: "やすい", romanization: "yasui", meaning: "cheap", contains_char_ids: ["ya", "su", "i"] },
+        { id: "p52", text: "ひろい", romanization: "hiroi", meaning: "spacious", contains_char_ids: ["hi", "ro", "i"] },
+        { id: "p53", text: "せまい", romanization: "semai", meaning: "narrow", contains_char_ids: ["se", "ma", "i"] },
+        { id: "p54", text: "あかるい", romanization: "akarui", meaning: "bright", contains_char_ids: ["a", "ka", "ru", "i"] },
+        { id: "p55", text: "くらい", romanization: "kurai", meaning: "dark", contains_char_ids: ["ku", "ra", "i"] },
+        { id: "p56", text: "ながい", romanization: "nagai", meaning: "long", contains_char_ids: ["na", "ga", "i"] },
+        { id: "p57", text: "みじかい", romanization: "mijikai", meaning: "short", contains_char_ids: ["mi", "ji", "ka", "i"] },
+        { id: "p58", text: "おもい", romanization: "omoi", meaning: "heavy", contains_char_ids: ["o", "mo", "i"] },
+        { id: "p59", text: "かるい", romanization: "karui", meaning: "light", contains_char_ids: ["ka", "ru", "i"] },
+        { id: "p60", text: "つよい", romanization: "tsuyoi", meaning: "strong", contains_char_ids: ["tsu", "yo", "i"] },
+        { id: "p61", text: "よわい", romanization: "yowai", meaning: "weak", contains_char_ids: ["yo", "wa", "i"] },
+        { id: "p62", text: "あぶない", romanization: "abunai", meaning: "dangerous", contains_char_ids: ["a", "bu", "na", "i"] },
+        { id: "p63", text: "あんぜん", romanization: "anzen", meaning: "safe", contains_char_ids: ["a", "n", "ze", "n"] },
+        { id: "p64", text: "げんき", romanization: "genki", meaning: "healthy/energetic", contains_char_ids: ["ge", "n", "ki"] },
+        { id: "p65", text: "しずか", romanization: "shizuka", meaning: "quiet", contains_char_ids: ["shi", "zu", "ka"] },
+        { id: "p66", text: "にぎやか", romanization: "nigiyaka", meaning: "lively", contains_char_ids: ["ni", "gi", "ya", "ka"] },
+        { id: "p67", text: "べんきょう", romanization: "benkyou", meaning: "study", contains_char_ids: ["be", "n", "kyo", "u"] },
+        { id: "p68", text: "しごと", romanization: "shigoto", meaning: "work/job", contains_char_ids: ["shi", "go", "to"] },
+        { id: "p69", text: "やすみ", romanization: "yasumi", meaning: "rest/holiday", contains_char_ids: ["ya", "su", "mi"] },
+        { id: "p70", text: "しゅくだい", romanization: "shukudai", meaning: "homework", contains_char_ids: ["shu", "ku", "da", "i"] },
+        { id: "p71", text: "せんせい", romanization: "sensei", meaning: "teacher", contains_char_ids: ["se", "n", "se", "i"] },
+        { id: "p72", text: "がくせい", romanization: "gakusei", meaning: "student", contains_char_ids: ["ga", "ku", "se", "i"] },
+        { id: "p73", text: "ともだち", romanization: "tomodachi", meaning: "friend", contains_char_ids: ["to", "mo", "da", "chi"] },
+        { id: "p74", text: "かぞく", romanization: "kazoku", meaning: "family", contains_char_ids: ["ka", "zo", "ku"] },
+        { id: "p75", text: "おとうさん", romanization: "otousan", meaning: "father", contains_char_ids: ["o", "to", "u", "sa", "n"] },
+        { id: "p76", text: "おかあさん", romanization: "okaasan", meaning: "mother", contains_char_ids: ["o", "ka", "a", "sa", "n"] },
+        { id: "p77", text: "おにいさん", romanization: "oniisan", meaning: "older brother", contains_char_ids: ["o", "ni", "i", "sa", "n"] },
+        { id: "p78", text: "おねえさん", romanization: "oneesan", meaning: "older sister", contains_char_ids: ["o", "ne", "e", "sa", "n"] },
+        { id: "p79", text: "おとうと", romanization: "otouto", meaning: "younger brother", contains_char_ids: ["o", "to", "u", "to"] },
+        { id: "p80", text: "いもうと", romanization: "imouto", meaning: "younger sister", contains_char_ids: ["i", "mo", "u", "to"] },
+        { id: "p81", text: "あさごはん", romanization: "asagohan", meaning: "breakfast", contains_char_ids: ["a", "sa", "go", "ha", "n"] },
+        { id: "p82", text: "ひるごはん", romanization: "hirugohan", meaning: "lunch", contains_char_ids: ["hi", "ru", "go", "ha", "n"] },
+        { id: "p83", text: "ばんごはん", romanization: "bangohan", meaning: "dinner", contains_char_ids: ["ba", "n", "go", "ha", "n"] },
+        { id: "p84", text: "のみもの", romanization: "nomimono", meaning: "drink", contains_char_ids: ["no", "mi", "mo", "no"] },
+        { id: "p85", text: "たべもの", romanization: "tabemono", meaning: "food", contains_char_ids: ["ta", "be", "mo", "no"] },
+        { id: "p86", text: "くだもの", romanization: "kudamono", meaning: "fruit", contains_char_ids: ["ku", "da", "mo", "no"] },
+        { id: "p87", text: "やさい", romanization: "yasai", meaning: "vegetable", contains_char_ids: ["ya", "sa", "i"] },
+        { id: "p88", text: "みせ", romanization: "mise", meaning: "store", contains_char_ids: ["mi", "se"] },
+        { id: "p89", text: "レストラン", romanization: "resutoran", meaning: "restaurant", contains_char_ids: ["re", "su", "to", "ra", "n"] },
+        { id: "p90", text: "びょういん", romanization: "byouin", meaning: "hospital", contains_char_ids: ["byo", "u", "i", "n"] },
+        { id: "p91", text: "がっこう", romanization: "gakkou", meaning: "school", contains_char_ids: ["ga", "kko", "u"] },
+        { id: "p92", text: "としょかん", romanization: "toshokan", meaning: "library", contains_char_ids: ["to", "sho", "ka", "n"] },
+        { id: "p93", text: "ぎんこう", romanization: "ginkou", meaning: "bank", contains_char_ids: ["gi", "n", "ko", "u"] },
+        { id: "p94", text: "ゆうびんきょく", romanization: "yuubinkyoku", meaning: "post office", contains_char_ids: ["yu", "u", "bi", "n", "kyo", "ku"] },
+        { id: "p95", text: "こうえん", romanization: "kouen", meaning: "park", contains_char_ids: ["ko", "u", "e", "n"] },
+        { id: "p96", text: "でんしゃ", romanization: "densha", meaning: "train", contains_char_ids: ["de", "n", "sha"] },
+        { id: "p97", text: "バス", romanization: "basu", meaning: "bus", contains_char_ids: ["ba", "su"] },
+        { id: "p98", text: "タクシー", romanization: "takushii", meaning: "taxi", contains_char_ids: ["ta", "ku", "shi", "i"] },
+        { id: "p99", text: "ひこうき", romanization: "hikouki", meaning: "airplane", contains_char_ids: ["hi", "ko", "u", "ki"] },
+        { id: "p100", text: "じてんしゃ", romanization: "jitensha", meaning: "bicycle", contains_char_ids: ["ji", "te", "n", "sha"] }
+      ]
+    };
+
+    // ============ FEEDBACK & ANALYTICS ============
+
+    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzwuaEdaqpT2NnmWdOcCp3763rwQhdI4pSrFcH8MnkehNbU6maKqEvjRDrdgbLptymd-g/exec';
+    const GA_MEASUREMENT_ID = 'G-6TFNQMZ60Q';
+
+    async function sendFeedback(eventType, rating, comment = '') {
+      const userState = JSON.parse(localStorage.getItem('scriptscape_state') || '{}');
+      
+      const payload = {
+        event: eventType,
+        rating: rating,
+        comment: comment,
+        mode: userState.mode || 'unknown',
+        userId: userState.userId || 'unknown',
+        sessionCount: userState.completed_sets_count || 0
+      };
+      
+      try {
+        await fetch(GOOGLE_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(payload)
+        });
+        console.log('Feedback sent:', eventType);
+      } catch (error) {
+        console.log('Feedback not sent:', error);
+        // Fail silently - don't block user experience
+      }
+    }
+
+    function trackEvent(eventName, params = {}) {
+      // Google Analytics 4 event tracking
+      if (typeof gtag !== 'undefined') {
+        gtag('event', eventName, params);
+      }
+      console.log('Event tracked:', eventName, params);
+    }
+
+    // ============ UTILITY FUNCTIONS ============
+
+    function seededRandom(seed) {
+      const x = Math.sin(seed++) * 10000;
+      return x - Math.floor(x);
+    }
+
+    function shuffleWithSeed(array, seed) {
+      const shuffled = [...array];
+      let currentSeed = seed;
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(seededRandom(currentSeed++) * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
+    function normalizeInput(str) {
+      return str.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function fuzzyMatch(userInput, correctAnswer) {
+      const normalized1 = normalizeInput(userInput);
+      const normalized2 = normalizeInput(correctAnswer);
+      
+      // Exact match
+      if (normalized1 === normalized2) {
+        return { isCorrect: true, isExact: true };
+      }
+      
+      // Calculate Levenshtein distance for typo tolerance
+      const maxLength = Math.max(normalized1.length, normalized2.length);
+      const distance = levenshteinDistance(normalized1, normalized2);
+      const similarity = 1 - (distance / maxLength);
+      
+      // Allow 1-2 character differences based on length
+      const tolerance = normalized2.length <= 4 ? 1 : 2;
+      
+      if (distance <= tolerance && similarity >= 0.7) {
+        return { isCorrect: true, isExact: false };
+      }
+      
+      return { isCorrect: false, isExact: false };
+    }
+
+    function levenshteinDistance(str1, str2) {
+      const matrix = [];
+      
+      for (let i = 0; i <= str2.length; i++) {
+        matrix[i] = [i];
+      }
+      
+      for (let j = 0; j <= str1.length; j++) {
+        matrix[0][j] = j;
+      }
+      
+      for (let i = 1; i <= str2.length; i++) {
+        for (let j = 1; j <= str1.length; j++) {
+          if (str2.charAt(i - 1) === str1.charAt(j - 1)) {
+            matrix[i][j] = matrix[i - 1][j - 1];
+          } else {
+            matrix[i][j] = Math.min(
+              matrix[i - 1][j - 1] + 1,
+              matrix[i][j - 1] + 1,
+              matrix[i - 1][j] + 1
+            );
+          }
+        }
+      }
+      
+      return matrix[str2.length][str1.length];
+    }
+
+    function selectAdaptiveItems(userState, languageData) {
+      // ONLY count characters that have been tested AND are weak
+      const weakCharIds = Object.keys(userState.character_confidence)
+        .filter(id => {
+          const conf = userState.character_confidence[id];
+          return conf.total > 0 && !conf.vivid; // Must be tested AND not mastered
+        });
+
+      let candidateItems = [
+        ...languageData.words.map(w => ({...w, itemType: 'word'})),
+        ...languageData.phrases.map(p => ({...p, itemType: 'phrase'}))
+      ];
+
+      // EXCLUDE already-seen items to prevent duplicates
+      candidateItems = candidateItems.filter(item => {
+        if (item.itemType === 'word') {
+          return !userState.seen_word_ids.includes(item.id);
+        } else {
+          return !userState.seen_phrase_ids.includes(item.id);
+        }
+      });
+
+      // If we've seen everything, reset the seen lists with extra randomization
+      if (candidateItems.length < 20) {
+        userState.seen_word_ids = [];
+        userState.seen_phrase_ids = [];
+        
+        // Add a reset counter to ensure different shuffles on each reset cycle
+        if (!userState.reset_count) {
+          userState.reset_count = 0;
+        }
+        userState.reset_count += 1;
+        
+        candidateItems = [
+          ...languageData.words.map(w => ({...w, itemType: 'word'})),
+          ...languageData.phrases.map(p => ({...p, itemType: 'phrase'}))
+        ];
+      }
+
+      // Score items based on weak character coverage
+      candidateItems = candidateItems.map(item => ({
+        ...item,
+        weakScore: item.contains_char_ids.filter(cid => weakCharIds.includes(cid)).length
+      }));
+
+      // Sort by weak score (prioritize items with weak characters)
+      candidateItems.sort((a, b) => b.weakScore - a.weakScore);
+
+      // Take top 40 candidates
+      let selected = candidateItems.slice(0, Math.min(40, candidateItems.length));
+      
+      // Shuffle using a DIFFERENT seed each time
+      // Combines: base seed + set count + reset count (for variety after seeing all items)
+      const resetMultiplier = (userState.reset_count || 0) * 1000;
+      const dynamicSeed = userState.session_seed + userState.completed_sets_count + resetMultiplier;
+      selected = shuffleWithSeed(selected, dynamicSeed);
+
+      // Return 20 items
+      return selected.slice(0, 20);
+    }
+
+    // ============ MAIN APP COMPONENT ============
+
+    function App() {
+      const [screen, setScreen] = useState('welcome'); // welcome, mode_select, reading, alphabet_test, completion
+      const [mode, setMode] = useState(null);
+      const [userState, setUserState] = useState(null);
+      const [currentItems, setCurrentItems] = useState([]);
+      const [currentIndex, setCurrentIndex] = useState(0);
+      const [testCharacters, setTestCharacters] = useState([]);
+      const [testIndex, setTestIndex] = useState(0);
+      const [userAnswer, setUserAnswer] = useState('');
+      const [feedback, setFeedback] = useState(null);
+      const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+      const [feedbackType, setFeedbackType] = useState(null);
+      const [feedbackComment, setFeedbackComment] = useState('');
+
+      // Initialize or load user state
+      useEffect(() => {
+        const saved = localStorage.getItem('scriptscape_state');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          setUserState(parsed);
+          setScreen('resume');
+        } else {
+          initializeUserState();
+        }
+      }, []);
+
+      function initializeUserState() {
+        const initialConfidence = {};
+        HIRAGANA_DATA.characters.forEach(char => {
+          initialConfidence[char.id] = { correct: 0, total: 0, vivid: false };
+        });
+
+        const newState = {
+          userId: 'user_' + Date.now(),
+          language: 'hiragana',
+          mode: null,
+          phase: 'reading',
+          items_seen_in_current_set: 0,
+          current_reading_items: [],
+          current_test_index: 0,
+          character_confidence: initialConfidence,
+          seen_word_ids: [],
+          seen_phrase_ids: [],
+          session_seed: Math.floor(Math.random() * 10000),
+          completed_sets_count: 0,
+          reset_count: 0
+        };
+
+        setUserState(newState);
+      }
+
+      function saveState(state) {
+        localStorage.setItem('scriptscape_state', JSON.stringify(state));
+      }
+
+      function startNewSession() {
+        initializeUserState();
+        setScreen('welcome');
+      }
+
+      function resumeSession() {
+        if (userState.phase === 'reading') {
+          setCurrentItems(userState.current_reading_items);
+          setCurrentIndex(userState.items_seen_in_current_set);
+          setMode(userState.mode);
+          setScreen('reading');
+        } else {
+          // Resume alphabet test
+          const chars = shuffleWithSeed(HIRAGANA_DATA.characters, userState.session_seed);
+          setTestCharacters(chars);
+          setTestIndex(userState.current_test_index);
+          setMode(userState.mode);
+          setScreen('alphabet_test');
+        }
+      }
+
+      function selectMode(selectedMode) {
+        setMode(selectedMode);
+        const items = selectAdaptiveItems(userState, HIRAGANA_DATA);
+        setCurrentItems(items);
+        setCurrentIndex(0);
+        
+        // Track mode selection
+        trackEvent('mode_selected', { mode: selectedMode });
+        
+        const updatedState = {
+          ...userState,
+          mode: selectedMode,
+          phase: 'reading',
+          current_reading_items: items,
+          items_seen_in_current_set: 0
+        };
+        setUserState(updatedState);
+        saveState(updatedState);
+        setScreen('reading');
+      }
+
+      function handleNext() {
+        const nextIndex = currentIndex + 1;
+        
+        // Reset feedback for next item
+        setFeedback(null);
+        setUserAnswer('');
+        
+        if (nextIndex >= currentItems.length) {
+          // Completed 20 items
+          
+          // Track event
+          trackEvent('set_completed', { 
+            set_number: userState.completed_sets_count + 1,
+            mode: mode 
+          });
+          
+          // Show feedback modal after FIRST set only
+          if (userState.completed_sets_count === 0) {
+            setFeedbackType('set_completed');
+            setShowFeedbackModal(true);
+          }
+          
+          if (mode === 'immersion') {
+            // Silent alphabet test for immersion
+            runSilentAlphabetTest();
+            // Generate next 20 items
+            // Mark current items as seen to prevent duplicates in next set
+            const newSeenWordIds = [...userState.seen_word_ids];
+            const newSeenPhraseIds = [...userState.seen_phrase_ids];
+            currentItems.forEach(item => {
+              if (item.itemType === 'word' && !newSeenWordIds.includes(item.id)) {
+                newSeenWordIds.push(item.id);
+              } else if (item.itemType === 'phrase' && !newSeenPhraseIds.includes(item.id)) {
+                newSeenPhraseIds.push(item.id);
+              }
+            });
+
+            const newItems = selectAdaptiveItems({...userState, seen_word_ids: newSeenWordIds, seen_phrase_ids: newSeenPhraseIds}, HIRAGANA_DATA);
+            setCurrentItems(newItems);
+            setCurrentIndex(0);
+            
+            const newSetCount = userState.completed_sets_count + 1;
+            
+            // Show NPS feedback after 3 sets (Immersion mode)
+            if (newSetCount === 3) {
+              setFeedbackType('nps_survey');
+              setShowFeedbackModal(true);
+            }
+            
+            const updatedState = {
+              ...userState,
+              completed_sets_count: newSetCount,
+              current_reading_items: newItems,
+              items_seen_in_current_set: 0,
+              seen_word_ids: newSeenWordIds,
+              seen_phrase_ids: newSeenPhraseIds
+            };
+            setUserState(updatedState);
+            saveState(updatedState);
+          } else {
+            // Show completion screen for Easy/Hard
+            setScreen('completion');
+          }
+        } else {
+          setCurrentIndex(nextIndex);
+          const updatedState = {
+            ...userState,
+            items_seen_in_current_set: nextIndex
+          };
+          setUserState(updatedState);
+          saveState(updatedState);
+        }
+      }
+
+      function handleImmersionSubmit() {
+        const currentItem = currentItems[currentIndex];
+        const result = fuzzyMatch(userAnswer, currentItem.romanization);
+        
+        if (result.isCorrect && result.isExact) {
+          setFeedback('correct');
+        } else if (result.isCorrect && !result.isExact) {
+          setFeedback('close');
+        } else {
+          setFeedback('incorrect');
+        }
+        
+        // Update character confidence based on answer
+        const updatedConfidence = {...userState.character_confidence};
+        currentItem.contains_char_ids.forEach(charId => {
+          const current = updatedConfidence[charId];
+          const newCorrect = current.correct + (result.isCorrect ? 1 : 0);
+          const newTotal = current.total + 1;
+          
+          updatedConfidence[charId] = {
+            correct: newCorrect,
+            total: newTotal,
+            vivid: (newCorrect / newTotal) >= 0.8 // Recalculate vivid immediately
+          };
+        });
+        
+        const updatedState = {
+          ...userState,
+          character_confidence: updatedConfidence
+        };
+        setUserState(updatedState);
+        saveState(updatedState);
+      }
+
+      function runSilentAlphabetTest() {
+        // Simulate alphabet test results
+        const chars = HIRAGANA_DATA.characters;
+        const updatedConfidence = {...userState.character_confidence};
+        
+        chars.forEach(char => {
+          const current = updatedConfidence[char.id];
+          // Simulate 70-90% accuracy
+          const isCorrect = Math.random() > 0.2;
+          updatedConfidence[char.id] = {
+            correct: current.correct + (isCorrect ? 1 : 0),
+            total: current.total + 1,
+            vivid: (current.correct + (isCorrect ? 1 : 0)) / (current.total + 1) >= 0.8
+          };
+        });
+
+        const updatedState = {
+          ...userState,
+          character_confidence: updatedConfidence
+        };
+        setUserState(updatedState);
+        saveState(updatedState);
+      }
+
+      function startAlphabetTest() {
+        const chars = shuffleWithSeed(HIRAGANA_DATA.characters, userState.session_seed);
+        setTestCharacters(chars);
+        setTestIndex(0);
+        setUserAnswer('');
+        setFeedback(null);
+        
+        const updatedState = {
+          ...userState,
+          phase: 'alphabet_test',
+          current_test_index: 0
+        };
+        setUserState(updatedState);
+        saveState(updatedState);
+        setScreen('alphabet_test');
+      }
+
+      function handleTestSubmit() {
+        const currentChar = testCharacters[testIndex];
+        const result = fuzzyMatch(userAnswer, currentChar.romanization);
+        
+        // For Hard mode: show typo reminder if close but not exact
+        if (result.isCorrect && !result.isExact && mode === 'hard') {
+          setFeedback('close');
+        } else if (result.isCorrect) {
+          setFeedback('correct');
+        } else {
+          setFeedback('incorrect');
+        }
+
+        const updatedConfidence = {...userState.character_confidence};
+        const current = updatedConfidence[currentChar.id];
+        updatedConfidence[currentChar.id] = {
+          correct: current.correct + (result.isCorrect ? 1 : 0),
+          total: current.total + 1,
+          vivid: false // Will calculate after test
+        };
+
+        setTimeout(() => {
+          const nextIndex = testIndex + 1;
+          
+          if (nextIndex >= testCharacters.length) {
+            // Test complete - calculate vivid
+            Object.keys(updatedConfidence).forEach(charId => {
+              const conf = updatedConfidence[charId];
+              if (conf.total > 0) {
+                conf.vivid = conf.correct / conf.total >= 0.8;
+              }
+            });
+
+            // Track event
+            const totalCorrect = Object.values(updatedConfidence).reduce((sum, c) => sum + c.correct, 0);
+            const totalAttempts = Object.values(updatedConfidence).reduce((sum, c) => sum + c.total, 0);
+            trackEvent('test_completed', { 
+              score: `${totalCorrect}/${totalAttempts}`,
+              mode: mode 
+            });
+
+            // Show feedback modal after FIRST test only
+            if (userState.completed_sets_count === 0) {
+              setFeedbackType('test_completed');
+              setShowFeedbackModal(true);
+            }
+
+            // Generate next reading items using UPDATED state
+            const tempState = {...userState, character_confidence: updatedConfidence};
+            const newItems = selectAdaptiveItems(tempState, HIRAGANA_DATA);
+            setCurrentItems(newItems);
+            setCurrentIndex(0);
+            
+            const updatedState = {
+              ...userState,
+              character_confidence: updatedConfidence,
+              phase: 'reading',
+              current_reading_items: newItems,
+              items_seen_in_current_set: 0,
+              completed_sets_count: userState.completed_sets_count + 1
+            };
+            setUserState(updatedState);
+            saveState(updatedState);
+            setScreen('reading');
+          } else {
+            setTestIndex(nextIndex);
+            setUserAnswer('');
+            setFeedback(null);
+            
+            const updatedState = {
+              ...userState,
+              character_confidence: updatedConfidence,
+              current_test_index: nextIndex
+            };
+            setUserState(updatedState);
+            saveState(updatedState);
+          }
+        }, 1500);
+      }
+
+      function generateAnother20() {
+        const newItems = selectAdaptiveItems(userState, HIRAGANA_DATA);
+        setCurrentItems(newItems);
+        setCurrentIndex(0);
+        
+        const newSetCount = userState.completed_sets_count + 1;
+        
+        // Show NPS feedback after 3 sets
+        if (newSetCount === 3) {
+          setFeedbackType('nps_survey');
+          setShowFeedbackModal(true);
+        }
+        
+        const updatedState = {
+          ...userState,
+          phase: 'reading',
+          current_reading_items: newItems,
+          items_seen_in_current_set: 0,
+          completed_sets_count: newSetCount
+        };
+        setUserState(updatedState);
+        saveState(updatedState);
+        setScreen('reading');
+      }
+
+      function viewDashboard() {
+        setScreen('dashboard');
+      }
+
+      function handleFeedbackSubmit(rating) {
+        sendFeedback(feedbackType, rating, feedbackComment);
+        setShowFeedbackModal(false);
+        setFeedbackComment('');
+        
+        // Track that feedback was given
+        trackEvent('feedback_submitted', { 
+          type: feedbackType,
+          rating: rating 
+        });
+      }
+
+      function closeFeedbackModal() {
+        setShowFeedbackModal(false);
+        setFeedbackComment('');
+      }
+
+      // Feedback Modal Component
+      function renderFeedbackModal() {
+        if (!showFeedbackModal) return null;
+
+        let question = '';
+        let options = [];
+
+        if (feedbackType === 'set_completed') {
+          question = '🎉 First set complete! How do you feel so far?';
+          options = [
+            { emoji: '😊', text: 'Loving it!', value: 'loving_it' },
+            { emoji: '😐', text: "It's okay", value: 'okay' },
+            { emoji: '😕', text: 'Confused', value: 'confused' },
+            { emoji: '🙁', text: 'Frustrating', value: 'frustrating' }
+          ];
+        } else if (feedbackType === 'test_completed') {
+          question = '✅ Test complete! How was the difficulty?';
+          options = [
+            { emoji: '😊', text: 'Just right', value: 'just_right' },
+            { emoji: '😅', text: 'Too easy', value: 'too_easy' },
+            { emoji: '😰', text: 'Too hard', value: 'too_hard' }
+          ];
+        } else if (feedbackType === 'nps_survey') {
+          question = "🔥 You've completed 3 sets! Would you recommend ScriptScape?";
+          options = [
+            { emoji: '⭐⭐⭐⭐⭐', text: 'Definitely!', value: '5_stars' },
+            { emoji: '⭐⭐⭐⭐', text: 'Probably', value: '4_stars' },
+            { emoji: '⭐⭐⭐', text: 'Maybe', value: '3_stars' },
+            { emoji: '⭐⭐', text: 'Probably not', value: '2_stars' },
+            { emoji: '⭐', text: 'No', value: '1_star' }
+          ];
+        }
+
+        return (
+          <div className="modal-overlay" onClick={closeFeedbackModal}>
+            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+              <h3 className="modal-title">{question}</h3>
+              <div className="feedback-options">
+                {options.map(option => (
+                  <button
+                    key={option.value}
+                    className="feedback-button"
+                    onClick={() => handleFeedbackSubmit(option.value)}
+                  >
+                    <span className="feedback-emoji">{option.emoji}</span>
+                    <span>{option.text}</span>
+                  </button>
+                ))}
+              </div>
+              <textarea
+                className="modal-textarea"
+                placeholder="Any other thoughts? (optional)"
+                value={feedbackComment}
+                onChange={(e) => setFeedbackComment(e.target.value)}
+              />
+              <div className="modal-skip" onClick={closeFeedbackModal}>
+                Skip for now
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      // ============ RENDER SCREENS ============
+
+      if (!userState) {
+        return <div>Loading...</div>;
+      }
+
+      if (screen === 'welcome') {
+        return (
+          <>
+            {renderFeedbackModal()}
+            <div className="app-container">
+            <div className="header">
+              <h1 className="logo">ScriptScape</h1>
+              <p className="tagline">Master Japanese Scripts Through Adaptive Learning</p>
+            </div>
+            
+            <div className="card fade-in">
+              <h2 style={{marginBottom: '16px', fontSize: '1.8rem'}}>Welcome!</h2>
+              <p style={{marginBottom: '24px', color: 'var(--text-secondary)'}}>
+                Learn to read Hiragana through scientifically-proven spaced repetition. 
+                Start with 20 carefully selected words, then test your knowledge.
+              </p>
+              <button className="button button-primary" onClick={() => setScreen('mode_select')}>
+                Begin Learning
+              </button>
+            </div>
+          </div>
+          </>
+        );
+      } else if (screen === 'resume') {
+        return (
+          <>
+            {renderFeedbackModal()}
+            <div className="app-container">
+            <div className="header">
+              <h1 className="logo">ScriptScape</h1>
+            </div>
+            
+            <div className="card fade-in">
+              <h2 style={{marginBottom: '16px', fontSize: '1.8rem'}}>Welcome Back!</h2>
+              <p style={{marginBottom: '24px', color: 'var(--text-secondary)'}}>
+                You have progress saved. Would you like to continue where you left off?
+              </p>
+              
+              <div className="stats-grid" style={{marginBottom: '24px'}}>
+                <div className="stat-box">
+                  <div className="stat-value">{userState.completed_sets_count}</div>
+                  <div className="stat-label">Sets Completed</div>
+                </div>
+                <div className="stat-box">
+                  <div className="stat-value">{userState.mode || 'N/A'}</div>
+                  <div className="stat-label">Current Mode</div>
+                </div>
+              </div>
+
+              <button className="button button-primary" onClick={resumeSession}>
+                Resume Learning
+              </button>
+              <button className="button button-secondary" onClick={startNewSession}>
+                Start Over
+              </button>
+            </div>
+          </div>
+          </>
+        );
+      }
+
+      if (screen === 'mode_select') {
+        return (
+          <>
+            {renderFeedbackModal()}
+            <div className="app-container">
+            <div className="header">
+              <h1 className="logo">ScriptScape</h1>
+            </div>
+            
+            <div className="card fade-in">
+              <h2 style={{marginBottom: '20px', fontSize: '1.8rem'}}>Choose Your Learning Mode</h2>
+              
+              <div className="mode-selector">
+                <div className="mode-card" onClick={() => selectMode('easy')}>
+                  <div className="mode-title">Easy Mode</div>
+                  <div className="mode-description">
+                    Romanization always shown • Alphabet tests visible • Best for complete beginners
+                  </div>
+                </div>
+
+                <div className="mode-card" onClick={() => selectMode('hard')}>
+                  <div className="mode-title">Hard Mode</div>
+                  <div className="mode-description">
+                    Hidden romanization • "Reveal" button available • Alphabet tests • For learners wanting challenge
+                  </div>
+                </div>
+
+                <div className="mode-card" onClick={() => selectMode('immersion')}>
+                  <div className="mode-title">Immersion Mode</div>
+                  <div className="mode-description">
+                    Type to reveal • Progress tracking • No test interruptions • Natural flow with active recall
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          </>
+        );
+      }
+
+      if (screen === 'reading') {
+        const currentItem = currentItems[currentIndex];
+        const showRomanization = mode === 'easy' || (mode === 'hard' && feedback === 'revealed');
+        const isImmersion = mode === 'immersion';
+
+        return (
+          <>
+            {renderFeedbackModal()}
+            <div className="app-container">
+            <div className="header">
+              <h1 className="logo">ScriptScape</h1>
+              <p className="tagline">
+                {mode.charAt(0).toUpperCase() + mode.slice(1)} Mode • Set {userState.completed_sets_count + 1}
+              </p>
+            </div>
+            
+            {/* Progress bar for Immersion mode */}
+            {isImmersion && (
+              <div style={{marginBottom: '20px'}}>
+                <div className="progress-bar" style={{height: '6px'}}>
+                  <div className="progress-fill" style={{
+                    width: `${(Object.keys(userState.character_confidence).filter(id => userState.character_confidence[id].vivid).length / 71) * 100}%`
+                  }}></div>
+                </div>
+                <div className="progress-text" style={{fontSize: '0.85rem', marginTop: '4px'}}>
+                  {Object.keys(userState.character_confidence).filter(id => userState.character_confidence[id].vivid).length}/71 characters mastered
+                </div>
+              </div>
+            )}
+            
+            <div className="card fade-in">
+              <div className="progress-bar">
+                <div className="progress-fill" style={{width: `${((currentIndex + 1) / currentItems.length) * 100}%`}}></div>
+              </div>
+              <div className="progress-text">
+                {currentIndex + 1} / {currentItems.length} • {currentItem.itemType === 'phrase' ? 'Phrase' : 'Word'}
+              </div>
+
+              <div className="word-display">
+                <div className="word-text">{currentItem.text}</div>
+                
+                {/* Easy mode: always show romanization */}
+                {mode === 'easy' && (
+                  <div className="romanization">{currentItem.romanization}</div>
+                )}
+                
+                {/* Hard mode: show only after reveal */}
+                {mode === 'hard' && feedback === 'revealed' && (
+                  <div className="romanization">{currentItem.romanization}</div>
+                )}
+                
+                {currentItem.meaning && (
+                  <div style={{color: 'var(--text-secondary)', marginTop: '8px', fontSize: '1.1rem'}}>
+                    {currentItem.meaning}
+                  </div>
+                )}
+                
+                {/* Show kanji if exists */}
+                {currentItem.kanji && (
+                  <div style={{
+                    marginTop: '16px',
+                    padding: '12px',
+                    background: 'var(--bg-primary)',
+                    borderRadius: '8px',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center'
+                  }}>
+                    <span style={{fontSize: '0.9rem', color: 'var(--text-secondary)'}}>
+                      Usually written:
+                    </span>
+                    <span style={{fontSize: '2rem', fontWeight: 600}}>
+                      {currentItem.kanji}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {/* Immersion mode: Type to reveal */}
+              {isImmersion && !feedback && (
+                <>
+                  <input 
+                    type="text"
+                    className="input-field"
+                    placeholder="Type the romanization..."
+                    value={userAnswer}
+                    onChange={(e) => setUserAnswer(e.target.value)}
+                    onKeyPress={(e) => {
+                      if (e.key === 'Enter' && userAnswer.trim()) {
+                        handleImmersionSubmit();
+                      }
+                    }}
+                    autoFocus
+                  />
+                  <button 
+                    className="button button-primary" 
+                    onClick={handleImmersionSubmit}
+                    disabled={!userAnswer.trim()}
+                  >
+                    Check Answer
+                  </button>
+                </>
+              )}
+
+              {/* Immersion mode: Show feedback after typing */}
+              {isImmersion && feedback && (
+                <>
+                  <div className={`feedback ${feedback}`}>
+                    {feedback === 'correct' ? '✓ Correct!' : 
+                     feedback === 'close' ? `✓ Close enough! Correct: ${currentItem.romanization}` :
+                     `✗ Correct answer: ${currentItem.romanization}`}
+                  </div>
+                  <div className="romanization" style={{marginBottom: '16px'}}>
+                    {currentItem.romanization}
+                  </div>
+                  <button className="button button-primary" onClick={handleNext}>
+                    Next
+                  </button>
+                </>
+              )}
+
+              {/* Hard mode: Reveal button */}
+              {mode === 'hard' && !feedback && (
+                <>
+                  <button 
+                    className="button button-secondary"
+                    onClick={() => setFeedback('revealed')}
+                  >
+                    💡 Reveal Pronunciation
+                  </button>
+                  <button className="button button-primary" onClick={handleNext}>
+                    Next
+                  </button>
+                </>
+              )}
+
+              {/* Hard mode: After reveal */}
+              {mode === 'hard' && feedback === 'revealed' && (
+                <button className="button button-primary" onClick={handleNext}>
+                  Next
+                </button>
+              )}
+
+              {/* Easy mode: Just next button */}
+              {mode === 'easy' && (
+                <button className="button button-primary" onClick={handleNext}>
+                  Next
+                </button>
+              )}
+
+              <button 
+                className="button button-secondary" 
+                onClick={() => {
+                  saveState(userState);
+                  alert('Progress saved! You can close this page and resume later.');
+                }}
+              >
+                💾 Save & Exit
+              </button>
+            </div>
+          </div>
+          </>
+        );
+      }
+
+      if (screen === 'alphabet_test') {
+        const currentChar = testCharacters[testIndex];
+
+        return (
+          <>
+            {renderFeedbackModal()}
+            <div className="app-container">
+            <div className="header">
+              <h1 className="logo">ScriptScape</h1>
+              <p className="tagline">Alphabet Test</p>
+            </div>
+            
+            <div className="card fade-in">
+              <div className="progress-bar">
+                <div className="progress-fill" style={{width: `${((testIndex + 1) / testCharacters.length) * 100}%`}}></div>
+              </div>
+              <div className="progress-text">
+                {testIndex + 1} / {testCharacters.length}
+              </div>
+
+              <div className="character-display">
+                <div className="character">{currentChar.character}</div>
+              </div>
+
+              {feedback && (
+                <div className={`feedback ${feedback === 'correct' || feedback === 'close' ? 'correct' : 'incorrect'}`}>
+                  {feedback === 'correct' ? '✓ Correct!' : 
+                   feedback === 'close' ? `✓ Close! Exact: ${currentChar.romanization}` :
+                   `✗ Correct answer: ${currentChar.romanization}`}
+                </div>
+              )}
+
+              {!feedback && (
+                <>
+                  <input 
+                    type="text"
+                    className="input-field"
+                    placeholder="Type romanization..."
+                    value={userAnswer}
+                    onChange={(e) => setUserAnswer(e.target.value)}
+                    onKeyPress={(e) => e.key === 'Enter' && handleTestSubmit()}
+                    autoFocus
+                  />
+                  <button 
+                    className="button button-primary" 
+                    onClick={handleTestSubmit}
+                    disabled={!userAnswer.trim()}
+                  >
+                    Submit
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+          </>
+        );
+      }
+
+      if (screen === 'completion') {
+        return (
+          <>
+            {renderFeedbackModal()}
+            <div className="app-container">
+            <div className="header">
+              <h1 className="logo">ScriptScape</h1>
+            </div>
+            
+            <div className="card fade-in">
+              <h2 style={{marginBottom: '16px', fontSize: '2rem', textAlign: 'center'}}>
+                Set Complete! 🎉
+              </h2>
+              <p style={{marginBottom: '24px', color: 'var(--text-secondary)', textAlign: 'center'}}>
+                You've reviewed 20 items. Ready to test your character knowledge?
+              </p>
+
+              <div className="stats-grid" style={{marginBottom: '24px'}}>
+                <div className="stat-box">
+                  <div className="stat-value">{userState.completed_sets_count + 1}</div>
+                  <div className="stat-label">Sets Completed</div>
+                </div>
+                <div className="stat-box">
+                  <div className="stat-value">{currentItems.length}</div>
+                  <div className="stat-label">Items Reviewed</div>
+                </div>
+              </div>
+
+              <button className="button button-primary" onClick={startAlphabetTest}>
+                Take Alphabet Test
+              </button>
+              <button className="button button-secondary" onClick={generateAnother20}>
+                Skip Test - Another 20 Items
+              </button>
+              <button className="button button-secondary" onClick={viewDashboard}>
+                📊 View Progress
+              </button>
+            </div>
+          </div>
+          </>
+        );
+      }
+
+      if (screen === 'dashboard') {
+        const vividChars = Object.keys(userState.character_confidence)
+          .filter(id => userState.character_confidence[id].vivid);
+        const testedChars = Object.keys(userState.character_confidence)
+          .filter(id => userState.character_confidence[id].total > 0);
+        
+        // Calculate weak characters for display
+        const weakChars = Object.keys(userState.character_confidence)
+          .filter(id => {
+            const conf = userState.character_confidence[id];
+            return conf.total > 0 && !conf.vivid;
+          })
+          .map(id => {
+            const conf = userState.character_confidence[id];
+            const char = HIRAGANA_DATA.characters.find(c => c.id === id);
+            return {
+              id,
+              character: char.character,
+              romanization: char.romanization,
+              accuracy: conf.total > 0 ? Math.round((conf.correct / conf.total) * 100) : 0,
+              attempts: conf.total
+            };
+          })
+          .sort((a, b) => a.accuracy - b.accuracy);
+
+        return (
+          <>
+            {renderFeedbackModal()}
+            <div className="app-container">
+            <div className="header">
+              <h1 className="logo">ScriptScape</h1>
+              <p className="tagline">Your Progress</p>
+            </div>
+            
+            <div className="card fade-in">
+              <h2 style={{marginBottom: '20px', fontSize: '1.8rem'}}>Learning Statistics</h2>
+              
+              <div className="stats-grid" style={{marginBottom: '24px'}}>
+                <div className="stat-box">
+                  <div className="stat-value">{userState.completed_sets_count}</div>
+                  <div className="stat-label">Sets Completed</div>
+                </div>
+                <div className="stat-box">
+                  <div className="stat-value">{vividChars.length}/71</div>
+                  <div className="stat-label">Characters Mastered</div>
+                </div>
+                <div className="stat-box">
+                  <div className="stat-value">{testedChars.length}/71</div>
+                  <div className="stat-label">Characters Tested</div>
+                </div>
+                <div className="stat-box">
+                  <div className="stat-value">{userState.mode}</div>
+                  <div className="stat-label">Current Mode</div>
+                </div>
+              </div>
+
+              <div style={{marginBottom: '16px'}}>
+                <h3 style={{fontSize: '1.2rem', marginBottom: '12px'}}>✅ Mastered Characters (80%+ accuracy):</h3>
+                <div style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '8px',
+                  fontSize: '1.5rem',
+                  lineHeight: '1.8',
+                  marginBottom: '24px'
+                }}>
+                  {vividChars.length > 0 ? (
+                    vividChars.map(charId => {
+                      const char = HIRAGANA_DATA.characters.find(c => c.id === charId);
+                      return <span key={charId} style={{opacity: 0.8}}>{char.character}</span>;
+                    })
+                  ) : (
+                    <p style={{color: 'var(--text-secondary)', fontSize: '1rem'}}>
+                      No characters mastered yet. Keep practicing!
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              {weakChars.length > 0 && (
+                <div style={{marginBottom: '24px'}}>
+                  <h3 style={{fontSize: '1.2rem', marginBottom: '12px'}}>⚠️ Needs Practice ({weakChars.length} characters):</h3>
+                  <div style={{
+                    background: 'var(--bg-primary)',
+                    padding: '16px',
+                    borderRadius: '12px',
+                    maxHeight: '300px',
+                    overflowY: 'auto'
+                  }}>
+                    {weakChars.map(char => (
+                      <div key={char.id} style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        padding: '8px 0',
+                        borderBottom: '1px solid var(--border-light)'
+                      }}>
+                        <div style={{display: 'flex', alignItems: 'center', gap: '12px'}}>
+                          <span style={{fontSize: '1.5rem'}}>{char.character}</span>
+                          <span style={{color: 'var(--text-secondary)', fontSize: '0.9rem'}}>
+                            {char.romanization}
+                          </span>
+                        </div>
+                        <div style={{textAlign: 'right'}}>
+                          <div style={{fontWeight: 600, color: char.accuracy < 50 ? 'var(--accent-red)' : 'var(--text-secondary)'}}>
+                            {char.accuracy}%
+                          </div>
+                          <div style={{fontSize: '0.8rem', color: 'var(--text-secondary)'}}>
+                            {char.attempts} attempts
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                    {weakChars.length > 10 && (
+                      <p style={{marginTop: '12px', color: 'var(--text-secondary)', fontSize: '0.9rem', textAlign: 'center'}}>
+                        ...and {weakChars.length - 10} more
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              <button className="button button-primary" onClick={() => setScreen('mode_select')}>
+                Continue Learning
+              </button>
+              <button className="button button-secondary" onClick={startNewSession}>
+                Reset Progress
+              </button>
+            </div>
+          </div>
+          </>
+        );
+      }
+
+      // No screen matched, return null
+      return null;
+    }
+
+    // Render app
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
