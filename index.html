@@ -4,8 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ScriptScape - Master Japanese Scripts</title>
-  
-  <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6TFNQMZ60Q"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -13,1819 +11,1263 @@
     gtag('js', new Date());
     gtag('config', 'G-6TFNQMZ60Q');
   </script>
-  
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
-      --bg-primary: #faf7f2;
-      --bg-card: #ffffff;
-      --text-primary: #1a1a1a;
-      --text-secondary: #6b6b6b;
-      --accent-red: #c7302a;
-      --accent-gold: #d4af37;
-      --border-light: #e5e1da;
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-      --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.12);
+      --bg-primary: #faf7f2; --bg-card: #ffffff; --text-primary: #1a1a1a; --text-secondary: #6b6b6b;
+      --accent-red: #c7302a; --accent-gold: #d4af37; --accent-blue: #2a6db5; --border-light: #e5e1da;
+      --shadow: 0 2px 12px rgba(0,0,0,0.08); --shadow-hover: 0 4px 20px rgba(0,0,0,0.12);
     }
-
-    body {
-      font-family: 'Source Sans 3', sans-serif;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Crimson Pro', serif;
-      font-weight: 700;
-    }
-
-    #root {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .app-container {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 20px;
-      width: 100%;
-    }
-
-    .header {
-      text-align: center;
-      padding: 40px 20px 30px;
-      border-bottom: 2px solid var(--border-light);
-      margin-bottom: 30px;
-    }
-
-    .logo {
-      font-size: 2.5rem;
-      color: var(--accent-red);
-      margin-bottom: 8px;
-      letter-spacing: -0.02em;
-    }
-
-    .tagline {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      font-weight: 400;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 32px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-      border: 1px solid var(--border-light);
-      transition: all 0.3s ease;
-    }
-
-    .card:hover {
-      box-shadow: var(--shadow-hover);
-    }
-
-    .character-display {
-      text-align: center;
-      padding: 60px 20px;
-    }
-
-    .character {
-      font-size: 8rem;
-      line-height: 1;
-      margin-bottom: 24px;
-      font-weight: 400;
-      color: var(--text-primary);
-    }
-
-    .romanization {
-      font-size: 1.5rem;
-      color: var(--text-secondary);
-      font-weight: 600;
-      font-family: 'Crimson Pro', serif;
-    }
-
-    .word-display {
-      text-align: center;
-      padding: 40px 20px;
-    }
-
-    .word-text {
-      font-size: 3.5rem;
-      line-height: 1.3;
-      margin-bottom: 16px;
-      letter-spacing: 0.02em;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: var(--border-light);
-      border-radius: 4px;
-      overflow: hidden;
-      margin-bottom: 24px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
-      transition: width 0.3s ease;
-      border-radius: 4px;
-    }
-
-    .progress-text {
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-    }
-
-    .button {
-      display: block;
-      width: 100%;
-      padding: 16px 24px;
-      font-size: 1.1rem;
-      font-weight: 600;
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: 'Source Sans 3', sans-serif;
-      margin-bottom: 12px;
-    }
-
-    .button-primary {
-      background: var(--accent-red);
-      color: white;
-    }
-
-    .button-primary:hover {
-      background: #a82721;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(199, 48, 42, 0.3);
-    }
-
-    .button-primary:disabled {
-      background: #ccc;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .button-secondary {
-      background: var(--bg-card);
-      color: var(--text-primary);
-      border: 2px solid var(--border-light);
-    }
-
-    .button-secondary:hover {
-      border-color: var(--accent-red);
-      transform: translateY(-2px);
-    }
-
-    .input-field {
-      width: 100%;
-      padding: 16px;
-      font-size: 1.2rem;
-      border: 2px solid var(--border-light);
-      border-radius: 12px;
-      font-family: 'Source Sans 3', sans-serif;
-      margin-bottom: 16px;
-      transition: border-color 0.2s ease;
-      text-align: center;
-    }
-
-    .input-field:focus {
-      outline: none;
-      border-color: var(--accent-red);
-    }
-
-    .mode-selector {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
-    .mode-card {
-      padding: 20px;
-      border: 2px solid var(--border-light);
-      border-radius: 12px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      background: var(--bg-card);
-    }
-
-    .mode-card:hover {
-      border-color: var(--accent-red);
-      transform: translateY(-2px);
-    }
-
-    .mode-card.selected {
-      border-color: var(--accent-red);
-      background: #fff5f5;
-    }
-
-    .mode-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      font-family: 'Crimson Pro', serif;
-    }
-
-    .mode-description {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-    }
-
-    .feedback {
-      padding: 12px 20px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-      text-align: center;
-      font-weight: 600;
-    }
-
-    .feedback.correct {
-      background: #d4f4dd;
-      color: #1e7b34;
-    }
-
-    .feedback.incorrect {
-      background: #ffd6d6;
-      color: #c7302a;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 20px;
-    }
-
-    .stat-box {
-      text-align: center;
-      padding: 20px;
-      background: var(--bg-primary);
-      border-radius: 12px;
-    }
-
-    .stat-value {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent-red);
-      font-family: 'Crimson Pro', serif;
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    @media (max-width: 480px) {
-      .character {
-        font-size: 6rem;
-      }
-
-      .word-text {
-        font-size: 2.5rem;
-      }
-
-      .logo {
-        font-size: 2rem;
-      }
-    }
-
-    .fade-in {
-      animation: fadeIn 0.4s ease-in;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      animation: fadeIn 0.3s ease;
-    }
-
-    .modal-content {
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 32px;
-      max-width: 400px;
-      width: 90%;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-    }
-
-    .modal-title {
-      font-size: 1.5rem;
-      margin-bottom: 16px;
-      text-align: center;
-      font-family: 'Crimson Pro', serif;
-    }
-
-    .feedback-options {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin: 20px 0;
-    }
-
-    .feedback-button {
-      padding: 16px;
-      border: 2px solid var(--border-light);
-      border-radius: 12px;
-      background: var(--bg-card);
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-size: 1.1rem;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .feedback-button:hover {
-      border-color: var(--accent-red);
-      transform: translateY(-2px);
-    }
-
-    .feedback-emoji {
-      font-size: 1.5rem;
-    }
-
-    .modal-textarea {
-      width: 100%;
-      padding: 12px;
-      border: 2px solid var(--border-light);
-      border-radius: 8px;
-      font-family: 'Source Sans 3', sans-serif;
-      font-size: 0.95rem;
-      resize: vertical;
-      min-height: 60px;
-      margin-top: 12px;
-    }
-
-    .modal-textarea:focus {
-      outline: none;
-      border-color: var(--accent-red);
-    }
-
-    .modal-skip {
-      text-align: center;
-      margin-top: 16px;
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-size: 0.9rem;
-    }
-
-    .modal-skip:hover {
-      color: var(--text-primary);
-    }
+    body { font-family: 'Source Sans 3', sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    h1,h2,h3 { font-family: 'Crimson Pro', serif; font-weight: 700; }
+    .app-container { max-width: 480px; margin: 0 auto; min-height: 100vh; padding: 20px 16px; }
+    .header { text-align: center; margin-bottom: 32px; padding-top: 24px; }
+    .logo { font-size: 2.4rem; color: var(--accent-red); letter-spacing: -0.5px; }
+    .tagline { color: var(--text-secondary); font-size: 0.95rem; margin-top: 4px; }
+    .script-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-top: 8px; }
+    .hiragana-badge { background: #fff0f0; color: var(--accent-red); }
+    .katakana-badge { background: #f0f4ff; color: var(--accent-blue); }
+    .card { background: var(--bg-card); border-radius: 16px; padding: 28px 24px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .button { width: 100%; padding: 14px 20px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'Source Sans 3', sans-serif; }
+    .button-primary { background: var(--accent-red); color: white; }
+    .button-primary:hover { background: #a82521; transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+    .button-primary-blue { background: var(--accent-blue); color: white; }
+    .button-primary-blue:hover { background: #1a5a9e; transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+    .button-secondary { background: transparent; color: var(--accent-red); border: 2px solid var(--accent-red); }
+    .button-secondary:hover { background: #fff0f0; }
+    .button-secondary-blue { background: transparent; color: var(--accent-blue); border: 2px solid var(--accent-blue); }
+    .button-secondary-blue:hover { background: #f0f4ff; }
+    .script-select-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .script-card { padding: 24px 16px; border-radius: 16px; border: 2px solid var(--border-light); cursor: pointer; text-align: center; transition: all 0.2s; background: white; }
+    .script-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .script-card.hiragana:hover { border-color: var(--accent-red); }
+    .script-card.katakana:hover { border-color: var(--accent-blue); }
+    .script-card-symbol { font-size: 3rem; margin-bottom: 8px; }
+    .script-card-title { font-size: 1.2rem; font-family: 'Crimson Pro', serif; font-weight: 700; }
+    .script-card-subtitle { font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px; line-height: 1.4; }
+    .mode-card { padding: 20px; border-radius: 12px; border: 2px solid var(--border-light); cursor: pointer; transition: all 0.2s; margin-bottom: 12px; }
+    .mode-card:hover { border-color: var(--accent-red); background: #fff8f8; transform: translateY(-1px); }
+    .mode-card.katakana-mode:hover { border-color: var(--accent-blue); background: #f5f8ff; }
+    .mode-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+    .mode-description { font-size: 0.85rem; color: var(--text-secondary); }
+    .character-display { font-size: 5rem; text-align: center; padding: 32px 0 16px; line-height: 1; }
+    .romanization { text-align: center; font-size: 1.4rem; color: var(--text-secondary); margin-top: 8px; font-family: 'Crimson Pro', serif; }
+    .meaning-display { text-align: center; color: var(--text-secondary); margin-top: 8px; font-size: 1.1rem; }
+    .kanji-box { margin-top: 12px; padding: 10px 16px; background: var(--bg-primary); border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .kanji-label { font-size: 0.85rem; color: var(--text-secondary); }
+    .kanji-char { font-size: 2rem; font-weight: 600; }
+    .origin-box { margin-top: 12px; padding: 10px 14px; background: #f0f4ff; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .origin-label { font-size: 0.85rem; color: var(--accent-blue); }
+    .origin-lang { font-size: 0.9rem; font-weight: 600; color: var(--accent-blue); }
+    .progress-bar-container { background: var(--border-light); border-radius: 99px; height: 8px; margin: 12px 0; overflow: hidden; }
+    .progress-bar { height: 100%; border-radius: 99px; transition: width 0.3s ease; }
+    .progress-bar-red { background: var(--accent-red); }
+    .progress-bar-blue { background: var(--accent-blue); }
+    .input-field { width: 100%; padding: 14px 16px; border: 2px solid var(--border-light); border-radius: 12px; font-size: 1.1rem; font-family: 'Source Sans 3', sans-serif; outline: none; transition: border-color 0.2s; }
+    .input-field:focus { border-color: var(--accent-red); }
+    .input-field.blue-focus:focus { border-color: var(--accent-blue); }
+    .feedback-correct { color: #22863a; font-weight: 600; text-align: center; margin-top: 8px; }
+    .feedback-wrong { color: var(--accent-red); font-weight: 600; text-align: center; margin-top: 8px; }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .nav-back { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 0.9rem; padding: 4px 0; font-family: 'Source Sans 3', sans-serif; }
+    .nav-back:hover { color: var(--text-primary); }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .stat-box { background: var(--bg-primary); border-radius: 12px; padding: 16px; text-align: center; }
+    .stat-number { font-size: 2rem; font-weight: 700; font-family: 'Crimson Pro', serif; }
+    .stat-number-red { color: var(--accent-red); }
+    .stat-number-blue { color: var(--accent-blue); }
+    .stat-label { font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px; }
+    .weak-char-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-light); }
+    .weak-char-text { font-size: 1.4rem; }
+    .weak-char-info { font-size: 0.85rem; color: var(--text-secondary); }
+    .weak-char-accuracy { font-size: 0.9rem; font-weight: 600; color: var(--accent-red); }
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+    .modal-content { background: white; border-radius: 20px; padding: 28px 24px; max-width: 400px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .modal-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 20px; text-align: center; font-family: 'Crimson Pro', serif; }
+    .feedback-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .feedback-button { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 2px solid var(--border-light); border-radius: 10px; cursor: pointer; font-size: 0.95rem; background: white; transition: all 0.2s; font-family: 'Source Sans 3', sans-serif; }
+    .feedback-button:hover { border-color: var(--accent-red); background: #fff8f8; }
+    .modal-textarea { width: 100%; padding: 10px 12px; border: 2px solid var(--border-light); border-radius: 8px; font-family: 'Source Sans 3', sans-serif; font-size: 0.9rem; resize: none; height: 70px; outline: none; margin-bottom: 12px; }
+    .modal-skip { text-align: center; color: var(--text-secondary); font-size: 0.85rem; cursor: pointer; padding: 8px; }
+    .modal-skip:hover { color: var(--text-primary); }
+    .reveal-button { background: none; border: 2px dashed var(--border-light); color: var(--text-secondary); border-radius: 8px; padding: 8px 20px; cursor: pointer; font-size: 0.9rem; margin: 8px auto; display: block; transition: all 0.2s; font-family: 'Source Sans 3', sans-serif; }
+    .reveal-button:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .immersion-progress { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 4px; }
   </style>
 </head>
 <body>
-  <div id="root"></div>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const HIRAGANA_DATA = {
+  characters: [
+    {id:"a",char:"あ",romanization:"a"},{id:"i",char:"い",romanization:"i"},{id:"u",char:"う",romanization:"u"},{id:"e",char:"え",romanization:"e"},{id:"o",char:"お",romanization:"o"},
+    {id:"ka",char:"か",romanization:"ka"},{id:"ki",char:"き",romanization:"ki"},{id:"ku",char:"く",romanization:"ku"},{id:"ke",char:"け",romanization:"ke"},{id:"ko",char:"こ",romanization:"ko"},
+    {id:"sa",char:"さ",romanization:"sa"},{id:"shi",char:"し",romanization:"shi"},{id:"su",char:"す",romanization:"su"},{id:"se",char:"せ",romanization:"se"},{id:"so",char:"そ",romanization:"so"},
+    {id:"ta",char:"た",romanization:"ta"},{id:"chi",char:"ち",romanization:"chi"},{id:"tsu",char:"つ",romanization:"tsu"},{id:"te",char:"て",romanization:"te"},{id:"to",char:"と",romanization:"to"},
+    {id:"na",char:"な",romanization:"na"},{id:"ni",char:"に",romanization:"ni"},{id:"nu",char:"ぬ",romanization:"nu"},{id:"ne",char:"ね",romanization:"ne"},{id:"no",char:"の",romanization:"no"},
+    {id:"ha",char:"は",romanization:"ha"},{id:"hi",char:"ひ",romanization:"hi"},{id:"fu",char:"ふ",romanization:"fu"},{id:"he",char:"へ",romanization:"he"},{id:"ho",char:"ほ",romanization:"ho"},
+    {id:"ma",char:"ま",romanization:"ma"},{id:"mi",char:"み",romanization:"mi"},{id:"mu",char:"む",romanization:"mu"},{id:"me",char:"め",romanization:"me"},{id:"mo",char:"も",romanization:"mo"},
+    {id:"ya",char:"や",romanization:"ya"},{id:"yu",char:"ゆ",romanization:"yu"},{id:"yo",char:"よ",romanization:"yo"},
+    {id:"ra",char:"ら",romanization:"ra"},{id:"ri",char:"り",romanization:"ri"},{id:"ru",char:"る",romanization:"ru"},{id:"re",char:"れ",romanization:"re"},{id:"ro",char:"ろ",romanization:"ro"},
+    {id:"wa",char:"わ",romanization:"wa"},{id:"wo",char:"を",romanization:"wo"},{id:"n",char:"ん",romanization:"n"},
+    {id:"ga",char:"が",romanization:"ga"},{id:"gi",char:"ぎ",romanization:"gi"},{id:"gu",char:"ぐ",romanization:"gu"},{id:"ge",char:"げ",romanization:"ge"},{id:"go",char:"ご",romanization:"go"},
+    {id:"za",char:"ざ",romanization:"za"},{id:"ji",char:"じ",romanization:"ji"},{id:"zu",char:"ず",romanization:"zu"},{id:"ze",char:"ぜ",romanization:"ze"},{id:"zo",char:"ぞ",romanization:"zo"},
+    {id:"da",char:"だ",romanization:"da"},{id:"di",char:"ぢ",romanization:"di"},{id:"du",char:"づ",romanization:"du"},{id:"de",char:"で",romanization:"de"},{id:"do",char:"ど",romanization:"do"},
+    {id:"ba",char:"ば",romanization:"ba"},{id:"bi",char:"び",romanization:"bi"},{id:"bu",char:"ぶ",romanization:"bu"},{id:"be",char:"べ",romanization:"be"},{id:"bo",char:"ぼ",romanization:"bo"},
+    {id:"pa",char:"ぱ",romanization:"pa"},{id:"pi",char:"ぴ",romanization:"pi"},{id:"pu",char:"ぷ",romanization:"pu"},{id:"pe",char:"ぺ",romanization:"pe"},{id:"po",char:"ぽ",romanization:"po"}
+  ],  words: [
+    {id:'hw1',text:'あい',romanization:'ai',meaning:'love',kanji:'愛',contains_char_ids:['a','i']},
+    {id:'hw2',text:'いえ',romanization:'ie',meaning:'house',kanji:'家',contains_char_ids:['i','e']},
+    {id:'hw3',text:'うえ',romanization:'ue',meaning:'above',kanji:'上',contains_char_ids:['u','e']},
+    {id:'hw4',text:'おと',romanization:'oto',meaning:'sound',kanji:'音',contains_char_ids:['o','to']},
+    {id:'hw5',text:'かお',romanization:'kao',meaning:'face',kanji:'顔',contains_char_ids:['ka','o']},
+    {id:'hw6',text:'き',romanization:'ki',meaning:'tree',kanji:'木',contains_char_ids:['ki']},
+    {id:'hw7',text:'くち',romanization:'kuchi',meaning:'mouth',kanji:'口',contains_char_ids:['ku','chi']},
+    {id:'hw8',text:'こえ',romanization:'koe',meaning:'voice',kanji:'声',contains_char_ids:['ko','e']},
+    {id:'hw9',text:'さけ',romanization:'sake',meaning:'alcohol',kanji:'酒',contains_char_ids:['sa','ke']},
+    {id:'hw10',text:'した',romanization:'shita',meaning:'below/tongue',kanji:'下/舌',contains_char_ids:['shi','ta']},
+    {id:'hw11',text:'すし',romanization:'sushi',meaning:'sushi',kanji:'寿司',contains_char_ids:['su','shi']},
+    {id:'hw12',text:'そら',romanization:'sora',meaning:'sky',kanji:'空',contains_char_ids:['so','ra']},
+    {id:'hw13',text:'ちち',romanization:'chichi',meaning:'father',kanji:'父',contains_char_ids:['chi','chi']},
+    {id:'hw14',text:'つき',romanization:'tsuki',meaning:'moon',kanji:'月',contains_char_ids:['tsu','ki']},
+    {id:'hw15',text:'て',romanization:'te',meaning:'hand',kanji:'手',contains_char_ids:['te']},
+    {id:'hw16',text:'とり',romanization:'tori',meaning:'bird',kanji:'鳥',contains_char_ids:['to','ri']},
+    {id:'hw17',text:'なつ',romanization:'natsu',meaning:'summer',kanji:'夏',contains_char_ids:['na','tsu']},
+    {id:'hw18',text:'にく',romanization:'niku',meaning:'meat',kanji:'肉',contains_char_ids:['ni','ku']},
+    {id:'hw19',text:'ねこ',romanization:'neko',meaning:'cat',kanji:'猫',contains_char_ids:['ne','ko']},
+    {id:'hw20',text:'のむ',romanization:'nomu',meaning:'to drink',kanji:'飲む',contains_char_ids:['no','mu']},
+    {id:'hw21',text:'はな',romanization:'hana',meaning:'flower/nose',kanji:'花/鼻',contains_char_ids:['ha','na']},
+    {id:'hw22',text:'ひと',romanization:'hito',meaning:'person',kanji:'人',contains_char_ids:['hi','to']},
+    {id:'hw23',text:'ふね',romanization:'fune',meaning:'boat',kanji:'船',contains_char_ids:['fu','ne']},
+    {id:'hw24',text:'ほし',romanization:'hoshi',meaning:'star',kanji:'星',contains_char_ids:['ho','shi']},
+    {id:'hw25',text:'まち',romanization:'machi',meaning:'town',kanji:'町',contains_char_ids:['ma','chi']},
+    {id:'hw26',text:'みち',romanization:'michi',meaning:'road',kanji:'道',contains_char_ids:['mi','chi']},
+    {id:'hw27',text:'むし',romanization:'mushi',meaning:'insect',kanji:'虫',contains_char_ids:['mu','shi']},
+    {id:'hw28',text:'め',romanization:'me',meaning:'eye',kanji:'目',contains_char_ids:['me']},
+    {id:'hw29',text:'もり',romanization:'mori',meaning:'forest',kanji:'森',contains_char_ids:['mo','ri']},
+    {id:'hw30',text:'やま',romanization:'yama',meaning:'mountain',kanji:'山',contains_char_ids:['ya','ma']},
+    {id:'hw31',text:'ゆき',romanization:'yuki',meaning:'snow',kanji:'雪',contains_char_ids:['yu','ki']},
+    {id:'hw32',text:'よる',romanization:'yoru',meaning:'night',kanji:'夜',contains_char_ids:['yo','ru']},
+    {id:'hw33',text:'みず',romanization:'mizu',meaning:'water',kanji:'水',contains_char_ids:['mi','zu']},
+    {id:'hw34',text:'かぜ',romanization:'kaze',meaning:'wind',kanji:'風',contains_char_ids:['ka','ze']},
+    {id:'hw35',text:'ひ',romanization:'hi',meaning:'fire/sun',kanji:'火/日',contains_char_ids:['hi']},
+    {id:'hw36',text:'つち',romanization:'tsuchi',meaning:'earth/soil',kanji:'土',contains_char_ids:['tsu','chi']},
+    {id:'hw37',text:'ひる',romanization:'hiru',meaning:'noon',kanji:'昼',contains_char_ids:['hi','ru']},
+    {id:'hw38',text:'あさ',romanization:'asa',meaning:'morning',kanji:'朝',contains_char_ids:['a','sa']},
+    {id:'hw39',text:'いぬ',romanization:'inu',meaning:'dog',kanji:'犬',contains_char_ids:['i','nu']},
+    {id:'hw40',text:'うし',romanization:'ushi',meaning:'cow',kanji:'牛',contains_char_ids:['u','shi']},
+    {id:'hw41',text:'うま',romanization:'uma',meaning:'horse',kanji:'馬',contains_char_ids:['u','ma']},
+    {id:'hw42',text:'とら',romanization:'tora',meaning:'tiger',kanji:'虎',contains_char_ids:['to','ra']},
+    {id:'hw43',text:'ごご',romanization:'gogo',meaning:'afternoon',kanji:'午後',contains_char_ids:['go','go']},
+    {id:'hw44',text:'じかん',romanization:'jikan',meaning:'time',kanji:'時間',contains_char_ids:['ji','ka','n']},
+    {id:'hw45',text:'ぞう',romanization:'zou',meaning:'elephant',kanji:'象',contains_char_ids:['zo','u']},
+    {id:'hw46',text:'だれ',romanization:'dare',meaning:'who',kanji:'誰',contains_char_ids:['da','re']},
+    {id:'hw47',text:'でんき',romanization:'denki',meaning:'electricity',kanji:'電気',contains_char_ids:['de','n','ki']},
+    {id:'hw48',text:'どこ',romanization:'doko',meaning:'where',kanji:null,contains_char_ids:['do','ko']},
+    {id:'hw49',text:'ばん',romanization:'ban',meaning:'evening',kanji:'晩',contains_char_ids:['ba','n']},
+    {id:'hw50',text:'ぶた',romanization:'buta',meaning:'pig',kanji:'豚',contains_char_ids:['bu','ta']},
+    {id:'hw51',text:'べんり',romanization:'benri',meaning:'convenient',kanji:'便利',contains_char_ids:['be','n','ri']},
+    {id:'hw52',text:'ぼく',romanization:'boku',meaning:'I (male)',kanji:'僕',contains_char_ids:['bo','ku']},
+    {id:'hw53',text:'あめ',romanization:'ame',meaning:'rain',kanji:'雨',contains_char_ids:['a','me']},
+    {id:'hw54',text:'いま',romanization:'ima',meaning:'now',kanji:'今',contains_char_ids:['i','ma']},
+    {id:'hw55',text:'うみ',romanization:'umi',meaning:'sea',kanji:'海',contains_char_ids:['u','mi']},
+    {id:'hw56',text:'えき',romanization:'eki',meaning:'station',kanji:'駅',contains_char_ids:['e','ki']},
+    {id:'hw57',text:'かみ',romanization:'kami',meaning:'paper/god',kanji:'紙/神',contains_char_ids:['ka','mi']},
+    {id:'hw58',text:'くに',romanization:'kuni',meaning:'country',kanji:'国',contains_char_ids:['ku','ni']},
+    {id:'hw59',text:'こども',romanization:'kodomo',meaning:'child',kanji:'子供',contains_char_ids:['ko','do','mo']},
+    {id:'hw60',text:'さかな',romanization:'sakana',meaning:'fish',kanji:'魚',contains_char_ids:['sa','ka','na']},
+    {id:'hw61',text:'せかい',romanization:'sekai',meaning:'world',kanji:'世界',contains_char_ids:['se','ka','i']},
+    {id:'hw62',text:'そと',romanization:'soto',meaning:'outside',kanji:'外',contains_char_ids:['so','to']},
+    {id:'hw63',text:'ちず',romanization:'chizu',meaning:'map',kanji:'地図',contains_char_ids:['chi','zu']},
+    {id:'hw64',text:'てがみ',romanization:'tegami',meaning:'letter',kanji:'手紙',contains_char_ids:['te','ga','mi']},
+    {id:'hw65',text:'なまえ',romanization:'namae',meaning:'name',kanji:'名前',contains_char_ids:['na','ma','e']},
+    {id:'hw66',text:'にわ',romanization:'niwa',meaning:'garden',kanji:'庭',contains_char_ids:['ni','wa']},
+    {id:'hw67',text:'ねる',romanization:'neru',meaning:'to sleep',kanji:'寝る',contains_char_ids:['ne','ru']},
+    {id:'hw68',text:'はし',romanization:'hashi',meaning:'bridge/chopsticks',kanji:'橋/箸',contains_char_ids:['ha','shi']},
+    {id:'hw69',text:'ふゆ',romanization:'fuyu',meaning:'winter',kanji:'冬',contains_char_ids:['fu','yu']},
+    {id:'hw70',text:'へや',romanization:'heya',meaning:'room',kanji:'部屋',contains_char_ids:['he','ya']},
+    {id:'hw71',text:'ほん',romanization:'hon',meaning:'book',kanji:'本',contains_char_ids:['ho','n']},
+    {id:'hw72',text:'まど',romanization:'mado',meaning:'window',kanji:'窓',contains_char_ids:['ma','do']},
+    {id:'hw73',text:'みせ',romanization:'mise',meaning:'shop',kanji:'店',contains_char_ids:['mi','se']},
+    {id:'hw74',text:'むすこ',romanization:'musuko',meaning:'son',kanji:'息子',contains_char_ids:['mu','su','ko']},
+    {id:'hw75',text:'めがね',romanization:'megane',meaning:'glasses',kanji:'眼鏡',contains_char_ids:['me','ga','ne']},
+    {id:'hw76',text:'もの',romanization:'mono',meaning:'thing',kanji:'物',contains_char_ids:['mo','no']},
+    {id:'hw77',text:'ゆめ',romanization:'yume',meaning:'dream',kanji:'夢',contains_char_ids:['yu','me']},
+    {id:'hw78',text:'らいねん',romanization:'rainen',meaning:'next year',kanji:'来年',contains_char_ids:['ra','i','ne','n']},
+    {id:'hw79',text:'りょこう',romanization:'ryokou',meaning:'travel',kanji:'旅行',contains_char_ids:['ri','yo','ko','u']},
+    {id:'hw80',text:'れきし',romanization:'rekishi',meaning:'history',kanji:'歴史',contains_char_ids:['re','ki','shi']},
+    {id:'hw81',text:'わかる',romanization:'wakaru',meaning:'to understand',kanji:'分かる',contains_char_ids:['wa','ka','ru']},
+    {id:'hw82',text:'がっこう',romanization:'gakkou',meaning:'school',kanji:'学校',contains_char_ids:['ga','ko','u']},
+    {id:'hw83',text:'ぎんこう',romanization:'ginkou',meaning:'bank',kanji:'銀行',contains_char_ids:['gi','n','ko','u']},
+    {id:'hw84',text:'げんき',romanization:'genki',meaning:'healthy/energetic',kanji:'元気',contains_char_ids:['ge','n','ki']},
+    {id:'hw85',text:'ごはん',romanization:'gohan',meaning:'rice/meal',kanji:'ご飯',contains_char_ids:['go','ha','n']},
+    {id:'hw86',text:'じしょ',romanization:'jisho',meaning:'dictionary',kanji:'辞書',contains_char_ids:['ji','sho']},
+    {id:'hw87',text:'ぜんぶ',romanization:'zenbu',meaning:'everything',kanji:'全部',contains_char_ids:['ze','n','bu']},
+    {id:'hw88',text:'だいがく',romanization:'daigaku',meaning:'university',kanji:'大学',contains_char_ids:['da','i','ga','ku']},
+    {id:'hw89',text:'でんしゃ',romanization:'densha',meaning:'train',kanji:'電車',contains_char_ids:['de','n','sha']},
+    {id:'hw90',text:'どうぶつ',romanization:'doubutsu',meaning:'animal',kanji:'動物',contains_char_ids:['do','u','bu','tsu']},
+    {id:'hw91',text:'ばしょ',romanization:'basho',meaning:'place/location',kanji:'場所',contains_char_ids:['ba','sho']},
+    {id:'hw92',text:'びょういん',romanization:'byouin',meaning:'hospital',kanji:'病院',contains_char_ids:['bi','yo','u','i','n']},
+    {id:'hw93',text:'ぶんか',romanization:'bunka',meaning:'culture',kanji:'文化',contains_char_ids:['bu','n','ka']},
+    {id:'hw94',text:'ぼうし',romanization:'boushi',meaning:'hat',kanji:'帽子',contains_char_ids:['bo','u','shi']},
+    {id:'hw95',text:'まいにち',romanization:'mainichi',meaning:'every day',kanji:'毎日',contains_char_ids:['ma','i','ni','chi']},
+    {id:'hw96',text:'みんな',romanization:'minna',meaning:'everyone',kanji:'皆',contains_char_ids:['mi','n','na']},
+    {id:'hw97',text:'むかし',romanization:'mukashi',meaning:'long ago/past',kanji:'昔',contains_char_ids:['mu','ka','shi']},
+    {id:'hw98',text:'もちろん',romanization:'mochiron',meaning:'of course',kanji:null,contains_char_ids:['mo','chi','ro','n']},
+    {id:'hw99',text:'やすみ',romanization:'yasumi',meaning:'rest/holiday',kanji:'休み',contains_char_ids:['ya','su','mi']},
+    {id:'hw100',text:'ゆうき',romanization:'yuuki',meaning:'courage',kanji:'勇気',contains_char_ids:['yu','u','ki']}
+  ],  phrases: [
+    {id:'hp1',text:'おはようございます',romanization:'ohayou gozaimasu',meaning:'Good morning (formal)',kanji:null,contains_char_ids:['o','ha','yo','u','go','za','i','ma','su']},
+    {id:'hp2',text:'こんにちは',romanization:'konnichiwa',meaning:'Hello / Good afternoon',kanji:null,contains_char_ids:['ko','n','ni','chi','wa']},
+    {id:'hp3',text:'こんばんは',romanization:'konbanwa',meaning:'Good evening',kanji:null,contains_char_ids:['ko','n','ba','n','wa']},
+    {id:'hp4',text:'ありがとうございます',romanization:'arigatou gozaimasu',meaning:'Thank you (formal)',kanji:null,contains_char_ids:['a','ri','ga','to','u','go','za','i','ma','su']},
+    {id:'hp5',text:'すみません',romanization:'sumimasen',meaning:'Excuse me / Sorry',kanji:null,contains_char_ids:['su','mi','ma','se','n']},
+    {id:'hp6',text:'おねがいします',romanization:'onegaishimasu',meaning:'Please (requesting)',kanji:null,contains_char_ids:['o','ne','ga','i','shi','ma','su']},
+    {id:'hp7',text:'はじめまして',romanization:'hajimemashite',meaning:'Nice to meet you',kanji:null,contains_char_ids:['ha','ji','me','ma','shi','te']},
+    {id:'hp8',text:'げんきですか',romanization:'genki desu ka',meaning:'How are you?',kanji:null,contains_char_ids:['ge','n','ki','de','su','ka']},
+    {id:'hp9',text:'わかりません',romanization:'wakarimasen',meaning:'I do not understand',kanji:null,contains_char_ids:['wa','ka','ri','ma','se','n']},
+    {id:'hp10',text:'もういちど',romanization:'mou ichido',meaning:'One more time',kanji:null,contains_char_ids:['mo','u','i','chi','do']},
+    {id:'hp11',text:'いただきます',romanization:'itadakimasu',meaning:'Let us eat (before meal)',kanji:null,contains_char_ids:['i','ta','da','ki','ma','su']},
+    {id:'hp12',text:'ごちそうさまでした',romanization:'gochisousama deshita',meaning:'Thank you for the meal',kanji:null,contains_char_ids:['go','chi','so','u','sa','ma','de','shi','ta']},
+    {id:'hp13',text:'いってきます',romanization:'ittekimasu',meaning:'I am heading out',kanji:null,contains_char_ids:['i','tsu','te','ki','ma','su']},
+    {id:'hp14',text:'ただいま',romanization:'tadaima',meaning:'I am home',kanji:null,contains_char_ids:['ta','da','i','ma']},
+    {id:'hp15',text:'おかえりなさい',romanization:'okaerinasai',meaning:'Welcome home',kanji:null,contains_char_ids:['o','ka','e','ri','na','sa','i']},
+    {id:'hp16',text:'おやすみなさい',romanization:'oyasuminasai',meaning:'Good night',kanji:null,contains_char_ids:['o','ya','su','mi','na','sa','i']},
+    {id:'hp17',text:'さようなら',romanization:'sayounara',meaning:'Goodbye',kanji:null,contains_char_ids:['sa','yo','u','na','ra']},
+    {id:'hp18',text:'またあした',romanization:'mata ashita',meaning:'See you tomorrow',kanji:null,contains_char_ids:['ma','ta','a','shi','ta']},
+    {id:'hp19',text:'おめでとうございます',romanization:'omedetou gozaimasu',meaning:'Congratulations',kanji:null,contains_char_ids:['o','me','de','to','u','go','za','i','ma','su']},
+    {id:'hp20',text:'だいじょうぶですか',romanization:'daijoubu desu ka',meaning:'Are you okay?',kanji:null,contains_char_ids:['da','i','jo','u','bu','de','su','ka']},
+    {id:'hp21',text:'どこですか',romanization:'doko desu ka',meaning:'Where is it?',kanji:null,contains_char_ids:['do','ko','de','su','ka']},
+    {id:'hp22',text:'いくらですか',romanization:'ikura desu ka',meaning:'How much is it?',kanji:null,contains_char_ids:['i','ku','ra','de','su','ka']},
+    {id:'hp23',text:'なんじですか',romanization:'nanji desu ka',meaning:'What time is it?',kanji:null,contains_char_ids:['na','n','ji','de','su','ka']},
+    {id:'hp24',text:'わたしのなまえは',romanization:'watashi no namae wa',meaning:'My name is...',kanji:null,contains_char_ids:['wa','ta','shi','no','na','ma','e','wa']},
+    {id:'hp25',text:'にほんごをべんきょうしています',romanization:'nihongo wo benkyou shiteimasu',meaning:'I am studying Japanese',kanji:null,contains_char_ids:['ni','ho','n','go','wo','be','n','kyo','u','shi','te','i','ma','su']},
+    {id:'hp26',text:'すきです',romanization:'suki desu',meaning:'I like it',kanji:null,contains_char_ids:['su','ki','de','su']},
+    {id:'hp27',text:'きれいですね',romanization:'kirei desu ne',meaning:'It is beautiful, is it not?',kanji:null,contains_char_ids:['ki','re','i','de','su','ne']},
+    {id:'hp28',text:'おいしいです',romanization:'oishii desu',meaning:'It is delicious',kanji:null,contains_char_ids:['o','i','shi','i','de','su']},
+    {id:'hp29',text:'たのしかった',romanization:'tanoshikatta',meaning:'It was fun',kanji:null,contains_char_ids:['ta','no','shi','ka','tsu','ta']},
+    {id:'hp30',text:'むずかしいですね',romanization:'muzukashii desu ne',meaning:'It is difficult, is it not?',kanji:null,contains_char_ids:['mu','zu','ka','shi','i','de','su','ne']},
+    {id:'hp31',text:'もっとゆっくり',romanization:'motto yukkuri',meaning:'More slowly',kanji:null,contains_char_ids:['mo','tsu','to','yu','ku','ri']},
+    {id:'hp32',text:'ちょっとまって',romanization:'chotto matte',meaning:'Wait a moment',kanji:null,contains_char_ids:['chi','yo','tsu','to','ma','tsu','te']},
+    {id:'hp33',text:'いっしょにいきましょう',romanization:'issho ni ikimashou',meaning:'Let us go together',kanji:null,contains_char_ids:['i','sho','ni','i','ki','ma','sho','u']},
+    {id:'hp34',text:'なにがすきですか',romanization:'nani ga suki desu ka',meaning:'What do you like?',kanji:null,contains_char_ids:['na','ni','ga','su','ki','de','su','ka']},
+    {id:'hp35',text:'どこからきましたか',romanization:'doko kara kimashita ka',meaning:'Where are you from?',kanji:null,contains_char_ids:['do','ko','ka','ra','ki','ma','shi','ta','ka']},
+    {id:'hp36',text:'おみずをください',romanization:'omizu wo kudasai',meaning:'Please give me water',kanji:null,contains_char_ids:['o','mi','zu','wo','ku','da','sa','i']},
+    {id:'hp37',text:'きをつけて',romanization:'ki wo tsukete',meaning:'Take care / Be careful',kanji:null,contains_char_ids:['ki','wo','tsu','ke','te']},
+    {id:'hp38',text:'おだいじに',romanization:'odaiji ni',meaning:'Get well soon',kanji:null,contains_char_ids:['o','da','i','ji','ni']},
+    {id:'hp39',text:'よろしくおねがいします',romanization:'yoroshiku onegaishimasu',meaning:'Please treat me well',kanji:null,contains_char_ids:['yo','ro','shi','ku','o','ne','ga','i','shi','ma','su']},
+    {id:'hp40',text:'しつれいします',romanization:'shitsurei shimasu',meaning:'Excuse me (formal)',kanji:null,contains_char_ids:['shi','tsu','re','i','shi','ma','su']},
+    {id:'hp41',text:'もしもし',romanization:'moshi moshi',meaning:'Hello (on phone)',kanji:null,contains_char_ids:['mo','shi','mo','shi']},
+    {id:'hp42',text:'なるほど',romanization:'naruhodo',meaning:'I see / I understand',kanji:null,contains_char_ids:['na','ru','ho','do']},
+    {id:'hp43',text:'そうですね',romanization:'sou desu ne',meaning:'That is right / I see',kanji:null,contains_char_ids:['so','u','de','su','ne']},
+    {id:'hp44',text:'ほんとうですか',romanization:'hontou desu ka',meaning:'Really? Is that true?',kanji:null,contains_char_ids:['ho','n','to','u','de','su','ka']},
+    {id:'hp45',text:'だいすきです',romanization:'daisuki desu',meaning:'I love it / I really like it',kanji:null,contains_char_ids:['da','i','su','ki','de','su']},
+    {id:'hp46',text:'がんばって',romanization:'ganbatte',meaning:'Do your best! / Good luck!',kanji:null,contains_char_ids:['ga','n','ba','tsu','te']},
+    {id:'hp47',text:'おつかれさまでした',romanization:'otsukaresama deshita',meaning:'Good work / Thanks for your hard work',kanji:null,contains_char_ids:['o','tsu','ka','re','sa','ma','de','shi','ta']},
+    {id:'hp48',text:'わかりました',romanization:'wakarimashita',meaning:'I understood',kanji:null,contains_char_ids:['wa','ka','ri','ma','shi','ta']},
+    {id:'hp49',text:'しりません',romanization:'shirimasen',meaning:'I do not know',kanji:null,contains_char_ids:['shi','ri','ma','se','n']},
+    {id:'hp50',text:'またね',romanization:'mata ne',meaning:'See you / Bye (casual)',kanji:null,contains_char_ids:['ma','ta','ne']},
+    {id:'hp51',text:'どういたしまして',romanization:'dou itashimashite',meaning:'You are welcome',kanji:null,contains_char_ids:['do','u','i','ta','shi','ma','shi','te']},
+    {id:'hp52',text:'ごめんなさい',romanization:'gomen nasai',meaning:'I am sorry',kanji:null,contains_char_ids:['go','me','n','na','sa','i']},
+    {id:'hp53',text:'きょうはいいてんきですね',romanization:'kyou wa ii tenki desu ne',meaning:'The weather is nice today',kanji:null,contains_char_ids:['ki','yo','u','wa','i','i','te','n','ki','de','su','ne']},
+    {id:'hp54',text:'さむいですね',romanization:'samui desu ne',meaning:'It is cold, is it not?',kanji:null,contains_char_ids:['sa','mu','i','de','su','ne']},
+    {id:'hp55',text:'あついですね',romanization:'atsui desu ne',meaning:'It is hot, is it not?',kanji:null,contains_char_ids:['a','tsu','i','de','su','ne']},
+    {id:'hp56',text:'なにをしていますか',romanization:'nani wo shite imasu ka',meaning:'What are you doing?',kanji:null,contains_char_ids:['na','ni','wo','shi','te','i','ma','su','ka']},
+    {id:'hp57',text:'おなかがすいた',romanization:'onaka ga suita',meaning:'I am hungry',kanji:null,contains_char_ids:['o','na','ka','ga','su','i','ta']},
+    {id:'hp58',text:'つかれました',romanization:'tsukaremashita',meaning:'I am tired',kanji:null,contains_char_ids:['tsu','ka','re','ma','shi','ta']},
+    {id:'hp59',text:'うれしいです',romanization:'ureshii desu',meaning:'I am happy',kanji:null,contains_char_ids:['u','re','shi','i','de','su']},
+    {id:'hp60',text:'かなしいです',romanization:'kanashii desu',meaning:'I am sad',kanji:null,contains_char_ids:['ka','na','shi','i','de','su']},
+    {id:'hp61',text:'たいへんでしたね',romanization:'taihen deshita ne',meaning:'That must have been tough',kanji:null,contains_char_ids:['ta','i','he','n','de','shi','ta','ne']},
+    {id:'hp62',text:'よかったですね',romanization:'yokatta desu ne',meaning:'That is great / I am glad',kanji:null,contains_char_ids:['yo','ka','tsu','ta','de','su','ne']},
+    {id:'hp63',text:'やってみます',romanization:'yatte mimasu',meaning:'I will give it a try',kanji:null,contains_char_ids:['ya','tsu','te','mi','ma','su']},
+    {id:'hp64',text:'むりです',romanization:'muri desu',meaning:'It is impossible / I cannot',kanji:null,contains_char_ids:['mu','ri','de','su']},
+    {id:'hp65',text:'だいじょうぶです',romanization:'daijoubu desu',meaning:'It is okay / I am fine',kanji:null,contains_char_ids:['da','i','jo','u','bu','de','su']},
+    {id:'hp66',text:'きにしないで',romanization:'ki ni shinaide',meaning:'Do not worry about it',kanji:null,contains_char_ids:['ki','ni','shi','na','i','de']},
+    {id:'hp67',text:'ゆっくりやすんで',romanization:'yukkuri yasunde',meaning:'Rest well / Take it easy',kanji:null,contains_char_ids:['yu','ku','ri','ya','su','n','de']},
+    {id:'hp68',text:'いいですね',romanization:'ii desu ne',meaning:'That is good / Sounds good',kanji:null,contains_char_ids:['i','i','de','su','ne']},
+    {id:'hp69',text:'たのしみにしています',romanization:'tanoshimi ni shite imasu',meaning:'I am looking forward to it',kanji:null,contains_char_ids:['ta','no','shi','mi','ni','shi','te','i','ma','su']},
+    {id:'hp70',text:'おせわになりました',romanization:'osewa ni narimashita',meaning:'Thank you for your help/care',kanji:null,contains_char_ids:['o','se','wa','ni','na','ri','ma','shi','ta']},
+    {id:'hp71',text:'あとでね',romanization:'atode ne',meaning:'See you later',kanji:null,contains_char_ids:['a','to','de','ne']},
+    {id:'hp72',text:'げんきでね',romanization:'genki de ne',meaning:'Take care of yourself',kanji:null,contains_char_ids:['ge','n','ki','de','ne']},
+    {id:'hp73',text:'すみませんでした',romanization:'sumimasen deshita',meaning:'I am sorry (past)',kanji:null,contains_char_ids:['su','mi','ma','se','n','de','shi','ta']},
+    {id:'hp74',text:'てをあらって',romanization:'te wo aratte',meaning:'Wash your hands',kanji:null,contains_char_ids:['te','wo','a','ra','tsu','te']},
+    {id:'hp75',text:'はやくねて',romanization:'hayaku nete',meaning:'Go to bed early',kanji:null,contains_char_ids:['ha','ya','ku','ne','te']},
+    {id:'hp76',text:'しずかにして',romanization:'shizuka ni shite',meaning:'Please be quiet',kanji:null,contains_char_ids:['shi','zu','ka','ni','shi','te']},
+    {id:'hp77',text:'もうすこしまって',romanization:'mou sukoshi matte',meaning:'Please wait a little more',kanji:null,contains_char_ids:['mo','u','su','ko','shi','ma','tsu','te']},
+    {id:'hp78',text:'のどがかわいた',romanization:'nodo ga kawaita',meaning:'I am thirsty',kanji:null,contains_char_ids:['no','do','ga','ka','wa','i','ta']},
+    {id:'hp79',text:'びっくりした',romanization:'bikkuri shita',meaning:'I was surprised',kanji:null,contains_char_ids:['bi','ku','ri','shi','ta']},
+    {id:'hp80',text:'まあまあです',romanization:'maa maa desu',meaning:'So-so / Not bad',kanji:null,contains_char_ids:['ma','a','ma','a','de','su']},
+    {id:'hp81',text:'ちょうどいい',romanization:'choudo ii',meaning:'Just right / Perfect',kanji:null,contains_char_ids:['chi','yo','u','do','i','i']},
+    {id:'hp82',text:'しんぱいしないで',romanization:'shinpai shinaide',meaning:'Do not worry',kanji:null,contains_char_ids:['shi','n','pa','i','shi','na','i','de']},
+    {id:'hp83',text:'ほんをよむ',romanization:'hon wo yomu',meaning:'To read a book',kanji:null,contains_char_ids:['ho','n','wo','yo','mu']},
+    {id:'hp84',text:'でんしゃにのる',romanization:'densha ni noru',meaning:'To ride the train',kanji:null,contains_char_ids:['de','n','sha','ni','no','ru']},
+    {id:'hp85',text:'がっこうへいく',romanization:'gakkou e iku',meaning:'To go to school',kanji:null,contains_char_ids:['ga','ko','u','e','i','ku']},
+    {id:'hp86',text:'あさごはんをたべた',romanization:'asagohan wo tabeta',meaning:'I ate breakfast',kanji:null,contains_char_ids:['a','sa','go','ha','n','wo','ta','be','ta']},
+    {id:'hp87',text:'おさきにどうぞ',romanization:'osaki ni douzo',meaning:'After you / Please go ahead',kanji:null,contains_char_ids:['o','sa','ki','ni','do','u','zo']},
+    {id:'hp88',text:'これをみて',romanization:'kore wo mite',meaning:'Look at this',kanji:null,contains_char_ids:['ko','re','wo','mi','te']},
+    {id:'hp89',text:'たすけてください',romanization:'tasukete kudasai',meaning:'Please help me',kanji:null,contains_char_ids:['ta','su','ke','te','ku','da','sa','i']},
+    {id:'hp90',text:'どのくらいかかりますか',romanization:'dono kurai kakarimasu ka',meaning:'How long will it take?',kanji:null,contains_char_ids:['do','no','ku','ra','i','ka','ka','ri','ma','su','ka']},
+    {id:'hp91',text:'にほんはすきですか',romanization:'nihon wa suki desu ka',meaning:'Do you like Japan?',kanji:null,contains_char_ids:['ni','ho','n','wa','su','ki','de','su','ka']},
+    {id:'hp92',text:'えいごがはなせますか',romanization:'eigo ga hanasemasu ka',meaning:'Can you speak English?',kanji:null,contains_char_ids:['e','i','go','ga','ha','na','se','ma','su','ka']},
+    {id:'hp93',text:'ねむいです',romanization:'nemui desu',meaning:'I am sleepy',kanji:null,contains_char_ids:['ne','mu','i','de','su']},
+    {id:'hp94',text:'これからもよろしく',romanization:'korekara mo yoroshiku',meaning:'Please continue to support me',kanji:null,contains_char_ids:['ko','re','ka','ra','mo','yo','ro','shi','ku']},
+    {id:'hp95',text:'たのしんでね',romanization:'tanoshinde ne',meaning:'Have fun, okay?',kanji:null,contains_char_ids:['ta','no','shi','n','de','ne']},
+    {id:'hp96',text:'きぶんはどうですか',romanization:'kibun wa dou desu ka',meaning:'How are you feeling?',kanji:null,contains_char_ids:['ki','bu','n','wa','do','u','de','su','ka']},
+    {id:'hp97',text:'むしあつい',romanization:'mushiatsui',meaning:'Hot and humid',kanji:null,contains_char_ids:['mu','shi','a','tsu','i']},
+    {id:'hp98',text:'ゆっくりはなして',romanization:'yukkuri hanashite',meaning:'Please speak slowly',kanji:null,contains_char_ids:['yu','ku','ri','ha','na','shi','te']},
+    {id:'hp99',text:'もうすぐです',romanization:'mou sugu desu',meaning:'It is almost/soon',kanji:null,contains_char_ids:['mo','u','su','gu','de','su']},
+    {id:'hp100',text:'またいつかね',romanization:'mata itsuka ne',meaning:'See you again someday',kanji:null,contains_char_ids:['ma','ta','i','tsu','ka','ne']}
+  ]
+};const KATAKANA_DATA = {
+  characters: [
+    {id:'kA',char:'ア',romanization:'a'},{id:'kI',char:'イ',romanization:'i'},{id:'kU',char:'ウ',romanization:'u'},{id:'kE',char:'エ',romanization:'e'},{id:'kO',char:'オ',romanization:'o'},
+    {id:'kKA',char:'カ',romanization:'ka'},{id:'kKI',char:'キ',romanization:'ki'},{id:'kKU',char:'ク',romanization:'ku'},{id:'kKE',char:'ケ',romanization:'ke'},{id:'kKO',char:'コ',romanization:'ko'},
+    {id:'kSA',char:'サ',romanization:'sa'},{id:'kSHI',char:'シ',romanization:'shi'},{id:'kSU',char:'ス',romanization:'su'},{id:'kSE',char:'セ',romanization:'se'},{id:'kSO',char:'ソ',romanization:'so'},
+    {id:'kTA',char:'タ',romanization:'ta'},{id:'kCHI',char:'チ',romanization:'chi'},{id:'kTSU',char:'ツ',romanization:'tsu'},{id:'kTE',char:'テ',romanization:'te'},{id:'kTO',char:'ト',romanization:'to'},
+    {id:'kNA',char:'ナ',romanization:'na'},{id:'kNI',char:'ニ',romanization:'ni'},{id:'kNU',char:'ヌ',romanization:'nu'},{id:'kNE',char:'ネ',romanization:'ne'},{id:'kNO',char:'ノ',romanization:'no'},
+    {id:'kHA',char:'ハ',romanization:'ha'},{id:'kHI',char:'ヒ',romanization:'hi'},{id:'kFU',char:'フ',romanization:'fu'},{id:'kHE',char:'ヘ',romanization:'he'},{id:'kHO',char:'ホ',romanization:'ho'},
+    {id:'kMA',char:'マ',romanization:'ma'},{id:'kMI',char:'ミ',romanization:'mi'},{id:'kMU',char:'ム',romanization:'mu'},{id:'kME',char:'メ',romanization:'me'},{id:'kMO',char:'モ',romanization:'mo'},
+    {id:'kYA',char:'ヤ',romanization:'ya'},{id:'kYU',char:'ユ',romanization:'yu'},{id:'kYO',char:'ヨ',romanization:'yo'},
+    {id:'kRA',char:'ラ',romanization:'ra'},{id:'kRI',char:'リ',romanization:'ri'},{id:'kRU',char:'ル',romanization:'ru'},{id:'kRE',char:'レ',romanization:'re'},{id:'kRO',char:'ロ',romanization:'ro'},
+    {id:'kWA',char:'ワ',romanization:'wa'},{id:'kWO',char:'ヲ',romanization:'wo'},{id:'kN',char:'ン',romanization:'n'},
+    {id:'kGA',char:'ガ',romanization:'ga'},{id:'kGI',char:'ギ',romanization:'gi'},{id:'kGU',char:'グ',romanization:'gu'},{id:'kGE',char:'ゲ',romanization:'ge'},{id:'kGO',char:'ゴ',romanization:'go'},
+    {id:'kZA',char:'ザ',romanization:'za'},{id:'kJI',char:'ジ',romanization:'ji'},{id:'kZU',char:'ズ',romanization:'zu'},{id:'kZE',char:'ゼ',romanization:'ze'},{id:'kZO',char:'ゾ',romanization:'zo'},
+    {id:'kDA',char:'ダ',romanization:'da'},{id:'kDI',char:'ヂ',romanization:'di'},{id:'kDU',char:'ヅ',romanization:'du'},{id:'kDE',char:'デ',romanization:'de'},{id:'kDO',char:'ド',romanization:'do'},
+    {id:'kBA',char:'バ',romanization:'ba'},{id:'kBI',char:'ビ',romanization:'bi'},{id:'kBU',char:'ブ',romanization:'bu'},{id:'kBE',char:'ベ',romanization:'be'},{id:'kBO',char:'ボ',romanization:'bo'},
+    {id:'kPA',char:'パ',romanization:'pa'},{id:'kPI',char:'ピ',romanization:'pi'},{id:'kPU',char:'プ',romanization:'pu'},{id:'kPE',char:'ペ',romanization:'pe'},{id:'kPO',char:'ポ',romanization:'po'}
+  ],  words: [
+    {id:'kw1',text:'コーヒー',romanization:'koohii',meaning:'coffee',origin:'English',kanji:null,contains_char_ids:['kKO','kHI']},
+    {id:'kw2',text:'テレビ',romanization:'terebi',meaning:'television',origin:'English',kanji:null,contains_char_ids:['kTE','kRE','kBI']},
+    {id:'kw3',text:'ラジオ',romanization:'rajio',meaning:'radio',origin:'English',kanji:null,contains_char_ids:['kRA','kJI','kO']},
+    {id:'kw4',text:'カメラ',romanization:'kamera',meaning:'camera',origin:'English',kanji:null,contains_char_ids:['kKA','kME','kRA']},
+    {id:'kw5',text:'パソコン',romanization:'pasokon',meaning:'personal computer',origin:'English (PC)',kanji:null,contains_char_ids:['kPA','kSO','kKO','kN']},
+    {id:'kw6',text:'スマホ',romanization:'sumaho',meaning:'smartphone',origin:'English',kanji:null,contains_char_ids:['kSU','kMA','kHO']},
+    {id:'kw7',text:'インターネット',romanization:'intaanetto',meaning:'internet',origin:'English',kanji:null,contains_char_ids:['kI','kN','kTA','kNE','kTO']},
+    {id:'kw8',text:'メール',romanization:'meeru',meaning:'email',origin:'English',kanji:null,contains_char_ids:['kME','kRU']},
+    {id:'kw9',text:'アプリ',romanization:'apuri',meaning:'app',origin:'English',kanji:null,contains_char_ids:['kA','kPU','kRI']},
+    {id:'kw10',text:'ゲーム',romanization:'geemu',meaning:'game',origin:'English',kanji:null,contains_char_ids:['kGE','kMU']},
+    {id:'kw11',text:'アイスクリーム',romanization:'aisukuriimu',meaning:'ice cream',origin:'English',kanji:null,contains_char_ids:['kA','kI','kSU','kKU','kRI','kMU']},
+    {id:'kw12',text:'ケーキ',romanization:'keeki',meaning:'cake',origin:'English',kanji:null,contains_char_ids:['kKE','kKI']},
+    {id:'kw13',text:'パン',romanization:'pan',meaning:'bread',origin:'Portuguese',kanji:null,contains_char_ids:['kPA','kN']},
+    {id:'kw14',text:'バター',romanization:'bataa',meaning:'butter',origin:'English',kanji:null,contains_char_ids:['kBA','kTA']},
+    {id:'kw15',text:'チーズ',romanization:'chiizu',meaning:'cheese',origin:'English',kanji:null,contains_char_ids:['kCHI','kZU']},
+    {id:'kw16',text:'ミルク',romanization:'miruku',meaning:'milk',origin:'English',kanji:null,contains_char_ids:['kMI','kRU','kKU']},
+    {id:'kw17',text:'ジュース',romanization:'juusu',meaning:'juice',origin:'English',kanji:null,contains_char_ids:['kJI','kSU']},
+    {id:'kw18',text:'ビール',romanization:'biiru',meaning:'beer',origin:'Dutch',kanji:'麦酒',contains_char_ids:['kBI','kRU']},
+    {id:'kw19',text:'ワイン',romanization:'wain',meaning:'wine',origin:'English',kanji:null,contains_char_ids:['kWA','kI','kN']},
+    {id:'kw20',text:'ウイスキー',romanization:'uisukii',meaning:'whisky',origin:'English',kanji:null,contains_char_ids:['kU','kI','kSU','kKI']},
+    {id:'kw21',text:'サラダ',romanization:'sarada',meaning:'salad',origin:'English',kanji:null,contains_char_ids:['kSA','kRA','kDA']},
+    {id:'kw22',text:'スープ',romanization:'suupu',meaning:'soup',origin:'English',kanji:null,contains_char_ids:['kSU','kPU']},
+    {id:'kw23',text:'ピザ',romanization:'piza',meaning:'pizza',origin:'Italian',kanji:null,contains_char_ids:['kPI','kZA']},
+    {id:'kw24',text:'ハンバーガー',romanization:'hanbaagaa',meaning:'hamburger',origin:'English',kanji:null,contains_char_ids:['kHA','kN','kBA','kGA']},
+    {id:'kw25',text:'カレー',romanization:'karee',meaning:'curry',origin:'English',kanji:null,contains_char_ids:['kKA','kRE']},
+    {id:'kw26',text:'ステーキ',romanization:'suteeki',meaning:'steak',origin:'English',kanji:null,contains_char_ids:['kSU','kTE','kKI']},
+    {id:'kw27',text:'チキン',romanization:'chikin',meaning:'chicken',origin:'English',kanji:null,contains_char_ids:['kCHI','kKI','kN']},
+    {id:'kw28',text:'ポテト',romanization:'poteto',meaning:'potato',origin:'English',kanji:null,contains_char_ids:['kPO','kTE','kTO']},
+    {id:'kw29',text:'トマト',romanization:'tomato',meaning:'tomato',origin:'Spanish',kanji:null,contains_char_ids:['kTO','kMA','kTO']},
+    {id:'kw30',text:'アボカド',romanization:'abokado',meaning:'avocado',origin:'Spanish',kanji:null,contains_char_ids:['kA','kBO','kKA','kDO']},
+    {id:'kw31',text:'アメリカ',romanization:'amerika',meaning:'America / USA',origin:'Place name',kanji:'米国',contains_char_ids:['kA','kME','kRI','kKA']},
+    {id:'kw32',text:'イギリス',romanization:'igirisu',meaning:'United Kingdom',origin:'Place name',kanji:'英国',contains_char_ids:['kI','kGI','kRI','kSU']},
+    {id:'kw33',text:'フランス',romanization:'furansu',meaning:'France',origin:'Place name',kanji:'仏国',contains_char_ids:['kFU','kRA','kN','kSU']},
+    {id:'kw34',text:'ドイツ',romanization:'doitsu',meaning:'Germany',origin:'Place name',kanji:'独逸',contains_char_ids:['kDO','kI','kTSU']},
+    {id:'kw35',text:'イタリア',romanization:'itaria',meaning:'Italy',origin:'Place name',kanji:null,contains_char_ids:['kI','kTA','kRI','kA']},
+    {id:'kw36',text:'スペイン',romanization:'supein',meaning:'Spain',origin:'Place name',kanji:null,contains_char_ids:['kSU','kPE','kI','kN']},
+    {id:'kw37',text:'インド',romanization:'indo',meaning:'India',origin:'Place name',kanji:'印度',contains_char_ids:['kI','kN','kDO']},
+    {id:'kw38',text:'ブラジル',romanization:'burajiru',meaning:'Brazil',origin:'Place name',kanji:null,contains_char_ids:['kBU','kRA','kJI','kRU']},
+    {id:'kw39',text:'オーストラリア',romanization:'oosutoraria',meaning:'Australia',origin:'Place name',kanji:null,contains_char_ids:['kO','kSU','kTO','kRA','kRI','kA']},
+    {id:'kw40',text:'カナダ',romanization:'kanada',meaning:'Canada',origin:'Place name',kanji:null,contains_char_ids:['kKA','kNA','kDA']},
+    {id:'kw41',text:'テーブル',romanization:'teeburu',meaning:'table',origin:'English',kanji:null,contains_char_ids:['kTE','kBU','kRU']},
+    {id:'kw42',text:'ドア',romanization:'doa',meaning:'door',origin:'English',kanji:null,contains_char_ids:['kDO','kA']},
+    {id:'kw43',text:'ソファ',romanization:'sofa',meaning:'sofa',origin:'English',kanji:null,contains_char_ids:['kSO','kFA']},
+    {id:'kw44',text:'ベッド',romanization:'beddo',meaning:'bed',origin:'English',kanji:null,contains_char_ids:['kBE','kDO']},
+    {id:'kw45',text:'カーテン',romanization:'kaaten',meaning:'curtain',origin:'English',kanji:null,contains_char_ids:['kKA','kTE','kN']},
+    {id:'kw46',text:'シャワー',romanization:'shawaa',meaning:'shower',origin:'English',kanji:null,contains_char_ids:['kSHI','kA','kWA']},
+    {id:'kw47',text:'トイレ',romanization:'toire',meaning:'toilet',origin:'English',kanji:null,contains_char_ids:['kTO','kI','kRE']},
+    {id:'kw48',text:'エアコン',romanization:'eakon',meaning:'air conditioner',origin:'English',kanji:null,contains_char_ids:['kE','kA','kKO','kN']},
+    {id:'kw49',text:'ランプ',romanization:'ranpu',meaning:'lamp',origin:'English',kanji:null,contains_char_ids:['kRA','kN','kPU']},
+    {id:'kw50',text:'キッチン',romanization:'kicchin',meaning:'kitchen',origin:'English',kanji:null,contains_char_ids:['kKI','kCHI','kN']},
+    {id:'kw51',text:'スーツ',romanization:'suutsu',meaning:'suit',origin:'English',kanji:null,contains_char_ids:['kSU','kTSU']},
+    {id:'kw52',text:'シャツ',romanization:'shatsu',meaning:'shirt',origin:'English',kanji:null,contains_char_ids:['kSHI','kA','kTSU']},
+    {id:'kw53',text:'ジーンズ',romanization:'jiinzu',meaning:'jeans',origin:'English',kanji:null,contains_char_ids:['kJI','kN','kZU']},
+    {id:'kw54',text:'コート',romanization:'kooto',meaning:'coat',origin:'English',kanji:null,contains_char_ids:['kKO','kTO']},
+    {id:'kw55',text:'ジャケット',romanization:'jaketto',meaning:'jacket',origin:'English',kanji:null,contains_char_ids:['kJI','kA','kKE','kTO']},
+    {id:'kw56',text:'ネクタイ',romanization:'nekutai',meaning:'necktie',origin:'English',kanji:null,contains_char_ids:['kNE','kKU','kTA','kI']},
+    {id:'kw57',text:'スカート',romanization:'sukaato',meaning:'skirt',origin:'English',kanji:null,contains_char_ids:['kSU','kKA','kTO']},
+    {id:'kw58',text:'ブーツ',romanization:'buutsu',meaning:'boots',origin:'English',kanji:null,contains_char_ids:['kBU','kTSU']},
+    {id:'kw59',text:'サンダル',romanization:'sandaru',meaning:'sandals',origin:'English',kanji:null,contains_char_ids:['kSA','kN','kDA','kRU']},
+    {id:'kw60',text:'バッグ',romanization:'baggu',meaning:'bag',origin:'English',kanji:null,contains_char_ids:['kBA','kGU']},
+    {id:'kw61',text:'サッカー',romanization:'sakkaa',meaning:'soccer / football',origin:'English',kanji:null,contains_char_ids:['kSA','kKA']},
+    {id:'kw62',text:'バスケット',romanization:'basuketto',meaning:'basketball',origin:'English',kanji:null,contains_char_ids:['kBA','kSU','kKE','kTO']},
+    {id:'kw63',text:'テニス',romanization:'tenisu',meaning:'tennis',origin:'English',kanji:null,contains_char_ids:['kTE','kNI','kSU']},
+    {id:'kw64',text:'ゴルフ',romanization:'gorufu',meaning:'golf',origin:'English',kanji:null,contains_char_ids:['kGO','kRU','kFU']},
+    {id:'kw65',text:'スキー',romanization:'sukii',meaning:'skiing',origin:'Norwegian',kanji:null,contains_char_ids:['kSU','kKI']},
+    {id:'kw66',text:'スポーツ',romanization:'supootsu',meaning:'sports',origin:'English',kanji:null,contains_char_ids:['kSU','kPO','kTSU']},
+    {id:'kw67',text:'ジム',romanization:'jimu',meaning:'gym',origin:'English',kanji:null,contains_char_ids:['kJI','kMU']},
+    {id:'kw68',text:'プール',romanization:'puuru',meaning:'swimming pool',origin:'English',kanji:null,contains_char_ids:['kPU','kRU']},
+    {id:'kw69',text:'マラソン',romanization:'marason',meaning:'marathon',origin:'Greek / English',kanji:null,contains_char_ids:['kMA','kRA','kSO','kN']},
+    {id:'kw70',text:'オリンピック',romanization:'orinpikku',meaning:'Olympics',origin:'Greek',kanji:null,contains_char_ids:['kO','kRI','kN','kPI','kKU']},
+    {id:'kw71',text:'オフィス',romanization:'ofisu',meaning:'office',origin:'English',kanji:null,contains_char_ids:['kO','kFU','kI','kSU']},
+    {id:'kw72',text:'ビジネス',romanization:'bijinesu',meaning:'business',origin:'English',kanji:null,contains_char_ids:['kBI','kJI','kNE','kSU']},
+    {id:'kw73',text:'プロジェクト',romanization:'purojekuto',meaning:'project',origin:'English',kanji:null,contains_char_ids:['kPU','kRO','kJI','kKU','kTO']},
+    {id:'kw74',text:'ミーティング',romanization:'miitingu',meaning:'meeting',origin:'English',kanji:null,contains_char_ids:['kMI','kI','kN','kGU']},
+    {id:'kw75',text:'レポート',romanization:'repooto',meaning:'report',origin:'English',kanji:null,contains_char_ids:['kRE','kPO','kTO']},
+    {id:'kw76',text:'コピー',romanization:'kopii',meaning:'copy / photocopy',origin:'English',kanji:null,contains_char_ids:['kKO','kPI']},
+    {id:'kw77',text:'プリンター',romanization:'purintaa',meaning:'printer',origin:'English',kanji:null,contains_char_ids:['kPU','kRI','kN','kTA']},
+    {id:'kw78',text:'データ',romanization:'deeta',meaning:'data',origin:'English',kanji:null,contains_char_ids:['kDE','kTA']},
+    {id:'kw79',text:'システム',romanization:'shisutemu',meaning:'system',origin:'English',kanji:null,contains_char_ids:['kSHI','kSU','kTE','kMU']},
+    {id:'kw80',text:'ソフトウェア',romanization:'sofutowea',meaning:'software',origin:'English',kanji:null,contains_char_ids:['kSO','kFU','kTO','kWA','kE','kA']},
+    {id:'kw81',text:'ライオン',romanization:'raion',meaning:'lion',origin:'English',kanji:null,contains_char_ids:['kRA','kI','kO','kN']},
+    {id:'kw82',text:'ゴリラ',romanization:'gorira',meaning:'gorilla',origin:'English',kanji:null,contains_char_ids:['kGO','kRI','kRA']},
+    {id:'kw83',text:'ペンギン',romanization:'pengin',meaning:'penguin',origin:'English',kanji:null,contains_char_ids:['kPE','kN','kGI','kN']},
+    {id:'kw84',text:'パンダ',romanization:'panda',meaning:'panda',origin:'Chinese',kanji:'熊猫',contains_char_ids:['kPA','kN','kDA']},
+    {id:'kw85',text:'コアラ',romanization:'koara',meaning:'koala',origin:'Aboriginal',kanji:null,contains_char_ids:['kKO','kA','kRA']},
+    {id:'kw86',text:'カンガルー',romanization:'kangaru',meaning:'kangaroo',origin:'Aboriginal',kanji:null,contains_char_ids:['kKA','kN','kGA','kRU']},
+    {id:'kw87',text:'ペット',romanization:'petto',meaning:'pet',origin:'English',kanji:null,contains_char_ids:['kPE','kTO']},
+    {id:'kw88',text:'パーティー',romanization:'paatii',meaning:'party',origin:'English',kanji:null,contains_char_ids:['kPA','kTI']},
+    {id:'kw89',text:'コンサート',romanization:'konsaato',meaning:'concert',origin:'English',kanji:null,contains_char_ids:['kKO','kN','kSA','kTO']},
+    {id:'kw90',text:'ホテル',romanization:'hoteru',meaning:'hotel',origin:'English',kanji:null,contains_char_ids:['kHO','kTE','kRU']},
+    {id:'kw91',text:'レストラン',romanization:'resutoran',meaning:'restaurant',origin:'French',kanji:null,contains_char_ids:['kRE','kSU','kTO','kRA','kN']},
+    {id:'kw92',text:'スーパー',romanization:'suupaa',meaning:'supermarket',origin:'English',kanji:null,contains_char_ids:['kSU','kPA']},
+    {id:'kw93',text:'デパート',romanization:'depaato',meaning:'department store',origin:'English',kanji:null,contains_char_ids:['kDE','kPA','kTO']},
+    {id:'kw94',text:'コンビニ',romanization:'konbini',meaning:'convenience store',origin:'English',kanji:null,contains_char_ids:['kKO','kN','kBI','kNI']},
+    {id:'kw95',text:'バス',romanization:'basu',meaning:'bus',origin:'English',kanji:null,contains_char_ids:['kBA','kSU']},
+    {id:'kw96',text:'タクシー',romanization:'takushii',meaning:'taxi',origin:'English',kanji:null,contains_char_ids:['kTA','kKU','kSHI']},
+    {id:'kw97',text:'エレベーター',romanization:'erebeetaa',meaning:'elevator',origin:'English',kanji:null,contains_char_ids:['kE','kRE','kBE','kTA']},
+    {id:'kw98',text:'エスカレーター',romanization:'esukareetaa',meaning:'escalator',origin:'English',kanji:null,contains_char_ids:['kE','kSU','kKA','kRE','kTA']},
+    {id:'kw99',text:'ガソリン',romanization:'gasorin',meaning:'gasoline / petrol',origin:'English',kanji:null,contains_char_ids:['kGA','kSO','kRI','kN']},
+    {id:'kw100',text:'ガレージ',romanization:'gareeji',meaning:'garage',origin:'English',kanji:null,contains_char_ids:['kGA','kRE','kJI']},
+    {id:'kw101',text:'ピアノ',romanization:'piano',meaning:'piano',origin:'Italian',kanji:null,contains_char_ids:['kPI','kA','kNO']},
+    {id:'kw102',text:'ギター',romanization:'gitaa',meaning:'guitar',origin:'Spanish',kanji:null,contains_char_ids:['kGI','kTA']},
+    {id:'kw103',text:'ドラム',romanization:'doramu',meaning:'drums',origin:'English',kanji:null,contains_char_ids:['kDO','kRA','kMU']},
+    {id:'kw104',text:'バイオリン',romanization:'baiorin',meaning:'violin',origin:'Italian',kanji:null,contains_char_ids:['kBA','kI','kO','kRI','kN']},
+    {id:'kw105',text:'マイク',romanization:'maiku',meaning:'microphone',origin:'English',kanji:null,contains_char_ids:['kMA','kI','kKU']},
+    {id:'kw106',text:'アルバム',romanization:'arubamu',meaning:'album',origin:'English',kanji:null,contains_char_ids:['kA','kRU','kBA','kMU']},
+    {id:'kw107',text:'ライブ',romanization:'raibu',meaning:'live performance',origin:'English',kanji:null,contains_char_ids:['kRA','kI','kBU']},
+    {id:'kw108',text:'チケット',romanization:'chiketto',meaning:'ticket',origin:'English',kanji:null,contains_char_ids:['kCHI','kKE','kTO']},
+    {id:'kw109',text:'スタジアム',romanization:'sutajiamu',meaning:'stadium',origin:'English',kanji:null,contains_char_ids:['kSU','kTA','kJI','kA','kMU']},
+    {id:'kw110',text:'ニュース',romanization:'nyuusu',meaning:'news',origin:'English',kanji:null,contains_char_ids:['kNI','kYU','kSU']},
+    {id:'kw111',text:'メディア',romanization:'media',meaning:'media',origin:'English',kanji:null,contains_char_ids:['kME','kDE','kI','kA']},
+    {id:'kw112',text:'ブログ',romanization:'burogu',meaning:'blog',origin:'English',kanji:null,contains_char_ids:['kBU','kRO','kGU']},
+    {id:'kw113',text:'パスワード',romanization:'pasuwaado',meaning:'password',origin:'English',kanji:null,contains_char_ids:['kPA','kSU','kWA','kDO']},
+    {id:'kw114',text:'ボクシング',romanization:'bokushingu',meaning:'boxing',origin:'English',kanji:null,contains_char_ids:['kBO','kKU','kSHI','kN','kGU']},
+    {id:'kw115',text:'バレーボール',romanization:'bareebooru',meaning:'volleyball',origin:'English',kanji:null,contains_char_ids:['kBA','kRE','kBO','kRU']},
+    {id:'kw116',text:'ドクター',romanization:'dokutaa',meaning:'doctor',origin:'English',kanji:null,contains_char_ids:['kDO','kKU','kTA']},
+    {id:'kw117',text:'ナース',romanization:'naaasu',meaning:'nurse',origin:'English',kanji:null,contains_char_ids:['kNA','kSU']},
+    {id:'kw118',text:'エンジニア',romanization:'enjinia',meaning:'engineer',origin:'English',kanji:null,contains_char_ids:['kE','kN','kJI','kNI','kA']},
+    {id:'kw119',text:'デザイナー',romanization:'dezainaa',meaning:'designer',origin:'English',kanji:null,contains_char_ids:['kDE','kZA','kI','kNA']},
+    {id:'kw120',text:'マネージャー',romanization:'maneejaa',meaning:'manager',origin:'English',kanji:null,contains_char_ids:['kMA','kNE','kJI','kA']},
+    {id:'kw121',text:'アルバイト',romanization:'arubaito',meaning:'part-time job',origin:'German',kanji:null,contains_char_ids:['kA','kRU','kBA','kI','kTO']},
+    {id:'kw122',text:'サラリーマン',romanization:'sarariiman',meaning:'salaryman / office worker',origin:'Japanese/English',kanji:null,contains_char_ids:['kSA','kRA','kRI','kMA','kN']},
+    {id:'kw123',text:'スタッフ',romanization:'sutaffu',meaning:'staff',origin:'English',kanji:null,contains_char_ids:['kSU','kTA','kFU']},
+    {id:'kw124',text:'アイスコーヒー',romanization:'aisukohii',meaning:'iced coffee',origin:'English',kanji:null,contains_char_ids:['kA','kI','kSU','kKO','kHI']},
+    {id:'kw125',text:'カプチーノ',romanization:'kapuchiino',meaning:'cappuccino',origin:'Italian',kanji:null,contains_char_ids:['kKA','kPU','kCHI','kNO']},
+    {id:'kw126',text:'エスプレッソ',romanization:'esupuresso',meaning:'espresso',origin:'Italian',kanji:null,contains_char_ids:['kE','kSU','kPU','kRE','kSO']},
+    {id:'kw127',text:'ラーメン',romanization:'raamen',meaning:'ramen noodles',origin:'Chinese',kanji:null,contains_char_ids:['kRA','kME','kN']},
+    {id:'kw128',text:'カレーライス',romanization:'karee raisu',meaning:'curry rice',origin:'English',kanji:null,contains_char_ids:['kKA','kRE','kRA','kI','kSU']},
+    {id:'kw129',text:'オムライス',romanization:'omuraisu',meaning:'omelette rice',origin:'Japanese/English',kanji:null,contains_char_ids:['kO','kMU','kRA','kI','kSU']},
+    {id:'kw130',text:'パスタ',romanization:'pasuta',meaning:'pasta',origin:'Italian',kanji:null,contains_char_ids:['kPA','kSU','kTA']},
+    {id:'kw131',text:'スパゲッティ',romanization:'supagetti',meaning:'spaghetti',origin:'Italian',kanji:null,contains_char_ids:['kSU','kPA','kGE','kTI']},
+    {id:'kw132',text:'サンドイッチ',romanization:'sandoitchi',meaning:'sandwich',origin:'English',kanji:null,contains_char_ids:['kSA','kN','kDO','kI','kCHI']},
+    {id:'kw133',text:'タブレット',romanization:'taburetto',meaning:'tablet device',origin:'English',kanji:null,contains_char_ids:['kTA','kBU','kRE','kTO']},
+    {id:'kw134',text:'イヤホン',romanization:'iyahon',meaning:'earphones',origin:'English',kanji:null,contains_char_ids:['kI','kYA','kHO','kN']},
+    {id:'kw135',text:'スピーカー',romanization:'supiikaa',meaning:'speaker',origin:'English',kanji:null,contains_char_ids:['kSU','kPI','kKA']},
+    {id:'kw136',text:'ポイント',romanization:'pointo',meaning:'reward points',origin:'English',kanji:null,contains_char_ids:['kPO','kI','kN','kTO']},
+    {id:'kw137',text:'キャンセル',romanization:'kyanseru',meaning:'cancel',origin:'English',kanji:null,contains_char_ids:['kKI','kYA','kN','kSE','kRU']},
+    {id:'kw138',text:'サービス',romanization:'saabisu',meaning:'service',origin:'English',kanji:null,contains_char_ids:['kSA','kBI','kSU']},
+    {id:'kw139',text:'クーポン',romanization:'kuupon',meaning:'coupon',origin:'French',kanji:null,contains_char_ids:['kKU','kPO','kN']},
+    {id:'kw140',text:'チェックイン',romanization:'chekkuin',meaning:'check-in',origin:'English',kanji:null,contains_char_ids:['kCHI','kE','kKU','kI','kN']},
+    {id:'kw141',text:'アレルギー',romanization:'arerugii',meaning:'allergy',origin:'German',kanji:null,contains_char_ids:['kA','kRE','kRU','kGI']},
+    {id:'kw142',text:'ボランティア',romanization:'borantia',meaning:'volunteer',origin:'English',kanji:null,contains_char_ids:['kBO','kRA','kN','kTI','kA']},
+    {id:'kw143',text:'フリーター',romanization:'furiitaa',meaning:'freelancer',origin:'German/Japanese',kanji:null,contains_char_ids:['kFU','kRI','kTA']},
+    {id:'kw144',text:'コンクール',romanization:'konkuuru',meaning:'competition / contest',origin:'French',kanji:null,contains_char_ids:['kKO','kN','kKU','kRU']},
+    {id:'kw145',text:'アンケート',randomization:'ankeeto',romanization:'ankeeto',meaning:'survey / questionnaire',origin:'French',kanji:null,contains_char_ids:['kA','kN','kKE','kTO']},
+    {id:'kw146',text:'ニュアンス',romanization:'nyuansu',meaning:'nuance',origin:'French',kanji:null,contains_char_ids:['kNI','kYU','kA','kN','kSU']},
+    {id:'kw147',text:'バランス',romanization:'baransu',meaning:'balance',origin:'English',kanji:null,contains_char_ids:['kBA','kRA','kN','kSU']},
+    {id:'kw148',text:'ペース',romanization:'peesu',meaning:'pace',origin:'English',kanji:null,contains_char_ids:['kPE','kSU']},
+    {id:'kw149',text:'センス',romanization:'sensu',meaning:'sense / taste / style',origin:'English',kanji:null,contains_char_ids:['kSE','kN','kSU']},
+    {id:'kw150',text:'スタイル',romanization:'sutairu',meaning:'style',origin:'English',kanji:null,contains_char_ids:['kSU','kTA','kI','kRU']}
+  ],  phrases: [
+    {id:'kp1',text:'コーヒーをください',romanization:'koohii wo kudasai',meaning:'Coffee please',kanji:null,contains_char_ids:['kKO','kHI','kKU','kDA','kSA','kI']},
+    {id:'kp2',text:'レストランはどこですか',romanization:'resutoran wa doko desu ka',meaning:'Where is the restaurant?',kanji:null,contains_char_ids:['kRE','kSU','kTO','kRA','kN','kDO','kKO','kDE','kSU','kKA']},
+    {id:'kp3',text:'テレビをつけてください',romanization:'terebi wo tsukete kudasai',meaning:'Please turn on the TV',kanji:null,contains_char_ids:['kTE','kRE','kBI','kTSU','kKE','kTE','kKU','kDA','kSA','kI']},
+    {id:'kp4',text:'スマホを忘れた',romanization:'sumaho wo wasureta',meaning:'I forgot my smartphone',kanji:null,contains_char_ids:['kSU','kMA','kHO']},
+    {id:'kp5',text:'インターネットが使えない',romanization:'intaanetto ga tsukaenai',meaning:'Cannot use the internet',kanji:null,contains_char_ids:['kI','kN','kTA','kNE','kTO']},
+    {id:'kp6',text:'コンビニはどこですか',romanization:'konbini wa doko desu ka',meaning:'Where is the convenience store?',kanji:null,contains_char_ids:['kKO','kN','kBI','kNI','kDO','kKO','kDE','kSU','kKA']},
+    {id:'kp7',text:'タクシーを呼んでください',romanization:'takushii wo yonde kudasai',meaning:'Please call a taxi',kanji:null,contains_char_ids:['kTA','kKU','kSHI','kKU','kDA','kSA','kI']},
+    {id:'kp8',text:'ホテルに泊まりたい',romanization:'hoteru ni tomaritai',meaning:'I want to stay at a hotel',kanji:null,contains_char_ids:['kHO','kTE','kRU','kNI','kTO','kMA','kRI','kTA','kI']},
+    {id:'kp9',text:'このサービスはいくらですか',romanization:'kono saabisu wa ikura desu ka',meaning:'How much is this service?',kanji:null,contains_char_ids:['kSA','kBI','kSU','kDE','kSU','kKA']},
+    {id:'kp10',text:'バスはどこで乗りますか',romanization:'basu wa doko de norimasu ka',meaning:'Where do I board the bus?',kanji:null,contains_char_ids:['kBA','kSU','kDO','kKO','kDE','kNO','kRI','kMA','kSU','kKA']},
+    {id:'kp11',text:'アルバイトを探している',romanization:'arubaito wo sagashite iru',meaning:'I am looking for a part-time job',kanji:null,contains_char_ids:['kA','kRU','kBA','kI','kTO']},
+    {id:'kp12',text:'エレベーターはどこですか',romanization:'erebeetaa wa doko desu ka',meaning:'Where is the elevator?',kanji:null,contains_char_ids:['kE','kRE','kBE','kTA','kDO','kKO','kDE','kSU','kKA']},
+    {id:'kp13',text:'チケットを予約したい',romanization:'chiketto wo yoyaku shitai',meaning:'I want to book a ticket',kanji:null,contains_char_ids:['kCHI','kKE','kTO']},
+    {id:'kp14',text:'クレジットカードは使えますか',romanization:'kurejitto kaado wa tsukaemasu ka',meaning:'Can I use a credit card?',kanji:null,contains_char_ids:['kKU','kRE','kJI','kTO','kKA','kDO','kTSU','kKA','kE','kMA','kSU','kKA']},
+    {id:'kp15',text:'ポイントカードはありますか',romanization:'pointo kaado wa arimasu ka',meaning:'Do you have a points card?',kanji:null,contains_char_ids:['kPO','kI','kN','kTO','kKA','kDO','kA','kRI','kMA','kSU','kKA']},
+    {id:'kp16',text:'キャンセルしてもいいですか',romanization:'kyanseru shite mo ii desu ka',meaning:'May I cancel?',kanji:null,contains_char_ids:['kKI','kYA','kN','kSE','kRU','kSHI','kTE']},
+    {id:'kp17',text:'デパートは何時に開きますか',romanization:'depaato wa nanji ni akimasu ka',meaning:'What time does the department store open?',kanji:null,contains_char_ids:['kDE','kPA','kTO','kA','kKI','kMA','kSU','kKA']},
+    {id:'kp18',text:'スーパーはどこにありますか',romanization:'suupaa wa doko ni arimasu ka',meaning:'Where is the supermarket?',kanji:null,contains_char_ids:['kSU','kPA','kDO','kKO','kNI','kA','kRI','kMA','kSU','kKA']},
+    {id:'kp19',text:'ピザを注文したい',romanization:'piza wo chuumon shitai',meaning:'I want to order pizza',kanji:null,contains_char_ids:['kPI','kZA']},
+    {id:'kp20',text:'コンサートのチケットはありますか',romanization:'konsaato no chiketto wa arimasu ka',meaning:'Are there concert tickets?',kanji:null,contains_char_ids:['kKO','kN','kSA','kTO','kNO','kCHI','kKE','kTO','kA','kRI','kMA','kSU','kKA']},
+    {id:'kp21',text:'このゲームは面白いですか',romanization:'kono geemu wa omoshiroi desu ka',meaning:'Is this game interesting?',kanji:null,contains_char_ids:['kGE','kMU','kDE','kSU','kKA']},
+    {id:'kp22',text:'メニューを見せてください',romanization:'menyu wo misete kudasai',meaning:'Please show me the menu',kanji:null,contains_char_ids:['kME','kNI','kYU','kKU','kDA','kSA','kI']},
+    {id:'kp23',text:'ハンバーガーセットをください',romanization:'hanbaagaa setto wo kudasai',meaning:'Please give me a hamburger set',kanji:null,contains_char_ids:['kHA','kN','kBA','kGA','kSE','kTO','kKU','kDA','kSA','kI']},
+    {id:'kp24',text:'サラダは入っていますか',romanization:'sarada wa haitte imasu ka',meaning:'Does it include salad?',kanji:null,contains_char_ids:['kSA','kRA','kDA','kI','kMA','kSU','kKA']},
+    {id:'kp25',text:'アレルギーがあります',romanization:'arerugii ga arimasu',meaning:'I have allergies',kanji:null,contains_char_ids:['kA','kRE','kRU','kGI','kGA','kA','kRI','kMA','kSU']},
+    {id:'kp26',text:'テイクアウトできますか',romanization:'teiku auto dekimasu ka',meaning:'Can I take out?',kanji:null,contains_char_ids:['kTE','kI','kKU','kA','kU','kTO','kDE','kKI','kMA','kSU','kKA']},
+    {id:'kp27',text:'ラーメンを一杯ください',romanization:'raamen wo ippai kudasai',meaning:'One bowl of ramen please',kanji:null,contains_char_ids:['kRA','kME','kN','kKU','kDA','kSA','kI']},
+    {id:'kp28',text:'カレーライスにしました',romanization:'karee raisu ni shimashita',meaning:'I decided on curry rice',kanji:null,contains_char_ids:['kKA','kRE','kRA','kI','kSU','kNI']},
+    {id:'kp29',text:'ジムに通っています',romanization:'jimu ni kayotte imasu',meaning:'I attend a gym regularly',kanji:null,contains_char_ids:['kJI','kMU','kNI','kI','kMA','kSU']},
+    {id:'kp30',text:'サッカーの試合を見た',romanization:'sakkaa no shiai wo mita',meaning:'I watched a soccer match',kanji:null,contains_char_ids:['kSA','kKA']},
+    {id:'kp31',text:'テニスをしたことがある',romanization:'tenisu wo shita koto ga aru',meaning:'I have played tennis before',kanji:null,contains_char_ids:['kTE','kNI','kSU']},
+    {id:'kp32',text:'スキーが上手ですか',romanization:'sukii ga jouzu desu ka',meaning:'Are you good at skiing?',kanji:null,contains_char_ids:['kSU','kKI','kDE','kSU','kKA']},
+    {id:'kp33',text:'オリンピックを見ましたか',romanization:'orinpikku wo mimashita ka',meaning:'Did you watch the Olympics?',kanji:null,contains_char_ids:['kO','kRI','kN','kPI','kKU']},
+    {id:'kp34',text:'ミーティングは何時からですか',romanization:'miitingu wa nanji kara desu ka',meaning:'What time is the meeting from?',kanji:null,contains_char_ids:['kMI','kI','kN','kGU','kDE','kSU','kKA']},
+    {id:'kp35',text:'このデータを確認してください',romanization:'kono deeta wo kakunin shite kudasai',meaning:'Please check this data',kanji:null,contains_char_ids:['kDE','kTA','kSHI','kTE','kKU','kDA','kSA','kI']},
+    {id:'kp36',text:'プロジェクトの進捗はどうですか',romanization:'purojekuto no shinchoku wa dou desu ka',meaning:'How is the project progress?',kanji:null,contains_char_ids:['kPU','kRO','kJI','kKU','kTO','kDO','kU','kDE','kSU','kKA']},
+    {id:'kp37',text:'レポートを送ってください',romanization:'repooto wo okutte kudasai',meaning:'Please send the report',kanji:null,contains_char_ids:['kRE','kPO','kTO','kKU','kDA','kSA','kI']},
+    {id:'kp38',text:'パスワードを忘れました',romanization:'pasuwaado wo wasuremashita',meaning:'I forgot my password',kanji:null,contains_char_ids:['kPA','kSU','kWA','kDO']},
+    {id:'kp39',text:'スマホのバッテリーがない',romanization:'sumaho no batterii ga nai',meaning:'My phone has no battery',kanji:null,contains_char_ids:['kSU','kMA','kHO','kBA','kTE','kRI','kGA']},
+    {id:'kp40',text:'ニュースを見ましたか',romanization:'nyuusu wo mimashita ka',meaning:'Did you watch the news?',kanji:null,contains_char_ids:['kNI','kYU','kSU']},
+    {id:'kp41',text:'インドに行ったことがある',romanization:'indo ni itta koto ga aru',meaning:'I have been to India',kanji:null,contains_char_ids:['kI','kN','kDO','kNI']},
+    {id:'kp42',text:'フランス語が話せますか',romanization:'furansugo ga hanasemasu ka',meaning:'Can you speak French?',kanji:null,contains_char_ids:['kFU','kRA','kN','kSU','kGA','kHA','kNA','kSE','kMA','kSU','kKA']},
+    {id:'kp43',text:'アメリカに留学したい',romanization:'amerika ni ryuugaku shitai',meaning:'I want to study abroad in America',kanji:null,contains_char_ids:['kA','kME','kRI','kKA','kNI']},
+    {id:'kp44',text:'イタリア料理が一番好きです',romanization:'itaria ryouri ga ichiban suki desu',meaning:'Italian food is my favourite',kanji:null,contains_char_ids:['kI','kTA','kRI','kA','kDE','kSU']},
+    {id:'kp45',text:'ドイツ車が好きです',romanization:'doitsusha ga suki desu',meaning:'I like German cars',kanji:null,contains_char_ids:['kDO','kI','kTSU','kDE','kSU']},
+    {id:'kp46',text:'ビールをください',romanization:'biiru wo kudasai',meaning:'Please give me a beer',kanji:null,contains_char_ids:['kBI','kRU','kKU','kDA','kSA','kI']},
+    {id:'kp47',text:'エンジニアを募集しています',romanization:'enjinia wo boshuu shite imasu',meaning:'We are recruiting engineers',kanji:null,contains_char_ids:['kE','kN','kJI','kNI','kA','kSHI','kTE','kI','kMA','kSU']},
+    {id:'kp48',text:'ピアノを弾けますか',romanization:'piano wo hikemasu ka',meaning:'Can you play piano?',kanji:null,contains_char_ids:['kPI','kA','kNO','kKE','kMA','kSU','kKA']},
+    {id:'kp49',text:'コーヒーかお茶はいかがですか',romanization:'koohii ka ocha wa ikaga desu ka',meaning:'Would you like coffee or tea?',kanji:null,contains_char_ids:['kKO','kHI','kKA','kDE','kSU','kKA']},
+    {id:'kp50',text:'スタイルがいいですね',romanization:'sutairu ga ii desu ne',meaning:'You have great style!',kanji:null,contains_char_ids:['kSU','kTA','kI','kRU','kGA','kDE','kSU','kNE']}
+  ]
+};
 
-  <script type="text/babel">
-    const { useState, useEffect, useRef } = React;
+const LANGUAGE_DATA = { hiragana: HIRAGANA_DATA, katakana: KATAKANA_DATA };
+// ============ HELPER FUNCTIONS ============
+function shuffleWithSeed(arr, seed) {
+  const result = [...arr];
+  let s = seed;
+  for (let i = result.length - 1; i > 0; i--) {
+    s = (s * 1664525 + 1013904223) & 0xffffffff;
+    const j = Math.abs(s) % (i + 1);
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
 
-    // ============ DATA STRUCTURES ============
+function levenshtein(a, b) {
+  const dp = Array.from({length: a.length + 1}, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1] : 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]);
+    }
+  }
+  return dp[a.length][b.length];
+}
 
-    const HIRAGANA_DATA = {
-      id: "hiragana",
-      name: "Hiragana",
-      script_direction: "ltr",
-      characters: [
-        { id: "a", character: "あ", romanization: "a", type: "vowel" },
-        { id: "i", character: "い", romanization: "i", type: "vowel" },
-        { id: "u", character: "う", romanization: "u", type: "vowel" },
-        { id: "e", character: "え", romanization: "e", type: "vowel" },
-        { id: "o", character: "お", romanization: "o", type: "vowel" },
-        { id: "ka", character: "か", romanization: "ka", type: "consonant" },
-        { id: "ki", character: "き", romanization: "ki", type: "consonant" },
-        { id: "ku", character: "く", romanization: "ku", type: "consonant" },
-        { id: "ke", character: "け", romanization: "ke", type: "consonant" },
-        { id: "ko", character: "こ", romanization: "ko", type: "consonant" },
-        { id: "sa", character: "さ", romanization: "sa", type: "consonant" },
-        { id: "shi", character: "し", romanization: "shi", type: "consonant" },
-        { id: "su", character: "す", romanization: "su", type: "consonant" },
-        { id: "se", character: "せ", romanization: "se", type: "consonant" },
-        { id: "so", character: "そ", romanization: "so", type: "consonant" },
-        { id: "ta", character: "た", romanization: "ta", type: "consonant" },
-        { id: "chi", character: "ち", romanization: "chi", type: "consonant" },
-        { id: "tsu", character: "つ", romanization: "tsu", type: "consonant" },
-        { id: "te", character: "て", romanization: "te", type: "consonant" },
-        { id: "to", character: "と", romanization: "to", type: "consonant" },
-        { id: "na", character: "な", romanization: "na", type: "consonant" },
-        { id: "ni", character: "に", romanization: "ni", type: "consonant" },
-        { id: "nu", character: "ぬ", romanization: "nu", type: "consonant" },
-        { id: "ne", character: "ね", romanization: "ne", type: "consonant" },
-        { id: "no", character: "の", romanization: "no", type: "consonant" },
-        { id: "ha", character: "は", romanization: "ha", type: "consonant" },
-        { id: "hi", character: "ひ", romanization: "hi", type: "consonant" },
-        { id: "fu", character: "ふ", romanization: "fu", type: "consonant" },
-        { id: "he", character: "へ", romanization: "he", type: "consonant" },
-        { id: "ho", character: "ほ", romanization: "ho", type: "consonant" },
-        { id: "ma", character: "ま", romanization: "ma", type: "consonant" },
-        { id: "mi", character: "み", romanization: "mi", type: "consonant" },
-        { id: "mu", character: "む", romanization: "mu", type: "consonant" },
-        { id: "me", character: "め", romanization: "me", type: "consonant" },
-        { id: "mo", character: "も", romanization: "mo", type: "consonant" },
-        { id: "ya", character: "や", romanization: "ya", type: "consonant" },
-        { id: "yu", character: "ゆ", romanization: "yu", type: "consonant" },
-        { id: "yo", character: "よ", romanization: "yo", type: "consonant" },
-        { id: "ra", character: "ら", romanization: "ra", type: "consonant" },
-        { id: "ri", character: "り", romanization: "ri", type: "consonant" },
-        { id: "ru", character: "る", romanization: "ru", type: "consonant" },
-        { id: "re", character: "れ", romanization: "re", type: "consonant" },
-        { id: "ro", character: "ろ", romanization: "ro", type: "consonant" },
-        { id: "wa", character: "わ", romanization: "wa", type: "consonant" },
-        { id: "wo", character: "を", romanization: "wo", type: "consonant" },
-        { id: "n", character: "ん", romanization: "n", type: "consonant" },
-        // Dakuten (゛)
-        { id: "ga", character: "が", romanization: "ga", type: "consonant" },
-        { id: "gi", character: "ぎ", romanization: "gi", type: "consonant" },
-        { id: "gu", character: "ぐ", romanization: "gu", type: "consonant" },
-        { id: "ge", character: "げ", romanization: "ge", type: "consonant" },
-        { id: "go", character: "ご", romanization: "go", type: "consonant" },
-        { id: "za", character: "ざ", romanization: "za", type: "consonant" },
-        { id: "ji", character: "じ", romanization: "ji", type: "consonant" },
-        { id: "zu", character: "ず", romanization: "zu", type: "consonant" },
-        { id: "ze", character: "ぜ", romanization: "ze", type: "consonant" },
-        { id: "zo", character: "ぞ", romanization: "zo", type: "consonant" },
-        { id: "da", character: "だ", romanization: "da", type: "consonant" },
-        { id: "dji", character: "ぢ", romanization: "dji", type: "consonant" },
-        { id: "dzu", character: "づ", romanization: "dzu", type: "consonant" },
-        { id: "de", character: "で", romanization: "de", type: "consonant" },
-        { id: "do", character: "ど", romanization: "do", type: "consonant" },
-        { id: "ba", character: "ば", romanization: "ba", type: "consonant" },
-        { id: "bi", character: "び", romanization: "bi", type: "consonant" },
-        { id: "bu", character: "ぶ", romanization: "bu", type: "consonant" },
-        { id: "be", character: "べ", romanization: "be", type: "consonant" },
-        { id: "bo", character: "ぼ", romanization: "bo", type: "consonant" },
-        // Handakuten (゜)
-        { id: "pa", character: "ぱ", romanization: "pa", type: "consonant" },
-        { id: "pi", character: "ぴ", romanization: "pi", type: "consonant" },
-        { id: "pu", character: "ぷ", romanization: "pu", type: "consonant" },
-        { id: "pe", character: "ぺ", romanization: "pe", type: "consonant" },
-        { id: "po", character: "ぽ", romanization: "po", type: "consonant" }
-      ],
-      words: [
-        { id: "w1", text: "あい", romanization: "ai", meaning: "love", kanji: "愛", contains_char_ids: ["a", "i"] },
-        { id: "w2", text: "いえ", romanization: "ie", meaning: "house", kanji: "家", contains_char_ids: ["i", "e"] },
-        { id: "w3", text: "うえ", romanization: "ue", meaning: "above", kanji: "上", contains_char_ids: ["u", "e"] },
-        { id: "w4", text: "おと", romanization: "oto", meaning: "sound", kanji: "音", contains_char_ids: ["o", "to"] },
-        { id: "w5", text: "かお", romanization: "kao", meaning: "face", kanji: "顔", contains_char_ids: ["ka", "o"] },
-        { id: "w6", text: "き", romanization: "ki", meaning: "tree", kanji: "木", contains_char_ids: ["ki"] },
-        { id: "w7", text: "くち", romanization: "kuchi", meaning: "mouth", kanji: "口", contains_char_ids: ["ku", "chi"] },
-        { id: "w8", text: "こえ", romanization: "koe", meaning: "voice", kanji: "声", contains_char_ids: ["ko", "e"] },
-        { id: "w9", text: "さけ", romanization: "sake", meaning: "alcohol", kanji: "酒", contains_char_ids: ["sa", "ke"] },
-        { id: "w10", text: "した", romanization: "shita", meaning: "tongue/below", kanji: "舌/下", contains_char_ids: ["shi", "ta"] },
-        { id: "w11", text: "すし", romanization: "sushi", meaning: "sushi", kanji: "寿司", contains_char_ids: ["su", "shi"] },
-        { id: "w12", text: "そら", romanization: "sora", meaning: "sky", kanji: "空", contains_char_ids: ["so", "ra"] },
-        { id: "w13", text: "たね", romanization: "tane", meaning: "seed", kanji: "種", contains_char_ids: ["ta", "ne"] },
-        { id: "w14", text: "ちち", romanization: "chichi", meaning: "father", kanji: "父", contains_char_ids: ["chi", "chi"] },
-        { id: "w15", text: "つき", romanization: "tsuki", meaning: "moon", kanji: "月", contains_char_ids: ["tsu", "ki"] },
-        { id: "w16", text: "て", romanization: "te", meaning: "hand", kanji: "手", contains_char_ids: ["te"] },
-        { id: "w17", text: "とり", romanization: "tori", meaning: "bird", kanji: "鳥", contains_char_ids: ["to", "ri"] },
-        { id: "w18", text: "なつ", romanization: "natsu", meaning: "summer", kanji: "夏", contains_char_ids: ["na", "tsu"] },
-        { id: "w19", text: "にく", romanization: "niku", meaning: "meat", kanji: "肉", contains_char_ids: ["ni", "ku"] },
-        { id: "w20", text: "ぬの", romanization: "nuno", meaning: "cloth", kanji: "布", contains_char_ids: ["nu", "no"] },
-        { id: "w21", text: "ねこ", romanization: "neko", meaning: "cat", kanji: "猫", contains_char_ids: ["ne", "ko"] },
-        { id: "w22", text: "のむ", romanization: "nomu", meaning: "drink", kanji: "飲む", contains_char_ids: ["no", "mu"] },
-        { id: "w23", text: "はな", romanization: "hana", meaning: "flower/nose", kanji: "花/鼻", contains_char_ids: ["ha", "na"] },
-        { id: "w24", text: "ひと", romanization: "hito", meaning: "person", kanji: "人", contains_char_ids: ["hi", "to"] },
-        { id: "w25", text: "ふね", romanization: "fune", meaning: "boat", kanji: "船", contains_char_ids: ["fu", "ne"] },
-        { id: "w26", text: "ほし", romanization: "hoshi", meaning: "star", kanji: "星", contains_char_ids: ["ho", "shi"] },
-        { id: "w27", text: "まち", romanization: "machi", meaning: "town", kanji: "町", contains_char_ids: ["ma", "chi"] },
-        { id: "w28", text: "みち", romanization: "michi", meaning: "road", kanji: "道", contains_char_ids: ["mi", "chi"] },
-        { id: "w29", text: "むし", romanization: "mushi", meaning: "insect", kanji: "虫", contains_char_ids: ["mu", "shi"] },
-        { id: "w30", text: "め", romanization: "me", meaning: "eye", kanji: "目", contains_char_ids: ["me"] },
-        { id: "w31", text: "もり", romanization: "mori", meaning: "forest", kanji: "森", contains_char_ids: ["mo", "ri"] },
-        { id: "w32", text: "やま", romanization: "yama", meaning: "mountain", kanji: "山", contains_char_ids: ["ya", "ma"] },
-        { id: "w33", text: "ゆき", romanization: "yuki", meaning: "snow", kanji: "雪", contains_char_ids: ["yu", "ki"] },
-        { id: "w34", text: "よる", romanization: "yoru", meaning: "night", kanji: "夜", contains_char_ids: ["yo", "ru"] },
-        { id: "w35", text: "らく", romanization: "raku", meaning: "easy", kanji: "楽", contains_char_ids: ["ra", "ku"] },
-        { id: "w36", text: "りく", romanization: "riku", meaning: "land", kanji: "陸", contains_char_ids: ["ri", "ku"] },
-        { id: "w37", text: "るす", romanization: "rusu", meaning: "absence", kanji: "留守", contains_char_ids: ["ru", "su"] },
-        { id: "w38", text: "れい", romanization: "rei", meaning: "zero/example", kanji: "零/例", contains_char_ids: ["re", "i"] },
-        { id: "w39", text: "ろく", romanization: "roku", meaning: "six", kanji: "六", contains_char_ids: ["ro", "ku"] },
-        { id: "w40", text: "わに", romanization: "wani", meaning: "crocodile", kanji: "鰐", contains_char_ids: ["wa", "ni"] },
-        { id: "w41", text: "みず", romanization: "mizu", meaning: "water", kanji: "水", contains_char_ids: ["mi", "zu"] },
-        { id: "w42", text: "かぜ", romanization: "kaze", meaning: "wind", kanji: "風", contains_char_ids: ["ka", "ze"] },
-        { id: "w43", text: "ひ", romanization: "hi", meaning: "fire/sun", kanji: "火/日", contains_char_ids: ["hi"] },
-        { id: "w44", text: "つち", romanization: "tsuchi", meaning: "earth/soil", kanji: "土", contains_char_ids: ["tsu", "chi"] },
-        { id: "w45", text: "ひる", romanization: "hiru", meaning: "noon", kanji: "昼", contains_char_ids: ["hi", "ru"] },
-        { id: "w46", text: "あさ", romanization: "asa", meaning: "morning", kanji: "朝", contains_char_ids: ["a", "sa"] },
-        { id: "w47", text: "いぬ", romanization: "inu", meaning: "dog", kanji: "犬", contains_char_ids: ["i", "nu"] },
-        { id: "w48", text: "うし", romanization: "ushi", meaning: "cow", kanji: "牛", contains_char_ids: ["u", "shi"] },
-        { id: "w49", text: "うま", romanization: "uma", meaning: "horse", kanji: "馬", contains_char_ids: ["u", "ma"] },
-        { id: "w50", text: "とら", romanization: "tora", meaning: "tiger", kanji: "虎", contains_char_ids: ["to", "ra"] },
-        { id: "w51", text: "がく", romanization: "gaku", meaning: "study", kanji: "学", contains_char_ids: ["ga", "ku"] },
-        { id: "w52", text: "ぎん", romanization: "gin", meaning: "silver", kanji: "銀", contains_char_ids: ["gi", "n"] },
-        { id: "w53", text: "ぐん", romanization: "gun", meaning: "army", kanji: "軍", contains_char_ids: ["gu", "n"] },
-        { id: "w54", text: "げん", romanization: "gen", meaning: "origin", kanji: "元", contains_char_ids: ["ge", "n"] },
-        { id: "w55", text: "ごご", romanization: "gogo", meaning: "afternoon", kanji: "午後", contains_char_ids: ["go", "go"] },
-        { id: "w56", text: "ざん", romanization: "zan", meaning: "mountain", kanji: "山", contains_char_ids: ["za", "n"] },
-        { id: "w57", text: "じかん", romanization: "jikan", meaning: "time", kanji: "時間", contains_char_ids: ["ji", "ka", "n"] },
-        { id: "w58", text: "ずっと", romanization: "zutto", meaning: "always", kanji: null, contains_char_ids: ["zu", "tsu", "to"] },
-        { id: "w59", text: "ぜん", romanization: "zen", meaning: "all", kanji: "全", contains_char_ids: ["ze", "n"] },
-        { id: "w60", text: "ぞう", romanization: "zou", meaning: "elephant", kanji: "象", contains_char_ids: ["zo", "u"] },
-        { id: "w61", text: "だれ", romanization: "dare", meaning: "who", kanji: "誰", contains_char_ids: ["da", "re"] },
-        { id: "w62", text: "でんき", romanization: "denki", meaning: "electricity", kanji: "電気", contains_char_ids: ["de", "n", "ki"] },
-        { id: "w63", text: "どこ", romanization: "doko", meaning: "where", kanji: null, contains_char_ids: ["do", "ko"] },
-        { id: "w64", text: "ばん", romanization: "ban", meaning: "evening", kanji: "晩", contains_char_ids: ["ba", "n"] },
-        { id: "w65", text: "びん", romanization: "bin", meaning: "bottle", kanji: "瓶", contains_char_ids: ["bi", "n"] },
-        { id: "w66", text: "ぶた", romanization: "buta", meaning: "pig", kanji: "豚", contains_char_ids: ["bu", "ta"] },
-        { id: "w67", text: "べんり", romanization: "benri", meaning: "convenient", kanji: "便利", contains_char_ids: ["be", "n", "ri"] },
-        { id: "w68", text: "ぼく", romanization: "boku", meaning: "I (male)", kanji: "僕", contains_char_ids: ["bo", "ku"] },
-        { id: "w69", text: "ぱん", romanization: "pan", meaning: "bread", kanji: null, contains_char_ids: ["pa", "n"] },
-        { id: "w70", text: "ぴんく", romanization: "pinku", meaning: "pink", kanji: null, contains_char_ids: ["pi", "n", "ku"] },
-        { id: "w71", text: "あめ", romanization: "ame", meaning: "rain/candy", kanji: "雨/飴", contains_char_ids: ["a", "me"] },
-        { id: "w72", text: "いま", romanization: "ima", meaning: "now", kanji: "今", contains_char_ids: ["i", "ma"] },
-        { id: "w73", text: "うみ", romanization: "umi", meaning: "sea", kanji: "海", contains_char_ids: ["u", "mi"] },
-        { id: "w74", text: "えき", romanization: "eki", meaning: "station", kanji: "駅", contains_char_ids: ["e", "ki"] },
-        { id: "w75", text: "おかね", romanization: "okane", meaning: "money", kanji: "お金", contains_char_ids: ["o", "ka", "ne"] },
-        { id: "w76", text: "かみ", romanization: "kami", meaning: "paper/hair/god", kanji: "紙/髪/神", contains_char_ids: ["ka", "mi"] },
-        { id: "w77", text: "きもの", romanization: "kimono", meaning: "kimono/clothes", kanji: "着物", contains_char_ids: ["ki", "mo", "no"] },
-        { id: "w78", text: "くに", romanization: "kuni", meaning: "country", kanji: "国", contains_char_ids: ["ku", "ni"] },
-        { id: "w79", text: "けさ", romanization: "kesa", meaning: "this morning", kanji: "今朝", contains_char_ids: ["ke", "sa"] },
-        { id: "w80", text: "こども", romanization: "kodomo", meaning: "child", kanji: "子供", contains_char_ids: ["ko", "do", "mo"] },
-        { id: "w81", text: "さかな", romanization: "sakana", meaning: "fish", kanji: "魚", contains_char_ids: ["sa", "ka", "na"] },
-        { id: "w82", text: "しお", romanization: "shio", meaning: "salt", kanji: "塩", contains_char_ids: ["shi", "o"] },
-        { id: "w83", text: "すぐ", romanization: "sugu", meaning: "immediately", kanji: null, contains_char_ids: ["su", "gu"] },
-        { id: "w84", text: "せかい", romanization: "sekai", meaning: "world", kanji: "世界", contains_char_ids: ["se", "ka", "i"] },
-        { id: "w85", text: "そと", romanization: "soto", meaning: "outside", kanji: "外", contains_char_ids: ["so", "to"] },
-        { id: "w86", text: "たかい", romanization: "takai", meaning: "expensive/tall", kanji: "高い", contains_char_ids: ["ta", "ka", "i"] },
-        { id: "w87", text: "ちず", romanization: "chizu", meaning: "map", kanji: "地図", contains_char_ids: ["chi", "zu"] },
-        { id: "w88", text: "つくえ", romanization: "tsukue", meaning: "desk", kanji: "机", contains_char_ids: ["tsu", "ku", "e"] },
-        { id: "w89", text: "てがみ", romanization: "tegami", meaning: "letter", kanji: "手紙", contains_char_ids: ["te", "ga", "mi"] },
-        { id: "w90", text: "とき", romanization: "toki", meaning: "time", kanji: "時", contains_char_ids: ["to", "ki"] },
-        { id: "w91", text: "なまえ", romanization: "namae", meaning: "name", kanji: "名前", contains_char_ids: ["na", "ma", "e"] },
-        { id: "w92", text: "にわ", romanization: "niwa", meaning: "garden", kanji: "庭", contains_char_ids: ["ni", "wa"] },
-        { id: "w93", text: "ねる", romanization: "neru", meaning: "to sleep", kanji: "寝る", contains_char_ids: ["ne", "ru"] },
-        { id: "w94", text: "のる", romanization: "noru", meaning: "to ride", kanji: "乗る", contains_char_ids: ["no", "ru"] },
-        { id: "w95", text: "はし", romanization: "hashi", meaning: "bridge/chopsticks", kanji: "橋/箸", contains_char_ids: ["ha", "shi"] },
-        { id: "w96", text: "ひま", romanization: "hima", meaning: "free time", kanji: "暇", contains_char_ids: ["hi", "ma"] },
-        { id: "w97", text: "ふゆ", romanization: "fuyu", meaning: "winter", kanji: "冬", contains_char_ids: ["fu", "yu"] },
-        { id: "w98", text: "へや", romanization: "heya", meaning: "room", kanji: "部屋", contains_char_ids: ["he", "ya"] },
-        { id: "w99", text: "ほん", romanization: "hon", meaning: "book", kanji: "本", contains_char_ids: ["ho", "n"] },
-        { id: "w100", text: "まど", romanization: "mado", meaning: "window", kanji: "窓", contains_char_ids: ["ma", "do"] }
-      ],
-      phrases: [
-        { id: "p1", text: "おはよう", romanization: "ohayou", meaning: "good morning", contains_char_ids: ["o", "ha", "yo", "u"] },
-        { id: "p2", text: "こんにちは", romanization: "konnichiwa", meaning: "hello", contains_char_ids: ["ko", "n", "ni", "chi", "ha"] },
-        { id: "p3", text: "ありがとう", romanization: "arigatou", meaning: "thank you", contains_char_ids: ["a", "ri", "ga", "to", "u"] },
-        { id: "p4", text: "さようなら", romanization: "sayounara", meaning: "goodbye", contains_char_ids: ["sa", "yo", "u", "na", "ra"] },
-        { id: "p5", text: "すみません", romanization: "sumimasen", meaning: "excuse me", contains_char_ids: ["su", "mi", "ma", "se", "n"] },
-        { id: "p6", text: "おやすみ", romanization: "oyasumi", meaning: "good night", contains_char_ids: ["o", "ya", "su", "mi"] },
-        { id: "p7", text: "いただきます", romanization: "itadakimasu", meaning: "let's eat", contains_char_ids: ["i", "ta", "da", "ki", "ma", "su"] },
-        { id: "p8", text: "ごちそうさま", romanization: "gochisousama", meaning: "thank you for the meal", contains_char_ids: ["go", "chi", "so", "u", "sa", "ma"] },
-        { id: "p9", text: "はじめまして", romanization: "hajimemashite", meaning: "nice to meet you", contains_char_ids: ["ha", "ji", "me", "ma", "shi", "te"] },
-        { id: "p10", text: "おねがいします", romanization: "onegaishimasu", meaning: "please", contains_char_ids: ["o", "ne", "ga", "i", "shi", "ma", "su"] },
-        { id: "p11", text: "がんばって", romanization: "ganbatte", meaning: "do your best", contains_char_ids: ["ga", "n", "ba", "tsu", "te"] },
-        { id: "p12", text: "だいじょうぶ", romanization: "daijoubu", meaning: "it's okay", contains_char_ids: ["da", "i", "jo", "u", "bu"] },
-        { id: "p13", text: "ごめんなさい", romanization: "gomennasai", meaning: "I'm sorry", contains_char_ids: ["go", "me", "n", "na", "sa", "i"] },
-        { id: "p14", text: "どうぞ", romanization: "douzo", meaning: "please (offering)", contains_char_ids: ["do", "u", "zo"] },
-        { id: "p15", text: "ばいばい", romanization: "baibai", meaning: "bye bye", contains_char_ids: ["ba", "i", "ba", "i"] },
-        { id: "p16", text: "わかりました", romanization: "wakarimashita", meaning: "I understood", contains_char_ids: ["wa", "ka", "ri", "ma", "shi", "ta"] },
-        { id: "p17", text: "どういたしまして", romanization: "douitashimashite", meaning: "you're welcome", contains_char_ids: ["do", "u", "i", "ta", "shi", "ma", "shi", "te"] },
-        { id: "p18", text: "いただきます", romanization: "itadakimasu", meaning: "let's eat (before meal)", contains_char_ids: ["i", "ta", "da", "ki", "ma", "su"] },
-        { id: "p19", text: "ごちそうさま", romanization: "gochisousama", meaning: "thank you for the meal", contains_char_ids: ["go", "chi", "so", "u", "sa", "ma"] },
-        { id: "p20", text: "いってきます", romanization: "ittekimasu", meaning: "I'm leaving", contains_char_ids: ["i", "tsu", "te", "ki", "ma", "su"] },
-        { id: "p21", text: "いってらっしゃい", romanization: "itterasshai", meaning: "go and come back", contains_char_ids: ["i", "tsu", "te", "ra", "sshi", "ya", "i"] },
-        { id: "p22", text: "ただいま", romanization: "tadaima", meaning: "I'm home", contains_char_ids: ["ta", "da", "i", "ma"] },
-        { id: "p23", text: "おかえり", romanization: "okaeri", meaning: "welcome home", contains_char_ids: ["o", "ka", "e", "ri"] },
-        { id: "p24", text: "おめでとう", romanization: "omedetou", meaning: "congratulations", contains_char_ids: ["o", "me", "de", "to", "u"] },
-        { id: "p25", text: "よろしく", romanization: "yoroshiku", meaning: "nice to meet you (casual)", contains_char_ids: ["yo", "ro", "shi", "ku"] },
-        { id: "p26", text: "どうも", romanization: "doumo", meaning: "thanks (casual)", contains_char_ids: ["do", "u", "mo"] },
-        { id: "p27", text: "ちょっと", romanization: "chotto", meaning: "a little/wait", contains_char_ids: ["cho", "tsu", "to"] },
-        { id: "p28", text: "まってください", romanization: "mattekudasai", meaning: "please wait", contains_char_ids: ["ma", "tsu", "te", "ku", "da", "sa", "i"] },
-        { id: "p29", text: "わかりません", romanization: "wakarimasen", meaning: "I don't understand", contains_char_ids: ["wa", "ka", "ri", "ma", "se", "n"] },
-        { id: "p30", text: "もういちど", romanization: "mouichido", meaning: "one more time", contains_char_ids: ["mo", "u", "i", "chi", "do"] },
-        { id: "p31", text: "ゆっくり", romanization: "yukkuri", meaning: "slowly", contains_char_ids: ["yu", "kku", "ri"] },
-        { id: "p32", text: "だいすき", romanization: "daisuki", meaning: "I love it", contains_char_ids: ["da", "i", "su", "ki"] },
-        { id: "p33", text: "きれい", romanization: "kirei", meaning: "beautiful", contains_char_ids: ["ki", "re", "i"] },
-        { id: "p34", text: "おいしい", romanization: "oishii", meaning: "delicious", contains_char_ids: ["o", "i", "shi", "i"] },
-        { id: "p35", text: "かわいい", romanization: "kawaii", meaning: "cute", contains_char_ids: ["ka", "wa", "i", "i"] },
-        { id: "p36", text: "すごい", romanization: "sugoi", meaning: "amazing", contains_char_ids: ["su", "go", "i"] },
-        { id: "p37", text: "たのしい", romanization: "tanoshii", meaning: "fun", contains_char_ids: ["ta", "no", "shi", "i"] },
-        { id: "p38", text: "むずかしい", romanization: "muzukashii", meaning: "difficult", contains_char_ids: ["mu", "zu", "ka", "shi", "i"] },
-        { id: "p39", text: "やさしい", romanization: "yasashii", meaning: "kind/easy", contains_char_ids: ["ya", "sa", "shi", "i"] },
-        { id: "p40", text: "あたらしい", romanization: "atarashii", meaning: "new", contains_char_ids: ["a", "ta", "ra", "shi", "i"] },
-        { id: "p41", text: "ふるい", romanization: "furui", meaning: "old", contains_char_ids: ["fu", "ru", "i"] },
-        { id: "p42", text: "おおきい", romanization: "ookii", meaning: "big", contains_char_ids: ["o", "o", "ki", "i"] },
-        { id: "p43", text: "ちいさい", romanization: "chiisai", meaning: "small", contains_char_ids: ["chi", "i", "sa", "i"] },
-        { id: "p44", text: "あつい", romanization: "atsui", meaning: "hot", contains_char_ids: ["a", "tsu", "i"] },
-        { id: "p45", text: "さむい", romanization: "samui", meaning: "cold", contains_char_ids: ["sa", "mu", "i"] },
-        { id: "p46", text: "いい", romanization: "ii", meaning: "good", contains_char_ids: ["i", "i"] },
-        { id: "p47", text: "わるい", romanization: "warui", meaning: "bad", contains_char_ids: ["wa", "ru", "i"] },
-        { id: "p48", text: "はやい", romanization: "hayai", meaning: "fast/early", contains_char_ids: ["ha", "ya", "i"] },
-        { id: "p49", text: "おそい", romanization: "osoi", meaning: "slow/late", contains_char_ids: ["o", "so", "i"] },
-        { id: "p50", text: "たかい", romanization: "takai", meaning: "expensive/tall", contains_char_ids: ["ta", "ka", "i"] },
-        { id: "p51", text: "やすい", romanization: "yasui", meaning: "cheap", contains_char_ids: ["ya", "su", "i"] },
-        { id: "p52", text: "ひろい", romanization: "hiroi", meaning: "spacious", contains_char_ids: ["hi", "ro", "i"] },
-        { id: "p53", text: "せまい", romanization: "semai", meaning: "narrow", contains_char_ids: ["se", "ma", "i"] },
-        { id: "p54", text: "あかるい", romanization: "akarui", meaning: "bright", contains_char_ids: ["a", "ka", "ru", "i"] },
-        { id: "p55", text: "くらい", romanization: "kurai", meaning: "dark", contains_char_ids: ["ku", "ra", "i"] },
-        { id: "p56", text: "ながい", romanization: "nagai", meaning: "long", contains_char_ids: ["na", "ga", "i"] },
-        { id: "p57", text: "みじかい", romanization: "mijikai", meaning: "short", contains_char_ids: ["mi", "ji", "ka", "i"] },
-        { id: "p58", text: "おもい", romanization: "omoi", meaning: "heavy", contains_char_ids: ["o", "mo", "i"] },
-        { id: "p59", text: "かるい", romanization: "karui", meaning: "light", contains_char_ids: ["ka", "ru", "i"] },
-        { id: "p60", text: "つよい", romanization: "tsuyoi", meaning: "strong", contains_char_ids: ["tsu", "yo", "i"] },
-        { id: "p61", text: "よわい", romanization: "yowai", meaning: "weak", contains_char_ids: ["yo", "wa", "i"] },
-        { id: "p62", text: "あぶない", romanization: "abunai", meaning: "dangerous", contains_char_ids: ["a", "bu", "na", "i"] },
-        { id: "p63", text: "あんぜん", romanization: "anzen", meaning: "safe", contains_char_ids: ["a", "n", "ze", "n"] },
-        { id: "p64", text: "げんき", romanization: "genki", meaning: "healthy/energetic", contains_char_ids: ["ge", "n", "ki"] },
-        { id: "p65", text: "しずか", romanization: "shizuka", meaning: "quiet", contains_char_ids: ["shi", "zu", "ka"] },
-        { id: "p66", text: "にぎやか", romanization: "nigiyaka", meaning: "lively", contains_char_ids: ["ni", "gi", "ya", "ka"] },
-        { id: "p67", text: "べんきょう", romanization: "benkyou", meaning: "study", contains_char_ids: ["be", "n", "kyo", "u"] },
-        { id: "p68", text: "しごと", romanization: "shigoto", meaning: "work/job", contains_char_ids: ["shi", "go", "to"] },
-        { id: "p69", text: "やすみ", romanization: "yasumi", meaning: "rest/holiday", contains_char_ids: ["ya", "su", "mi"] },
-        { id: "p70", text: "しゅくだい", romanization: "shukudai", meaning: "homework", contains_char_ids: ["shu", "ku", "da", "i"] },
-        { id: "p71", text: "せんせい", romanization: "sensei", meaning: "teacher", contains_char_ids: ["se", "n", "se", "i"] },
-        { id: "p72", text: "がくせい", romanization: "gakusei", meaning: "student", contains_char_ids: ["ga", "ku", "se", "i"] },
-        { id: "p73", text: "ともだち", romanization: "tomodachi", meaning: "friend", contains_char_ids: ["to", "mo", "da", "chi"] },
-        { id: "p74", text: "かぞく", romanization: "kazoku", meaning: "family", contains_char_ids: ["ka", "zo", "ku"] },
-        { id: "p75", text: "おとうさん", romanization: "otousan", meaning: "father", contains_char_ids: ["o", "to", "u", "sa", "n"] },
-        { id: "p76", text: "おかあさん", romanization: "okaasan", meaning: "mother", contains_char_ids: ["o", "ka", "a", "sa", "n"] },
-        { id: "p77", text: "おにいさん", romanization: "oniisan", meaning: "older brother", contains_char_ids: ["o", "ni", "i", "sa", "n"] },
-        { id: "p78", text: "おねえさん", romanization: "oneesan", meaning: "older sister", contains_char_ids: ["o", "ne", "e", "sa", "n"] },
-        { id: "p79", text: "おとうと", romanization: "otouto", meaning: "younger brother", contains_char_ids: ["o", "to", "u", "to"] },
-        { id: "p80", text: "いもうと", romanization: "imouto", meaning: "younger sister", contains_char_ids: ["i", "mo", "u", "to"] },
-        { id: "p81", text: "あさごはん", romanization: "asagohan", meaning: "breakfast", contains_char_ids: ["a", "sa", "go", "ha", "n"] },
-        { id: "p82", text: "ひるごはん", romanization: "hirugohan", meaning: "lunch", contains_char_ids: ["hi", "ru", "go", "ha", "n"] },
-        { id: "p83", text: "ばんごはん", romanization: "bangohan", meaning: "dinner", contains_char_ids: ["ba", "n", "go", "ha", "n"] },
-        { id: "p84", text: "のみもの", romanization: "nomimono", meaning: "drink", contains_char_ids: ["no", "mi", "mo", "no"] },
-        { id: "p85", text: "たべもの", romanization: "tabemono", meaning: "food", contains_char_ids: ["ta", "be", "mo", "no"] },
-        { id: "p86", text: "くだもの", romanization: "kudamono", meaning: "fruit", contains_char_ids: ["ku", "da", "mo", "no"] },
-        { id: "p87", text: "やさい", romanization: "yasai", meaning: "vegetable", contains_char_ids: ["ya", "sa", "i"] },
-        { id: "p88", text: "みせ", romanization: "mise", meaning: "store", contains_char_ids: ["mi", "se"] },
-        { id: "p89", text: "レストラン", romanization: "resutoran", meaning: "restaurant", contains_char_ids: ["re", "su", "to", "ra", "n"] },
-        { id: "p90", text: "びょういん", romanization: "byouin", meaning: "hospital", contains_char_ids: ["byo", "u", "i", "n"] },
-        { id: "p91", text: "がっこう", romanization: "gakkou", meaning: "school", contains_char_ids: ["ga", "kko", "u"] },
-        { id: "p92", text: "としょかん", romanization: "toshokan", meaning: "library", contains_char_ids: ["to", "sho", "ka", "n"] },
-        { id: "p93", text: "ぎんこう", romanization: "ginkou", meaning: "bank", contains_char_ids: ["gi", "n", "ko", "u"] },
-        { id: "p94", text: "ゆうびんきょく", romanization: "yuubinkyoku", meaning: "post office", contains_char_ids: ["yu", "u", "bi", "n", "kyo", "ku"] },
-        { id: "p95", text: "こうえん", romanization: "kouen", meaning: "park", contains_char_ids: ["ko", "u", "e", "n"] },
-        { id: "p96", text: "でんしゃ", romanization: "densha", meaning: "train", contains_char_ids: ["de", "n", "sha"] },
-        { id: "p97", text: "バス", romanization: "basu", meaning: "bus", contains_char_ids: ["ba", "su"] },
-        { id: "p98", text: "タクシー", romanization: "takushii", meaning: "taxi", contains_char_ids: ["ta", "ku", "shi", "i"] },
-        { id: "p99", text: "ひこうき", romanization: "hikouki", meaning: "airplane", contains_char_ids: ["hi", "ko", "u", "ki"] },
-        { id: "p100", text: "じてんしゃ", romanization: "jitensha", meaning: "bicycle", contains_char_ids: ["ji", "te", "n", "sha"] }
-      ]
-    };
+function isCloseEnough(input, target) {
+  const a = input.toLowerCase().trim();
+  const b = target.toLowerCase().trim();
+  if (a === b) return true;
+  const maxDist = b.length <= 4 ? 1 : 2;
+  return levenshtein(a, b) <= maxDist;
+}
 
-    // ============ FEEDBACK & ANALYTICS ============
+function selectAdaptiveItems(scriptState, scriptData) {
+  const weakCharIds = Object.keys(scriptState.character_confidence).filter(id => {
+    const conf = scriptState.character_confidence[id];
+    return conf.total > 0 && !conf.vivid;
+  });
 
-    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzwuaEdaqpT2NnmWdOcCp3763rwQhdI4pSrFcH8MnkehNbU6maKqEvjRDrdgbLptymd-g/exec';
-    const GA_MEASUREMENT_ID = 'G-6TFNQMZ60Q';
+  let candidateItems = [
+    ...scriptData.words.map(w => ({...w, itemType: 'word'})),
+    ...scriptData.phrases.map(p => ({...p, itemType: 'phrase'}))
+  ];
 
-    async function sendFeedback(eventType, rating, comment = '') {
-      const userState = JSON.parse(localStorage.getItem('scriptscape_state') || '{}');
-      
-      const payload = {
-        event: eventType,
-        rating: rating,
-        comment: comment,
-        mode: userState.mode || 'unknown',
-        userId: userState.userId || 'unknown',
-        sessionCount: userState.completed_sets_count || 0
-      };
-      
+  candidateItems = candidateItems.filter(item =>
+    item.itemType === 'word'
+      ? !scriptState.seen_word_ids.includes(item.id)
+      : !scriptState.seen_phrase_ids.includes(item.id)
+  );
+
+  if (candidateItems.length < 20) {
+    scriptState.seen_word_ids = [];
+    scriptState.seen_phrase_ids = [];
+    if (!scriptState.reset_count) scriptState.reset_count = 0;
+    scriptState.reset_count += 1;
+    candidateItems = [
+      ...scriptData.words.map(w => ({...w, itemType: 'word'})),
+      ...scriptData.phrases.map(p => ({...p, itemType: 'phrase'}))
+    ];
+  }
+
+  candidateItems = candidateItems.map(item => ({
+    ...item,
+    weakScore: (item.contains_char_ids || []).filter(cid => weakCharIds.includes(cid)).length
+  }));
+  candidateItems.sort((a, b) => b.weakScore - a.weakScore);
+
+  let selected = candidateItems.slice(0, Math.min(40, candidateItems.length));
+  const resetMultiplier = (scriptState.reset_count || 0) * 1000;
+  const dynamicSeed = scriptState.session_seed + scriptState.completed_sets_count + resetMultiplier;
+  selected = shuffleWithSeed(selected, dynamicSeed);
+  return selected.slice(0, 20);
+}
+
+function initScriptState(scriptData) {
+  const initialConfidence = {};
+  scriptData.characters.forEach(char => {
+    initialConfidence[char.id] = { correct: 0, total: 0, vivid: false };
+  });
+  return {
+    character_confidence: initialConfidence,
+    seen_word_ids: [],
+    seen_phrase_ids: [],
+    session_seed: Math.floor(Math.random() * 10000),
+    completed_sets_count: 0,
+    reset_count: 0,
+    mode: null,
+    phase: 'reading',
+    current_reading_items: [],
+    items_seen_in_current_set: 0,
+    current_test_index: 0
+  };
+}
+
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzwuaEdaqpT2NnmWdOcCp3763rwQhdI4pSrFcH8MnkehNbU6maKqEvjRDrdgbLptymd-g/exec';
+function trackEvent(name, params = {}) {
+  if (window.gtag) window.gtag('event', name, params);
+}
+
+// ============ MAIN APP ============
+function App() {
+  const [screen, setScreen] = useState('welcome');
+  const [activeScript, setActiveScript] = useState(null);
+  const [mode, setMode] = useState(null);
+  const [userState, setUserState] = useState(null);
+  const [currentItems, setCurrentItems] = useState([]);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [feedback, setFeedback] = useState(null);
+  const [userAnswer, setUserAnswer] = useState('');
+  const [testCharacters, setTestCharacters] = useState([]);
+  const [testIndex, setTestIndex] = useState(0);
+  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+  const [feedbackType, setFeedbackType] = useState(null);
+  const [feedbackComment, setFeedbackComment] = useState('');
+
+  useEffect(() => {
+    const saved = localStorage.getItem('scriptscape_v2_state');
+    if (saved) {
       try {
-        await fetch(GOOGLE_SHEET_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(payload)
-        });
-        console.log('Feedback sent:', eventType);
-      } catch (error) {
-        console.log('Feedback not sent:', error);
-        // Fail silently - don't block user experience
-      }
-    }
-
-    function trackEvent(eventName, params = {}) {
-      // Google Analytics 4 event tracking
-      if (typeof gtag !== 'undefined') {
-        gtag('event', eventName, params);
-      }
-      console.log('Event tracked:', eventName, params);
-    }
-
-    // ============ UTILITY FUNCTIONS ============
-
-    function seededRandom(seed) {
-      const x = Math.sin(seed++) * 10000;
-      return x - Math.floor(x);
-    }
-
-    function shuffleWithSeed(array, seed) {
-      const shuffled = [...array];
-      let currentSeed = seed;
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(seededRandom(currentSeed++) * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-      return shuffled;
-    }
-
-    function normalizeInput(str) {
-      return str.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    }
-
-    function fuzzyMatch(userInput, correctAnswer) {
-      const normalized1 = normalizeInput(userInput);
-      const normalized2 = normalizeInput(correctAnswer);
-      
-      // Exact match
-      if (normalized1 === normalized2) {
-        return { isCorrect: true, isExact: true };
-      }
-      
-      // Calculate Levenshtein distance for typo tolerance
-      const maxLength = Math.max(normalized1.length, normalized2.length);
-      const distance = levenshteinDistance(normalized1, normalized2);
-      const similarity = 1 - (distance / maxLength);
-      
-      // Allow 1-2 character differences based on length
-      const tolerance = normalized2.length <= 4 ? 1 : 2;
-      
-      if (distance <= tolerance && similarity >= 0.7) {
-        return { isCorrect: true, isExact: false };
-      }
-      
-      return { isCorrect: false, isExact: false };
-    }
-
-    function levenshteinDistance(str1, str2) {
-      const matrix = [];
-      
-      for (let i = 0; i <= str2.length; i++) {
-        matrix[i] = [i];
-      }
-      
-      for (let j = 0; j <= str1.length; j++) {
-        matrix[0][j] = j;
-      }
-      
-      for (let i = 1; i <= str2.length; i++) {
-        for (let j = 1; j <= str1.length; j++) {
-          if (str2.charAt(i - 1) === str1.charAt(j - 1)) {
-            matrix[i][j] = matrix[i - 1][j - 1];
-          } else {
-            matrix[i][j] = Math.min(
-              matrix[i - 1][j - 1] + 1,
-              matrix[i][j - 1] + 1,
-              matrix[i - 1][j] + 1
-            );
-          }
+        const parsed = JSON.parse(saved);
+        setUserState(parsed);
+        if (parsed.current_script && parsed[parsed.current_script] && parsed[parsed.current_script].mode) {
+          setActiveScript(parsed.current_script);
+          setMode(parsed[parsed.current_script].mode);
+          setScreen('resume');
         }
+      } catch(e) { initializeUserState(); }
+    } else { initializeUserState(); }
+  }, []);
+
+  function initializeUserState() {
+    const newState = {
+      userId: 'user_' + Date.now(),
+      current_script: null,
+      hiragana: initScriptState(HIRAGANA_DATA),
+      katakana: initScriptState(KATAKANA_DATA)
+    };
+    setUserState(newState);
+    saveState(newState);
+  }
+
+  function saveState(state) {
+    localStorage.setItem('scriptscape_v2_state', JSON.stringify(state));
+  }
+
+  function getScriptData(script) {
+    return LANGUAGE_DATA[script || activeScript];
+  }
+
+  function getScriptState(script) {
+    return userState ? userState[script || activeScript] : null;
+  }
+
+  function updateScriptState(newScriptState, script) {
+    const key = script || activeScript;
+    const updated = { ...userState, [key]: newScriptState };
+    setUserState(updated);
+    saveState(updated);
+  }
+
+  function selectScript(script) {
+    setActiveScript(script);
+    const newState = { ...userState, current_script: script };
+    setUserState(newState);
+    saveState(newState);
+    setScreen('mode_select');
+    trackEvent('script_selected', { script });
+  }
+
+  function selectMode(selectedMode) {
+    const scriptData = getScriptData();
+    const scriptState = getScriptState();
+    const newScriptState = { ...scriptState, mode: selectedMode };
+    const items = selectAdaptiveItems(newScriptState, scriptData);
+    setMode(selectedMode);
+    setCurrentItems(items);
+    setCurrentIndex(0);
+    setFeedback(null);
+    setUserAnswer('');
+    newScriptState.current_reading_items = items;
+    newScriptState.items_seen_in_current_set = 0;
+    updateScriptState(newScriptState);
+    setScreen('reading');
+    trackEvent('mode_selected', { mode: selectedMode, script: activeScript });
+  }
+
+  function handleNext() {
+    const scriptState = getScriptState();
+    const nextIndex = currentIndex + 1;
+    if (nextIndex >= currentItems.length) {
+      trackEvent('set_completed', { set_number: scriptState.completed_sets_count + 1, script: activeScript });
+      if (scriptState.completed_sets_count === 0) { setFeedbackType('set_completed'); setShowFeedbackModal(true); }
+      const newSeenWordIds = [...scriptState.seen_word_ids];
+      const newSeenPhraseIds = [...scriptState.seen_phrase_ids];
+      currentItems.forEach(item => {
+        if (item.itemType === 'word' && !newSeenWordIds.includes(item.id)) newSeenWordIds.push(item.id);
+        else if (item.itemType === 'phrase' && !newSeenPhraseIds.includes(item.id)) newSeenPhraseIds.push(item.id);
+      });
+      const newSetCount = scriptState.completed_sets_count + 1;
+      if (newSetCount === 3) { setFeedbackType('nps_survey'); setShowFeedbackModal(true); }
+      if (mode === 'immersion') {
+        const updatedScriptState = { ...scriptState, seen_word_ids: newSeenWordIds, seen_phrase_ids: newSeenPhraseIds, completed_sets_count: newSetCount };
+        const newItems = selectAdaptiveItems(updatedScriptState, getScriptData());
+        setCurrentItems(newItems); setCurrentIndex(0);
+        updatedScriptState.current_reading_items = newItems;
+        updatedScriptState.items_seen_in_current_set = 0;
+        updateScriptState(updatedScriptState);
+      } else {
+        const updatedScriptState = { ...scriptState, seen_word_ids: newSeenWordIds, seen_phrase_ids: newSeenPhraseIds, completed_sets_count: newSetCount };
+        updateScriptState(updatedScriptState);
+        setScreen('completion');
       }
-      
-      return matrix[str2.length][str1.length];
+    } else {
+      setCurrentIndex(nextIndex);
+      setFeedback(null);
+      setUserAnswer('');
+      const updatedScriptState = { ...scriptState, items_seen_in_current_set: nextIndex };
+      updateScriptState(updatedScriptState);
     }
+  }
 
-    function selectAdaptiveItems(userState, languageData) {
-      // ONLY count characters that have been tested AND are weak
-      const weakCharIds = Object.keys(userState.character_confidence)
-        .filter(id => {
-          const conf = userState.character_confidence[id];
-          return conf.total > 0 && !conf.vivid; // Must be tested AND not mastered
-        });
-
-      let candidateItems = [
-        ...languageData.words.map(w => ({...w, itemType: 'word'})),
-        ...languageData.phrases.map(p => ({...p, itemType: 'phrase'}))
-      ];
-
-      // EXCLUDE already-seen items to prevent duplicates
-      candidateItems = candidateItems.filter(item => {
-        if (item.itemType === 'word') {
-          return !userState.seen_word_ids.includes(item.id);
-        } else {
-          return !userState.seen_phrase_ids.includes(item.id);
+  function handleImmersionInput(e) {
+    const val = e.target.value;
+    setUserAnswer(val);
+    const currentItem = currentItems[currentIndex];
+    if (isCloseEnough(val, currentItem.romanization)) {
+      const scriptState = getScriptState();
+      const updatedConf = { ...scriptState.character_confidence };
+      (currentItem.contains_char_ids || []).forEach(cid => {
+        if (updatedConf[cid]) {
+          updatedConf[cid] = { ...updatedConf[cid], correct: updatedConf[cid].correct + 1, total: updatedConf[cid].total + 1 };
+          updatedConf[cid].vivid = updatedConf[cid].total >= 3 && (updatedConf[cid].correct / updatedConf[cid].total) >= 0.8;
         }
       });
-
-      // If we've seen everything, reset the seen lists with extra randomization
-      if (candidateItems.length < 20) {
-        userState.seen_word_ids = [];
-        userState.seen_phrase_ids = [];
-        
-        // Add a reset counter to ensure different shuffles on each reset cycle
-        if (!userState.reset_count) {
-          userState.reset_count = 0;
-        }
-        userState.reset_count += 1;
-        
-        candidateItems = [
-          ...languageData.words.map(w => ({...w, itemType: 'word'})),
-          ...languageData.phrases.map(p => ({...p, itemType: 'phrase'}))
-        ];
-      }
-
-      // Score items based on weak character coverage
-      candidateItems = candidateItems.map(item => ({
-        ...item,
-        weakScore: item.contains_char_ids.filter(cid => weakCharIds.includes(cid)).length
-      }));
-
-      // Sort by weak score (prioritize items with weak characters)
-      candidateItems.sort((a, b) => b.weakScore - a.weakScore);
-
-      // Take top 40 candidates
-      let selected = candidateItems.slice(0, Math.min(40, candidateItems.length));
-      
-      // Shuffle using a DIFFERENT seed each time
-      // Combines: base seed + set count + reset count (for variety after seeing all items)
-      const resetMultiplier = (userState.reset_count || 0) * 1000;
-      const dynamicSeed = userState.session_seed + userState.completed_sets_count + resetMultiplier;
-      selected = shuffleWithSeed(selected, dynamicSeed);
-
-      // Return 20 items
-      return selected.slice(0, 20);
+      updateScriptState({ ...scriptState, character_confidence: updatedConf });
+      setFeedback('correct');
+      setUserAnswer('');
+      setTimeout(handleNext, 700);
     }
+  }
 
-    // ============ MAIN APP COMPONENT ============
+  function startAlphabetTest() {
+    const scriptData = getScriptData();
+    const shuffled = shuffleWithSeed(scriptData.characters, Date.now() % 100000);
+    setTestCharacters(shuffled);
+    setTestIndex(0);
+    setUserAnswer('');
+    setFeedback(null);
+    setScreen('alphabet_test');
+  }
 
-    function App() {
-      const [screen, setScreen] = useState('welcome'); // welcome, mode_select, reading, alphabet_test, completion
-      const [mode, setMode] = useState(null);
-      const [userState, setUserState] = useState(null);
-      const [currentItems, setCurrentItems] = useState([]);
-      const [currentIndex, setCurrentIndex] = useState(0);
-      const [testCharacters, setTestCharacters] = useState([]);
-      const [testIndex, setTestIndex] = useState(0);
-      const [userAnswer, setUserAnswer] = useState('');
-      const [feedback, setFeedback] = useState(null);
-      const [showFeedbackModal, setShowFeedbackModal] = useState(false);
-      const [feedbackType, setFeedbackType] = useState(null);
-      const [feedbackComment, setFeedbackComment] = useState('');
-
-      // Initialize or load user state
-      useEffect(() => {
-        const saved = localStorage.getItem('scriptscape_state');
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          setUserState(parsed);
-          setScreen('resume');
-        } else {
-          initializeUserState();
-        }
-      }, []);
-
-      function initializeUserState() {
-        const initialConfidence = {};
-        HIRAGANA_DATA.characters.forEach(char => {
-          initialConfidence[char.id] = { correct: 0, total: 0, vivid: false };
-        });
-
-        const newState = {
-          userId: 'user_' + Date.now(),
-          language: 'hiragana',
-          mode: null,
-          phase: 'reading',
-          items_seen_in_current_set: 0,
-          current_reading_items: [],
-          current_test_index: 0,
-          character_confidence: initialConfidence,
-          seen_word_ids: [],
-          seen_phrase_ids: [],
-          session_seed: Math.floor(Math.random() * 10000),
-          completed_sets_count: 0,
-          reset_count: 0
-        };
-
-        setUserState(newState);
-      }
-
-      function saveState(state) {
-        localStorage.setItem('scriptscape_state', JSON.stringify(state));
-      }
-
-      function startNewSession() {
-        initializeUserState();
-        setScreen('welcome');
-      }
-
-      function resumeSession() {
-        if (userState.phase === 'reading') {
-          setCurrentItems(userState.current_reading_items);
-          setCurrentIndex(userState.items_seen_in_current_set);
-          setMode(userState.mode);
-          setScreen('reading');
-        } else {
-          // Resume alphabet test
-          const chars = shuffleWithSeed(HIRAGANA_DATA.characters, userState.session_seed);
-          setTestCharacters(chars);
-          setTestIndex(userState.current_test_index);
-          setMode(userState.mode);
-          setScreen('alphabet_test');
-        }
-      }
-
-      function selectMode(selectedMode) {
-        setMode(selectedMode);
-        const items = selectAdaptiveItems(userState, HIRAGANA_DATA);
-        setCurrentItems(items);
-        setCurrentIndex(0);
-        
-        // Track mode selection
-        trackEvent('mode_selected', { mode: selectedMode });
-        
-        const updatedState = {
-          ...userState,
-          mode: selectedMode,
-          phase: 'reading',
-          current_reading_items: items,
-          items_seen_in_current_set: 0
-        };
-        setUserState(updatedState);
-        saveState(updatedState);
+  function handleTestSubmit() {
+    const currentChar = testCharacters[testIndex];
+    const scriptState = getScriptState();
+    const isCorrect = isCloseEnough(userAnswer, currentChar.romanization);
+    const updatedConf = { ...scriptState.character_confidence };
+    if (updatedConf[currentChar.id]) {
+      updatedConf[currentChar.id] = {
+        ...updatedConf[currentChar.id],
+        correct: updatedConf[currentChar.id].correct + (isCorrect ? 1 : 0),
+        total: updatedConf[currentChar.id].total + 1
+      };
+      updatedConf[currentChar.id].vivid = updatedConf[currentChar.id].total >= 3 && (updatedConf[currentChar.id].correct / updatedConf[currentChar.id].total) >= 0.8;
+    }
+    setFeedback(isCorrect ? 'correct' : 'wrong');
+    setTimeout(() => {
+      const nextIdx = testIndex + 1;
+      if (nextIdx >= testCharacters.length) {
+        trackEvent('test_completed', { script: activeScript });
+        const newSetCount = scriptState.completed_sets_count + 1;
+        if (newSetCount === 1) { setFeedbackType('test_completed'); setShowFeedbackModal(true); }
+        const tempState = { ...scriptState, character_confidence: updatedConf, completed_sets_count: newSetCount };
+        const newItems = selectAdaptiveItems(tempState, getScriptData());
+        setCurrentItems(newItems); setCurrentIndex(0);
+        const updatedScriptState = { ...tempState, phase: 'reading', current_reading_items: newItems, items_seen_in_current_set: 0 };
+        updateScriptState(updatedScriptState);
         setScreen('reading');
-      }
-
-      function handleNext() {
-        const nextIndex = currentIndex + 1;
-        
-        // Reset feedback for next item
-        setFeedback(null);
-        setUserAnswer('');
-        
-        if (nextIndex >= currentItems.length) {
-          // Completed 20 items
-          
-          // Track event
-          trackEvent('set_completed', { 
-            set_number: userState.completed_sets_count + 1,
-            mode: mode 
-          });
-          
-          // Show feedback modal after FIRST set only
-          if (userState.completed_sets_count === 0) {
-            setFeedbackType('set_completed');
-            setShowFeedbackModal(true);
-          }
-          
-          if (mode === 'immersion') {
-            // Silent alphabet test for immersion
-            runSilentAlphabetTest();
-            // Generate next 20 items
-            // Mark current items as seen to prevent duplicates in next set
-            const newSeenWordIds = [...userState.seen_word_ids];
-            const newSeenPhraseIds = [...userState.seen_phrase_ids];
-            currentItems.forEach(item => {
-              if (item.itemType === 'word' && !newSeenWordIds.includes(item.id)) {
-                newSeenWordIds.push(item.id);
-              } else if (item.itemType === 'phrase' && !newSeenPhraseIds.includes(item.id)) {
-                newSeenPhraseIds.push(item.id);
-              }
-            });
-
-            const newItems = selectAdaptiveItems({...userState, seen_word_ids: newSeenWordIds, seen_phrase_ids: newSeenPhraseIds}, HIRAGANA_DATA);
-            setCurrentItems(newItems);
-            setCurrentIndex(0);
-            
-            const newSetCount = userState.completed_sets_count + 1;
-            
-            // Show NPS feedback after 3 sets (Immersion mode)
-            if (newSetCount === 3) {
-              setFeedbackType('nps_survey');
-              setShowFeedbackModal(true);
-            }
-            
-            const updatedState = {
-              ...userState,
-              completed_sets_count: newSetCount,
-              current_reading_items: newItems,
-              items_seen_in_current_set: 0,
-              seen_word_ids: newSeenWordIds,
-              seen_phrase_ids: newSeenPhraseIds
-            };
-            setUserState(updatedState);
-            saveState(updatedState);
-          } else {
-            // Show completion screen for Easy/Hard
-            setScreen('completion');
-          }
-        } else {
-          setCurrentIndex(nextIndex);
-          const updatedState = {
-            ...userState,
-            items_seen_in_current_set: nextIndex
-          };
-          setUserState(updatedState);
-          saveState(updatedState);
-        }
-      }
-
-      function handleImmersionSubmit() {
-        const currentItem = currentItems[currentIndex];
-        const result = fuzzyMatch(userAnswer, currentItem.romanization);
-        
-        if (result.isCorrect && result.isExact) {
-          setFeedback('correct');
-        } else if (result.isCorrect && !result.isExact) {
-          setFeedback('close');
-        } else {
-          setFeedback('incorrect');
-        }
-        
-        // Update character confidence based on answer
-        const updatedConfidence = {...userState.character_confidence};
-        currentItem.contains_char_ids.forEach(charId => {
-          const current = updatedConfidence[charId];
-          const newCorrect = current.correct + (result.isCorrect ? 1 : 0);
-          const newTotal = current.total + 1;
-          
-          updatedConfidence[charId] = {
-            correct: newCorrect,
-            total: newTotal,
-            vivid: (newCorrect / newTotal) >= 0.8 // Recalculate vivid immediately
-          };
-        });
-        
-        const updatedState = {
-          ...userState,
-          character_confidence: updatedConfidence
-        };
-        setUserState(updatedState);
-        saveState(updatedState);
-      }
-
-      function runSilentAlphabetTest() {
-        // Simulate alphabet test results
-        const chars = HIRAGANA_DATA.characters;
-        const updatedConfidence = {...userState.character_confidence};
-        
-        chars.forEach(char => {
-          const current = updatedConfidence[char.id];
-          // Simulate 70-90% accuracy
-          const isCorrect = Math.random() > 0.2;
-          updatedConfidence[char.id] = {
-            correct: current.correct + (isCorrect ? 1 : 0),
-            total: current.total + 1,
-            vivid: (current.correct + (isCorrect ? 1 : 0)) / (current.total + 1) >= 0.8
-          };
-        });
-
-        const updatedState = {
-          ...userState,
-          character_confidence: updatedConfidence
-        };
-        setUserState(updatedState);
-        saveState(updatedState);
-      }
-
-      function startAlphabetTest() {
-        const chars = shuffleWithSeed(HIRAGANA_DATA.characters, userState.session_seed);
-        setTestCharacters(chars);
-        setTestIndex(0);
+      } else {
+        setTestIndex(nextIdx);
         setUserAnswer('');
         setFeedback(null);
-        
-        const updatedState = {
-          ...userState,
-          phase: 'alphabet_test',
-          current_test_index: 0
-        };
-        setUserState(updatedState);
-        saveState(updatedState);
-        setScreen('alphabet_test');
+        updateScriptState({ ...scriptState, character_confidence: updatedConf, current_test_index: nextIdx });
       }
+    }, 1200);
+  }
 
-      function handleTestSubmit() {
-        const currentChar = testCharacters[testIndex];
-        const result = fuzzyMatch(userAnswer, currentChar.romanization);
-        
-        // For Hard mode: show typo reminder if close but not exact
-        if (result.isCorrect && !result.isExact && mode === 'hard') {
-          setFeedback('close');
-        } else if (result.isCorrect) {
-          setFeedback('correct');
-        } else {
-          setFeedback('incorrect');
-        }
+  function generateAnother20() {
+    const scriptState = getScriptState();
+    const newSetCount = scriptState.completed_sets_count + 1;
+    if (newSetCount === 3) { setFeedbackType('nps_survey'); setShowFeedbackModal(true); }
+    const newItems = selectAdaptiveItems(scriptState, getScriptData());
+    setCurrentItems(newItems); setCurrentIndex(0);
+    setFeedback(null); setUserAnswer('');
+    const updatedScriptState = { ...scriptState, phase: 'reading', current_reading_items: newItems, items_seen_in_current_set: 0, completed_sets_count: newSetCount };
+    updateScriptState(updatedScriptState);
+    setScreen('reading');
+  }
 
-        const updatedConfidence = {...userState.character_confidence};
-        const current = updatedConfidence[currentChar.id];
-        updatedConfidence[currentChar.id] = {
-          correct: current.correct + (result.isCorrect ? 1 : 0),
-          total: current.total + 1,
-          vivid: false // Will calculate after test
-        };
+  function handleFeedbackSubmit(rating) {
+    const scriptState = getScriptState();
+    fetch(SHEETS_URL, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ event: feedbackType, rating, comment: feedbackComment, mode, script: activeScript, userId: userState.userId, sessionCount: scriptState.completed_sets_count })
+    });
+    trackEvent('feedback_submitted', { type: feedbackType, rating, script: activeScript });
+    setShowFeedbackModal(false); setFeedbackComment('');
+  }
 
-        setTimeout(() => {
-          const nextIndex = testIndex + 1;
-          
-          if (nextIndex >= testCharacters.length) {
-            // Test complete - calculate vivid
-            Object.keys(updatedConfidence).forEach(charId => {
-              const conf = updatedConfidence[charId];
-              if (conf.total > 0) {
-                conf.vivid = conf.correct / conf.total >= 0.8;
-              }
-            });
+  function closeFeedbackModal() { setShowFeedbackModal(false); setFeedbackComment(''); }
 
-            // Track event
-            const totalCorrect = Object.values(updatedConfidence).reduce((sum, c) => sum + c.correct, 0);
-            const totalAttempts = Object.values(updatedConfidence).reduce((sum, c) => sum + c.total, 0);
-            trackEvent('test_completed', { 
-              score: `${totalCorrect}/${totalAttempts}`,
-              mode: mode 
-            });
+  const isKatakana = activeScript === 'katakana';
+  const accentColor = isKatakana ? 'var(--accent-blue)' : 'var(--accent-red)';
+  const btnClass = isKatakana ? 'button-primary-blue' : 'button-primary';
+  const btnSecClass = isKatakana ? 'button-secondary-blue' : 'button-secondary';
+  const barClass = isKatakana ? 'progress-bar-blue' : 'progress-bar-red';
+  const numClass = isKatakana ? 'stat-number-blue' : 'stat-number-red';
+  const badgeClass = isKatakana ? 'katakana-badge' : 'hiragana-badge';
+  const badgeLabel = isKatakana ? 'Katakana ア' : 'Hiragana あ';
 
-            // Show feedback modal after FIRST test only
-            if (userState.completed_sets_count === 0) {
-              setFeedbackType('test_completed');
-              setShowFeedbackModal(true);
-            }
+  // ============ FEEDBACK MODAL ============
+  const renderFeedbackModal = () => {
+    if (!showFeedbackModal) return null;
+    let question = '', options = [];
+    if (feedbackType === 'set_completed') {
+      question = '🎉 First set done! How do you feel?';
+      options = [{emoji:'😊',text:'Loving it!',val:'loving_it'},{emoji:'😐',text:"It's okay",val:'okay'},{emoji:'😕',text:'Confused',val:'confused'},{emoji:'🙁',text:'Frustrating',val:'frustrating'}];
+    } else if (feedbackType === 'test_completed') {
+      question = '✅ Test complete! How was the difficulty?';
+      options = [{emoji:'😊',text:'Just right',val:'just_right'},{emoji:'😅',text:'Too easy',val:'too_easy'},{emoji:'😰',text:'Too hard',val:'too_hard'}];
+    } else if (feedbackType === 'nps_survey') {
+      question = '🔥 3 sets done! Would you recommend ScriptScape?';
+      options = [{emoji:'⭐⭐⭐⭐⭐',text:'Definitely!',val:'5'},{emoji:'⭐⭐⭐⭐',text:'Probably',val:'4'},{emoji:'⭐⭐⭐',text:'Maybe',val:'3'},{emoji:'⭐⭐',text:'Probably not',val:'2'},{emoji:'⭐',text:'No',val:'1'}];
+    }
+    return (
+      <div className="modal-overlay" onClick={closeFeedbackModal}>
+        <div className="modal-content" onClick={e => e.stopPropagation()}>
+          <h3 className="modal-title">{question}</h3>
+          <div className="feedback-options">
+            {options.map(opt => (
+              <button key={opt.val} className="feedback-button" onClick={() => handleFeedbackSubmit(opt.val)}>
+                <span>{opt.emoji}</span><span>{opt.text}</span>
+              </button>
+            ))}
+          </div>
+          <textarea className="modal-textarea" placeholder="Any other thoughts? (optional)" value={feedbackComment} onChange={e => setFeedbackComment(e.target.value)} />
+          <div className="modal-skip" onClick={closeFeedbackModal}>Skip for now</div>
+        </div>
+      </div>
+    );
+  };
 
-            // Generate next reading items using UPDATED state
-            const tempState = {...userState, character_confidence: updatedConfidence};
-            const newItems = selectAdaptiveItems(tempState, HIRAGANA_DATA);
-            setCurrentItems(newItems);
-            setCurrentIndex(0);
-            
-            const updatedState = {
-              ...userState,
-              character_confidence: updatedConfidence,
-              phase: 'reading',
-              current_reading_items: newItems,
-              items_seen_in_current_set: 0,
-              completed_sets_count: userState.completed_sets_count + 1
-            };
-            setUserState(updatedState);
-            saveState(updatedState);
-            setScreen('reading');
-          } else {
-            setTestIndex(nextIndex);
-            setUserAnswer('');
-            setFeedback(null);
-            
-            const updatedState = {
-              ...userState,
-              character_confidence: updatedConfidence,
-              current_test_index: nextIndex
-            };
-            setUserState(updatedState);
-            saveState(updatedState);
-          }
-        }, 1500);
-      }
+  if (!userState) return <div style={{textAlign:'center',padding:'60px',fontSize:'1.2rem'}}>Loading…</div>;
 
-      function generateAnother20() {
-        const newItems = selectAdaptiveItems(userState, HIRAGANA_DATA);
-        setCurrentItems(newItems);
-        setCurrentIndex(0);
-        
-        const newSetCount = userState.completed_sets_count + 1;
-        
-        // Show NPS feedback after 3 sets
-        if (newSetCount === 3) {
-          setFeedbackType('nps_survey');
-          setShowFeedbackModal(true);
-        }
-        
-        const updatedState = {
-          ...userState,
-          phase: 'reading',
-          current_reading_items: newItems,
-          items_seen_in_current_set: 0,
-          completed_sets_count: newSetCount
-        };
-        setUserState(updatedState);
-        saveState(updatedState);
-        setScreen('reading');
-      }
-
-      function viewDashboard() {
-        setScreen('dashboard');
-      }
-
-      function handleFeedbackSubmit(rating) {
-        sendFeedback(feedbackType, rating, feedbackComment);
-        setShowFeedbackModal(false);
-        setFeedbackComment('');
-        
-        // Track that feedback was given
-        trackEvent('feedback_submitted', { 
-          type: feedbackType,
-          rating: rating 
-        });
-      }
-
-      function closeFeedbackModal() {
-        setShowFeedbackModal(false);
-        setFeedbackComment('');
-      }
-
-      // Feedback Modal Component
-      function renderFeedbackModal() {
-        if (!showFeedbackModal) return null;
-
-        let question = '';
-        let options = [];
-
-        if (feedbackType === 'set_completed') {
-          question = '🎉 First set complete! How do you feel so far?';
-          options = [
-            { emoji: '😊', text: 'Loving it!', value: 'loving_it' },
-            { emoji: '😐', text: "It's okay", value: 'okay' },
-            { emoji: '😕', text: 'Confused', value: 'confused' },
-            { emoji: '🙁', text: 'Frustrating', value: 'frustrating' }
-          ];
-        } else if (feedbackType === 'test_completed') {
-          question = '✅ Test complete! How was the difficulty?';
-          options = [
-            { emoji: '😊', text: 'Just right', value: 'just_right' },
-            { emoji: '😅', text: 'Too easy', value: 'too_easy' },
-            { emoji: '😰', text: 'Too hard', value: 'too_hard' }
-          ];
-        } else if (feedbackType === 'nps_survey') {
-          question = "🔥 You've completed 3 sets! Would you recommend ScriptScape?";
-          options = [
-            { emoji: '⭐⭐⭐⭐⭐', text: 'Definitely!', value: '5_stars' },
-            { emoji: '⭐⭐⭐⭐', text: 'Probably', value: '4_stars' },
-            { emoji: '⭐⭐⭐', text: 'Maybe', value: '3_stars' },
-            { emoji: '⭐⭐', text: 'Probably not', value: '2_stars' },
-            { emoji: '⭐', text: 'No', value: '1_star' }
-          ];
-        }
-
-        return (
-          <div className="modal-overlay" onClick={closeFeedbackModal}>
-            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-              <h3 className="modal-title">{question}</h3>
-              <div className="feedback-options">
-                {options.map(option => (
-                  <button
-                    key={option.value}
-                    className="feedback-button"
-                    onClick={() => handleFeedbackSubmit(option.value)}
-                  >
-                    <span className="feedback-emoji">{option.emoji}</span>
-                    <span>{option.text}</span>
-                  </button>
-                ))}
+  // ============ WELCOME SCREEN ============
+  if (screen === 'welcome') {
+    const hState = userState.hiragana;
+    const kState = userState.katakana;
+    return (
+      <>
+        {renderFeedbackModal()}
+        <div className="app-container">
+          <div className="header">
+            <h1 className="logo">ScriptScape</h1>
+            <p className="tagline">Master Japanese Scripts Through Adaptive Learning</p>
+          </div>
+          <div className="card fade-in">
+            <h2 style={{fontSize:'1.6rem',marginBottom:'8px'}}>Choose Your Script</h2>
+            <p style={{color:'var(--text-secondary)',fontSize:'0.85rem',marginBottom:'4px'}}>Independent progress per script. Switch anytime from the dashboard!</p>
+            <div className="script-select-grid">
+              <div className="script-card hiragana" onClick={() => selectScript('hiragana')}>
+                <div className="script-card-symbol">あ</div>
+                <div className="script-card-title">Hiragana</div>
+                <div className="script-card-subtitle">71 chars · 200 items<br/>Native Japanese words</div>
+                {hState && hState.mode && <div style={{marginTop:'8px',fontSize:'0.75rem',color:'var(--accent-red)',fontWeight:700}}>▶ Resume</div>}
               </div>
-              <textarea
-                className="modal-textarea"
-                placeholder="Any other thoughts? (optional)"
-                value={feedbackComment}
-                onChange={(e) => setFeedbackComment(e.target.value)}
+              <div className="script-card katakana" onClick={() => selectScript('katakana')}>
+                <div className="script-card-symbol">ア</div>
+                <div className="script-card-title">Katakana</div>
+                <div className="script-card-subtitle">71 chars · 200 items<br/>Loanwords &amp; foreign</div>
+                {kState && kState.mode && <div style={{marginTop:'8px',fontSize:'0.75rem',color:'var(--accent-blue)',fontWeight:700}}>▶ Resume</div>}
+              </div>
+            </div>
+          </div>
+          <div className="card" style={{padding:'16px 20px',textAlign:'center'}}>
+            <p style={{fontSize:'0.85rem',color:'var(--text-secondary)'}}>💡 <strong>New to Japanese?</strong> Start with Hiragana. Katakana covers loanwords like コーヒー (coffee) and テレビ (TV).</p>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  // ============ RESUME SCREEN ============
+  if (screen === 'resume') {
+    const ss = userState[activeScript];
+    const sd = getScriptData();
+    const masteredCount = Object.values(ss.character_confidence).filter(c => c.vivid).length;
+    return (
+      <>
+        {renderFeedbackModal()}
+        <div className="app-container">
+          <div className="header">
+            <h1 className="logo">ScriptScape</h1>
+            <span className={`script-badge ${badgeClass}`}>{badgeLabel}</span>
+          </div>
+          <div className="card fade-in">
+            <h2 style={{fontSize:'1.6rem',marginBottom:'16px'}}>Welcome Back!</h2>
+            <div className="stats-grid">
+              <div className="stat-box"><div className={`stat-number ${numClass}`}>{masteredCount}</div><div className="stat-label">Mastered</div></div>
+              <div className="stat-box"><div className={`stat-number ${numClass}`}>{ss.completed_sets_count}</div><div className="stat-label">Sets Done</div></div>
+            </div>
+            <div style={{marginBottom:'16px'}}>
+              <div className="immersion-progress"><span>Progress</span><span style={{color:accentColor,fontWeight:600}}>{masteredCount}/{sd.characters.length} chars</span></div>
+              <div className="progress-bar-container"><div className={`progress-bar ${barClass}`} style={{width:`${(masteredCount/sd.characters.length)*100}%`}} /></div>
+            </div>
+            <button className={`button ${btnClass}`} style={{marginBottom:'10px'}} onClick={() => selectMode(ss.mode)}>Continue ({ss.mode} mode)</button>
+            <button className={`button ${btnSecClass}`} style={{marginBottom:'10px'}} onClick={() => setScreen('mode_select')}>Switch Mode</button>
+            <button className="button" style={{background:'none',border:'none',color:'var(--text-secondary)',fontSize:'0.85rem'}} onClick={() => setScreen('welcome')}>← Back to Script Select</button>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  // ============ MODE SELECT SCREEN ============
+  if (screen === 'mode_select') return (
+    <>
+      {renderFeedbackModal()}
+      <div className="app-container">
+        <div className="header">
+          <h1 className="logo">ScriptScape</h1>
+          <span className={`script-badge ${badgeClass}`}>{badgeLabel}</span>
+        </div>
+        <div className="card fade-in">
+          <div className="nav-row">
+            <button className="nav-back" onClick={() => setScreen('welcome')}>← Scripts</button>
+            <span style={{fontSize:'0.85rem',color:'var(--text-secondary)'}}>Choose difficulty</span>
+          </div>
+          <h2 style={{marginBottom:'20px',fontSize:'1.6rem'}}>Select Mode</h2>
+          {[
+            {id:'easy',  emoji:'🎯', title:'Easy Mode',      desc:'Romanization shown. Read & absorb. Character test after every 20 items. Perfect for beginners.'},
+            {id:'hard',  emoji:'🔥', title:'Hard Mode',      desc:'Romanization hidden. Use Reveal when stuck. Active recall. Tests challenge you further.'},
+            {id:'immersion',emoji:'⚡',title:'Immersion Mode',desc:'Type to reveal. Silent testing. Progress bar. Natural flow with active input.'}
+          ].map(m => (
+            <div key={m.id} className={`mode-card ${isKatakana ? 'katakana-mode' : ''}`} onClick={() => selectMode(m.id)}>
+              <div className="mode-title">{m.emoji} {m.title}</div>
+              <div className="mode-description">{m.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+
+  // ============ READING SCREEN ============
+  if (screen === 'reading') {
+    const scriptState = getScriptState();
+    const scriptData = getScriptData();
+    const currentItem = currentItems[currentIndex];
+    if (!currentItem) return <div style={{textAlign:'center',padding:'40px'}}>Loading…</div>;
+    const showRom = mode === 'easy' || (mode === 'hard' && feedback === 'revealed');
+    const isImmersion = mode === 'immersion';
+    const masteredCount = Object.values(scriptState.character_confidence).filter(c => c.vivid).length;
+
+    return (
+      <>
+        {renderFeedbackModal()}
+        <div className="app-container">
+          <div className="header" style={{marginBottom:'12px',paddingTop:'16px'}}>
+            <h1 className="logo" style={{fontSize:'1.6rem'}}>ScriptScape</h1>
+            <span className={`script-badge ${badgeClass}`}>{badgeLabel} · {mode}</span>
+          </div>
+          <div className="nav-row" style={{marginBottom:'8px'}}>
+            <button className="nav-back" onClick={() => setScreen('welcome')}>← Scripts</button>
+            <span style={{fontSize:'0.85rem',color:'var(--text-secondary)'}}>{currentIndex + 1} / {currentItems.length}</span>
+            <button className="nav-back" style={{color:accentColor}} onClick={() => setScreen('dashboard')}>Stats →</button>
+          </div>
+
+          {isImmersion && (
+            <div style={{marginBottom:'8px'}}>
+              <div className="immersion-progress">
+                <span>Characters mastered</span>
+                <span style={{color:accentColor,fontWeight:600}}>{masteredCount}/{scriptData.characters.length}</span>
+              </div>
+              <div className="progress-bar-container"><div className={`progress-bar ${barClass}`} style={{width:`${(masteredCount/scriptData.characters.length)*100}%`}} /></div>
+            </div>
+          )}
+          {!isImmersion && (
+            <div className="progress-bar-container"><div className={`progress-bar ${barClass}`} style={{width:`${((currentIndex+1)/currentItems.length)*100}%`}} /></div>
+          )}
+
+          <div className="card fade-in">
+            <div className="character-display">{currentItem.text}</div>
+
+            {showRom && <div className="romanization">{currentItem.romanization}</div>}
+            {showRom && currentItem.meaning && <div className="meaning-display">{currentItem.meaning}</div>}
+
+            {/* Hiragana: kanji box */}
+            {showRom && !isKatakana && currentItem.kanji && (
+              <div className="kanji-box">
+                <span className="kanji-label">Usually written:</span>
+                <span className="kanji-char">{currentItem.kanji}</span>
+              </div>
+            )}
+
+            {/* Katakana: origin language box */}
+            {showRom && isKatakana && currentItem.origin && (
+              <div className="origin-box">
+                <span className="origin-label">Origin language:</span>
+                <span className="origin-lang">{currentItem.origin}</span>
+              </div>
+            )}
+            {/* Katakana: kanji form (rare cases like ビール→麦酒) */}
+            {showRom && isKatakana && currentItem.kanji && (
+              <div className="kanji-box" style={{marginTop:'8px'}}>
+                <span className="kanji-label">Kanji form:</span>
+                <span className="kanji-char">{currentItem.kanji}</span>
+              </div>
+            )}
+
+            {isImmersion ? (
+              <div style={{marginTop:'20px'}}>
+                <input
+                  className={`input-field${isKatakana ? ' blue-focus' : ''}`}
+                  placeholder="Type romanization…"
+                  value={userAnswer}
+                  onChange={handleImmersionInput}
+                  autoFocus
+                />
+                {feedback === 'correct' && <div className="feedback-correct">✓ Correct!</div>}
+              </div>
+            ) : (
+              <div style={{marginTop:'20px'}}>
+                {mode === 'hard' && feedback !== 'revealed' && (
+                  <button className="reveal-button" onClick={() => setFeedback('revealed')}>Reveal</button>
+                )}
+                <button className={`button ${btnClass}`} style={{marginTop:'8px'}} onClick={handleNext}>
+                  {currentIndex < currentItems.length - 1 ? 'Next →' : 'Complete Set ✓'}
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div style={{textAlign:'center',marginTop:'4px'}}>
+            <button className="nav-back" style={{color:accentColor,fontSize:'0.85rem'}} onClick={startAlphabetTest}>Take Alphabet Test →</button>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  // ============ ALPHABET TEST SCREEN ============
+  if (screen === 'alphabet_test') {
+    const currentChar = testCharacters[testIndex];
+    if (!currentChar) return <div style={{textAlign:'center',padding:'40px'}}>Loading…</div>;
+    return (
+      <>
+        {renderFeedbackModal()}
+        <div className="app-container">
+          <div className="header" style={{marginBottom:'12px',paddingTop:'16px'}}>
+            <h1 className="logo" style={{fontSize:'1.6rem'}}>ScriptScape</h1>
+            <span className={`script-badge ${badgeClass}`}>Character Test</span>
+          </div>
+          <div className="nav-row" style={{marginBottom:'8px'}}>
+            <button className="nav-back" onClick={() => setScreen('reading')}>← Back</button>
+            <span style={{fontSize:'0.85rem',color:'var(--text-secondary)'}}>{testIndex + 1} / {testCharacters.length}</span>
+          </div>
+          <div className="progress-bar-container">
+            <div className={`progress-bar ${barClass}`} style={{width:`${((testIndex+1)/testCharacters.length)*100}%`}} />
+          </div>
+          <div className="card fade-in">
+            <div className="character-display">{currentChar.char}</div>
+            <div style={{marginTop:'20px'}}>
+              <input
+                className={`input-field${isKatakana ? ' blue-focus' : ''}`}
+                placeholder="Type romanization…"
+                value={userAnswer}
+                onChange={e => setUserAnswer(e.target.value)}
+                onKeyPress={e => { if (e.key === 'Enter' && !feedback) handleTestSubmit(); }}
+                autoFocus
               />
-              <div className="modal-skip" onClick={closeFeedbackModal}>
-                Skip for now
-              </div>
+              {feedback === 'correct' && <div className="feedback-correct">✓ Correct!</div>}
+              {feedback === 'wrong'   && <div className="feedback-wrong">✗ Answer: {currentChar.romanization}</div>}
+              {!feedback && (
+                <button className={`button ${btnClass}`} style={{marginTop:'12px'}} onClick={handleTestSubmit}>Submit</button>
+              )}
             </div>
           </div>
-        );
-      }
+        </div>
+      </>
+    );
+  }
 
-      // ============ RENDER SCREENS ============
-
-      if (!userState) {
-        return <div>Loading...</div>;
-      }
-
-      if (screen === 'welcome') {
-        return (
-          <>
-            {renderFeedbackModal()}
-            <div className="app-container">
-            <div className="header">
-              <h1 className="logo">ScriptScape</h1>
-              <p className="tagline">Master Japanese Scripts Through Adaptive Learning</p>
-            </div>
-            
-            <div className="card fade-in">
-              <h2 style={{marginBottom: '16px', fontSize: '1.8rem'}}>Welcome!</h2>
-              <p style={{marginBottom: '24px', color: 'var(--text-secondary)'}}>
-                Learn to read Hiragana through scientifically-proven spaced repetition. 
-                Start with 20 carefully selected words, then test your knowledge.
-              </p>
-              <button className="button button-primary" onClick={() => setScreen('mode_select')}>
-                Begin Learning
-              </button>
-            </div>
+  // ============ COMPLETION SCREEN ============
+  if (screen === 'completion') {
+    const scriptState = getScriptState();
+    const scriptData = getScriptData();
+    const masteredCount = Object.values(scriptState.character_confidence).filter(c => c.vivid).length;
+    return (
+      <>
+        {renderFeedbackModal()}
+        <div className="app-container">
+          <div className="header">
+            <h1 className="logo">ScriptScape</h1>
+            <span className={`script-badge ${badgeClass}`}>{badgeLabel}</span>
           </div>
-          </>
-        );
-      } else if (screen === 'resume') {
-        return (
-          <>
-            {renderFeedbackModal()}
-            <div className="app-container">
-            <div className="header">
-              <h1 className="logo">ScriptScape</h1>
+          <div className="card fade-in" style={{textAlign:'center'}}>
+            <div style={{fontSize:'3.5rem',marginBottom:'12px'}}>🎉</div>
+            <h2 style={{fontSize:'1.8rem',marginBottom:'8px'}}>Set Complete!</h2>
+            <p style={{color:'var(--text-secondary)',marginBottom:'20px'}}>20 items done. Keep going!</p>
+            <div className="stats-grid" style={{marginBottom:'16px'}}>
+              <div className="stat-box"><div className={`stat-number ${numClass}`}>{masteredCount}</div><div className="stat-label">Chars Mastered</div></div>
+              <div className="stat-box"><div className={`stat-number ${numClass}`}>{scriptState.completed_sets_count}</div><div className="stat-label">Sets Done</div></div>
             </div>
-            
-            <div className="card fade-in">
-              <h2 style={{marginBottom: '16px', fontSize: '1.8rem'}}>Welcome Back!</h2>
-              <p style={{marginBottom: '24px', color: 'var(--text-secondary)'}}>
-                You have progress saved. Would you like to continue where you left off?
-              </p>
-              
-              <div className="stats-grid" style={{marginBottom: '24px'}}>
-                <div className="stat-box">
-                  <div className="stat-value">{userState.completed_sets_count}</div>
-                  <div className="stat-label">Sets Completed</div>
-                </div>
-                <div className="stat-box">
-                  <div className="stat-value">{userState.mode || 'N/A'}</div>
-                  <div className="stat-label">Current Mode</div>
-                </div>
-              </div>
-
-              <button className="button button-primary" onClick={resumeSession}>
-                Resume Learning
-              </button>
-              <button className="button button-secondary" onClick={startNewSession}>
-                Start Over
-              </button>
+            <div style={{marginBottom:'20px'}}>
+              <div className="immersion-progress"><span>Overall</span><span style={{color:accentColor,fontWeight:600}}>{Math.round((masteredCount/scriptData.characters.length)*100)}%</span></div>
+              <div className="progress-bar-container"><div className={`progress-bar ${barClass}`} style={{width:`${(masteredCount/scriptData.characters.length)*100}%`}} /></div>
             </div>
+            <button className={`button ${btnClass}`} style={{marginBottom:'10px'}} onClick={startAlphabetTest}>Take Alphabet Test 📝</button>
+            <button className={`button ${btnSecClass}`} style={{marginBottom:'10px'}} onClick={generateAnother20}>Next 20 Items →</button>
+            <button className="button" style={{background:'none',border:'none',color:'var(--text-secondary)',fontSize:'0.85rem'}} onClick={() => setScreen('dashboard')}>View Progress</button>
           </div>
-          </>
-        );
-      }
+        </div>
+      </>
+    );
+  }
 
-      if (screen === 'mode_select') {
-        return (
-          <>
-            {renderFeedbackModal()}
-            <div className="app-container">
-            <div className="header">
-              <h1 className="logo">ScriptScape</h1>
-            </div>
-            
-            <div className="card fade-in">
-              <h2 style={{marginBottom: '20px', fontSize: '1.8rem'}}>Choose Your Learning Mode</h2>
-              
-              <div className="mode-selector">
-                <div className="mode-card" onClick={() => selectMode('easy')}>
-                  <div className="mode-title">Easy Mode</div>
-                  <div className="mode-description">
-                    Romanization always shown • Alphabet tests visible • Best for complete beginners
-                  </div>
-                </div>
+  // ============ DASHBOARD SCREEN ============
+  if (screen === 'dashboard') {
+    const scriptState = getScriptState();
+    const scriptData = getScriptData();
+    if (!scriptState) return <div style={{textAlign:'center',padding:'40px'}}>Loading…</div>;
 
-                <div className="mode-card" onClick={() => selectMode('hard')}>
-                  <div className="mode-title">Hard Mode</div>
-                  <div className="mode-description">
-                    Hidden romanization • "Reveal" button available • Alphabet tests • For learners wanting challenge
-                  </div>
-                </div>
+    const vividIds = Object.keys(scriptState.character_confidence).filter(id => scriptState.character_confidence[id].vivid);
+    const weakChars = Object.keys(scriptState.character_confidence)
+      .filter(id => { const c = scriptState.character_confidence[id]; return c.total > 0 && !c.vivid; })
+      .map(id => {
+        const c = scriptState.character_confidence[id];
+        const ch = scriptData.characters.find(x => x.id === id);
+        return { id, char: ch ? ch.char : id, rom: ch ? ch.romanization : '', acc: c.total > 0 ? Math.round((c.correct/c.total)*100) : 0, total: c.total };
+      })
+      .sort((a, b) => a.acc - b.acc);
 
-                <div className="mode-card" onClick={() => selectMode('immersion')}>
-                  <div className="mode-title">Immersion Mode</div>
-                  <div className="mode-description">
-                    Type to reveal • Progress tracking • No test interruptions • Natural flow with active recall
-                  </div>
-                </div>
-              </div>
-            </div>
+    return (
+      <>
+        {renderFeedbackModal()}
+        <div className="app-container">
+          <div className="header">
+            <h1 className="logo">ScriptScape</h1>
+            <span className={`script-badge ${badgeClass}`}>{badgeLabel}</span>
           </div>
-          </>
-        );
-      }
+          <div className="nav-row">
+            <button className="nav-back" onClick={() => setScreen('reading')}>← Back</button>
+            <button className="nav-back" style={{color:accentColor}} onClick={() => setScreen('welcome')}>Switch Script ⇄</button>
+          </div>
 
-      if (screen === 'reading') {
-        const currentItem = currentItems[currentIndex];
-        const showRomanization = mode === 'easy' || (mode === 'hard' && feedback === 'revealed');
-        const isImmersion = mode === 'immersion';
-
-        return (
-          <>
-            {renderFeedbackModal()}
-            <div className="app-container">
-            <div className="header">
-              <h1 className="logo">ScriptScape</h1>
-              <p className="tagline">
-                {mode.charAt(0).toUpperCase() + mode.slice(1)} Mode • Set {userState.completed_sets_count + 1}
-              </p>
+          <div className="card fade-in">
+            <h2 style={{marginBottom:'20px',fontSize:'1.8rem'}}>Your Progress</h2>
+            <div className="stats-grid">
+              <div className="stat-box"><div className={`stat-number ${numClass}`}>{vividIds.length}</div><div className="stat-label">Mastered</div></div>
+              <div className="stat-box"><div className={`stat-number ${numClass}`}>{scriptData.characters.length - vividIds.length}</div><div className="stat-label">Remaining</div></div>
+              <div className="stat-box"><div className={`stat-number ${numClass}`}>{scriptState.completed_sets_count}</div><div className="stat-label">Sets Done</div></div>
+              <div className="stat-box"><div className={`stat-number ${numClass}`}>{Math.round((vividIds.length/scriptData.characters.length)*100)}%</div><div className="stat-label">Mastered %</div></div>
             </div>
-            
-            {/* Progress bar for Immersion mode */}
-            {isImmersion && (
-              <div style={{marginBottom: '20px'}}>
-                <div className="progress-bar" style={{height: '6px'}}>
-                  <div className="progress-fill" style={{
-                    width: `${(Object.keys(userState.character_confidence).filter(id => userState.character_confidence[id].vivid).length / 71) * 100}%`
-                  }}></div>
-                </div>
-                <div className="progress-text" style={{fontSize: '0.85rem', marginTop: '4px'}}>
-                  {Object.keys(userState.character_confidence).filter(id => userState.character_confidence[id].vivid).length}/71 characters mastered
+
+            <div style={{marginBottom:'20px'}}>
+              <div className="immersion-progress"><span>Overall mastery</span><span style={{color:accentColor,fontWeight:600}}>{vividIds.length}/{scriptData.characters.length}</span></div>
+              <div className="progress-bar-container"><div className={`progress-bar ${barClass}`} style={{width:`${(vividIds.length/scriptData.characters.length)*100}%`}} /></div>
+            </div>
+
+            {weakChars.length > 0 && (
+              <div style={{marginBottom:'20px'}}>
+                <h3 style={{fontSize:'1.1rem',marginBottom:'12px'}}>⚠️ Needs Practice ({weakChars.length} chars)</h3>
+                <div style={{background:'var(--bg-primary)',padding:'16px',borderRadius:'12px',maxHeight:'280px',overflowY:'auto'}}>
+                  {weakChars.map(ch => (
+                    <div key={ch.id} className="weak-char-row">
+                      <span className="weak-char-text">{ch.char}</span>
+                      <span className="weak-char-info">{ch.rom} · {ch.total} tries</span>
+                      <span className="weak-char-accuracy">{ch.acc}%</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
-            
-            <div className="card fade-in">
-              <div className="progress-bar">
-                <div className="progress-fill" style={{width: `${((currentIndex + 1) / currentItems.length) * 100}%`}}></div>
+
+            {vividIds.length > 0 && (
+              <div style={{marginBottom:'20px'}}>
+                <h3 style={{fontSize:'1.1rem',marginBottom:'12px'}}>✅ Mastered ({vividIds.length} chars)</h3>
+                <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
+                  {vividIds.map(id => {
+                    const ch = scriptData.characters.find(x => x.id === id);
+                    return ch ? (
+                      <span key={id} style={{background: isKatakana ? '#e8f0ff' : '#fff0f0', color: accentColor, padding:'4px 10px', borderRadius:'20px', fontSize:'1.2rem'}}>{ch.char}</span>
+                    ) : null;
+                  })}
+                </div>
               </div>
-              <div className="progress-text">
-                {currentIndex + 1} / {currentItems.length} • {currentItem.itemType === 'phrase' ? 'Phrase' : 'Word'}
-              </div>
+            )}
 
-              <div className="word-display">
-                <div className="word-text">{currentItem.text}</div>
-                
-                {/* Easy mode: always show romanization */}
-                {mode === 'easy' && (
-                  <div className="romanization">{currentItem.romanization}</div>
-                )}
-                
-                {/* Hard mode: show only after reveal */}
-                {mode === 'hard' && feedback === 'revealed' && (
-                  <div className="romanization">{currentItem.romanization}</div>
-                )}
-                
-                {currentItem.meaning && (
-                  <div style={{color: 'var(--text-secondary)', marginTop: '8px', fontSize: '1.1rem'}}>
-                    {currentItem.meaning}
-                  </div>
-                )}
-                
-                {/* Show kanji if exists */}
-                {currentItem.kanji && (
-                  <div style={{
-                    marginTop: '16px',
-                    padding: '12px',
-                    background: 'var(--bg-primary)',
-                    borderRadius: '8px',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center'
-                  }}>
-                    <span style={{fontSize: '0.9rem', color: 'var(--text-secondary)'}}>
-                      Usually written:
-                    </span>
-                    <span style={{fontSize: '2rem', fontWeight: 600}}>
-                      {currentItem.kanji}
-                    </span>
-                  </div>
-                )}
-              </div>
-
-              {/* Immersion mode: Type to reveal */}
-              {isImmersion && !feedback && (
-                <>
-                  <input 
-                    type="text"
-                    className="input-field"
-                    placeholder="Type the romanization..."
-                    value={userAnswer}
-                    onChange={(e) => setUserAnswer(e.target.value)}
-                    onKeyPress={(e) => {
-                      if (e.key === 'Enter' && userAnswer.trim()) {
-                        handleImmersionSubmit();
-                      }
-                    }}
-                    autoFocus
-                  />
-                  <button 
-                    className="button button-primary" 
-                    onClick={handleImmersionSubmit}
-                    disabled={!userAnswer.trim()}
-                  >
-                    Check Answer
-                  </button>
-                </>
-              )}
-
-              {/* Immersion mode: Show feedback after typing */}
-              {isImmersion && feedback && (
-                <>
-                  <div className={`feedback ${feedback}`}>
-                    {feedback === 'correct' ? '✓ Correct!' : 
-                     feedback === 'close' ? `✓ Close enough! Correct: ${currentItem.romanization}` :
-                     `✗ Correct answer: ${currentItem.romanization}`}
-                  </div>
-                  <div className="romanization" style={{marginBottom: '16px'}}>
-                    {currentItem.romanization}
-                  </div>
-                  <button className="button button-primary" onClick={handleNext}>
-                    Next
-                  </button>
-                </>
-              )}
-
-              {/* Hard mode: Reveal button */}
-              {mode === 'hard' && !feedback && (
-                <>
-                  <button 
-                    className="button button-secondary"
-                    onClick={() => setFeedback('revealed')}
-                  >
-                    💡 Reveal Pronunciation
-                  </button>
-                  <button className="button button-primary" onClick={handleNext}>
-                    Next
-                  </button>
-                </>
-              )}
-
-              {/* Hard mode: After reveal */}
-              {mode === 'hard' && feedback === 'revealed' && (
-                <button className="button button-primary" onClick={handleNext}>
-                  Next
-                </button>
-              )}
-
-              {/* Easy mode: Just next button */}
-              {mode === 'easy' && (
-                <button className="button button-primary" onClick={handleNext}>
-                  Next
-                </button>
-              )}
-
-              <button 
-                className="button button-secondary" 
-                onClick={() => {
-                  saveState(userState);
-                  alert('Progress saved! You can close this page and resume later.');
-                }}
-              >
-                💾 Save & Exit
-              </button>
-            </div>
+            <button className={`button ${btnClass}`} style={{marginBottom:'10px'}} onClick={() => setScreen('reading')}>Continue Learning</button>
+            <button className={`button ${btnSecClass}`} style={{marginBottom:'10px'}} onClick={startAlphabetTest}>Take Alphabet Test</button>
+            <button
+              className="button"
+              style={{background:'none',border:'1px solid var(--border-light)',color:'var(--text-secondary)',fontSize:'0.85rem'}}
+              onClick={() => {
+                if (window.confirm('Reset ALL progress for ' + (isKatakana ? 'Katakana' : 'Hiragana') + '?')) {
+                  updateScriptState(initScriptState(getScriptData()));
+                  setScreen('mode_select');
+                }
+              }}
+            >Reset This Script</button>
           </div>
-          </>
-        );
-      }
+        </div>
+      </>
+    );
+  }
 
-      if (screen === 'alphabet_test') {
-        const currentChar = testCharacters[testIndex];
+  return null;
+}
 
-        return (
-          <>
-            {renderFeedbackModal()}
-            <div className="app-container">
-            <div className="header">
-              <h1 className="logo">ScriptScape</h1>
-              <p className="tagline">Alphabet Test</p>
-            </div>
-            
-            <div className="card fade-in">
-              <div className="progress-bar">
-                <div className="progress-fill" style={{width: `${((testIndex + 1) / testCharacters.length) * 100}%`}}></div>
-              </div>
-              <div className="progress-text">
-                {testIndex + 1} / {testCharacters.length}
-              </div>
-
-              <div className="character-display">
-                <div className="character">{currentChar.character}</div>
-              </div>
-
-              {feedback && (
-                <div className={`feedback ${feedback === 'correct' || feedback === 'close' ? 'correct' : 'incorrect'}`}>
-                  {feedback === 'correct' ? '✓ Correct!' : 
-                   feedback === 'close' ? `✓ Close! Exact: ${currentChar.romanization}` :
-                   `✗ Correct answer: ${currentChar.romanization}`}
-                </div>
-              )}
-
-              {!feedback && (
-                <>
-                  <input 
-                    type="text"
-                    className="input-field"
-                    placeholder="Type romanization..."
-                    value={userAnswer}
-                    onChange={(e) => setUserAnswer(e.target.value)}
-                    onKeyPress={(e) => e.key === 'Enter' && handleTestSubmit()}
-                    autoFocus
-                  />
-                  <button 
-                    className="button button-primary" 
-                    onClick={handleTestSubmit}
-                    disabled={!userAnswer.trim()}
-                  >
-                    Submit
-                  </button>
-                </>
-              )}
-            </div>
-          </div>
-          </>
-        );
-      }
-
-      if (screen === 'completion') {
-        return (
-          <>
-            {renderFeedbackModal()}
-            <div className="app-container">
-            <div className="header">
-              <h1 className="logo">ScriptScape</h1>
-            </div>
-            
-            <div className="card fade-in">
-              <h2 style={{marginBottom: '16px', fontSize: '2rem', textAlign: 'center'}}>
-                Set Complete! 🎉
-              </h2>
-              <p style={{marginBottom: '24px', color: 'var(--text-secondary)', textAlign: 'center'}}>
-                You've reviewed 20 items. Ready to test your character knowledge?
-              </p>
-
-              <div className="stats-grid" style={{marginBottom: '24px'}}>
-                <div className="stat-box">
-                  <div className="stat-value">{userState.completed_sets_count + 1}</div>
-                  <div className="stat-label">Sets Completed</div>
-                </div>
-                <div className="stat-box">
-                  <div className="stat-value">{currentItems.length}</div>
-                  <div className="stat-label">Items Reviewed</div>
-                </div>
-              </div>
-
-              <button className="button button-primary" onClick={startAlphabetTest}>
-                Take Alphabet Test
-              </button>
-              <button className="button button-secondary" onClick={generateAnother20}>
-                Skip Test - Another 20 Items
-              </button>
-              <button className="button button-secondary" onClick={viewDashboard}>
-                📊 View Progress
-              </button>
-            </div>
-          </div>
-          </>
-        );
-      }
-
-      if (screen === 'dashboard') {
-        const vividChars = Object.keys(userState.character_confidence)
-          .filter(id => userState.character_confidence[id].vivid);
-        const testedChars = Object.keys(userState.character_confidence)
-          .filter(id => userState.character_confidence[id].total > 0);
-        
-        // Calculate weak characters for display
-        const weakChars = Object.keys(userState.character_confidence)
-          .filter(id => {
-            const conf = userState.character_confidence[id];
-            return conf.total > 0 && !conf.vivid;
-          })
-          .map(id => {
-            const conf = userState.character_confidence[id];
-            const char = HIRAGANA_DATA.characters.find(c => c.id === id);
-            return {
-              id,
-              character: char.character,
-              romanization: char.romanization,
-              accuracy: conf.total > 0 ? Math.round((conf.correct / conf.total) * 100) : 0,
-              attempts: conf.total
-            };
-          })
-          .sort((a, b) => a.accuracy - b.accuracy);
-
-        return (
-          <>
-            {renderFeedbackModal()}
-            <div className="app-container">
-            <div className="header">
-              <h1 className="logo">ScriptScape</h1>
-              <p className="tagline">Your Progress</p>
-            </div>
-            
-            <div className="card fade-in">
-              <h2 style={{marginBottom: '20px', fontSize: '1.8rem'}}>Learning Statistics</h2>
-              
-              <div className="stats-grid" style={{marginBottom: '24px'}}>
-                <div className="stat-box">
-                  <div className="stat-value">{userState.completed_sets_count}</div>
-                  <div className="stat-label">Sets Completed</div>
-                </div>
-                <div className="stat-box">
-                  <div className="stat-value">{vividChars.length}/71</div>
-                  <div className="stat-label">Characters Mastered</div>
-                </div>
-                <div className="stat-box">
-                  <div className="stat-value">{testedChars.length}/71</div>
-                  <div className="stat-label">Characters Tested</div>
-                </div>
-                <div className="stat-box">
-                  <div className="stat-value">{userState.mode}</div>
-                  <div className="stat-label">Current Mode</div>
-                </div>
-              </div>
-
-              <div style={{marginBottom: '16px'}}>
-                <h3 style={{fontSize: '1.2rem', marginBottom: '12px'}}>✅ Mastered Characters (80%+ accuracy):</h3>
-                <div style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '8px',
-                  fontSize: '1.5rem',
-                  lineHeight: '1.8',
-                  marginBottom: '24px'
-                }}>
-                  {vividChars.length > 0 ? (
-                    vividChars.map(charId => {
-                      const char = HIRAGANA_DATA.characters.find(c => c.id === charId);
-                      return <span key={charId} style={{opacity: 0.8}}>{char.character}</span>;
-                    })
-                  ) : (
-                    <p style={{color: 'var(--text-secondary)', fontSize: '1rem'}}>
-                      No characters mastered yet. Keep practicing!
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              {weakChars.length > 0 && (
-                <div style={{marginBottom: '24px'}}>
-                  <h3 style={{fontSize: '1.2rem', marginBottom: '12px'}}>⚠️ Needs Practice ({weakChars.length} characters):</h3>
-                  <div style={{
-                    background: 'var(--bg-primary)',
-                    padding: '16px',
-                    borderRadius: '12px',
-                    maxHeight: '300px',
-                    overflowY: 'auto'
-                  }}>
-                    {weakChars.map(char => (
-                      <div key={char.id} style={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        padding: '8px 0',
-                        borderBottom: '1px solid var(--border-light)'
-                      }}>
-                        <div style={{display: 'flex', alignItems: 'center', gap: '12px'}}>
-                          <span style={{fontSize: '1.5rem'}}>{char.character}</span>
-                          <span style={{color: 'var(--text-secondary)', fontSize: '0.9rem'}}>
-                            {char.romanization}
-                          </span>
-                        </div>
-                        <div style={{textAlign: 'right'}}>
-                          <div style={{fontWeight: 600, color: char.accuracy < 50 ? 'var(--accent-red)' : 'var(--text-secondary)'}}>
-                            {char.accuracy}%
-                          </div>
-                          <div style={{fontSize: '0.8rem', color: 'var(--text-secondary)'}}>
-                            {char.attempts} attempts
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                    {weakChars.length > 10 && (
-                      <p style={{marginTop: '12px', color: 'var(--text-secondary)', fontSize: '0.9rem', textAlign: 'center'}}>
-                        ...and {weakChars.length - 10} more
-                      </p>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              <button className="button button-primary" onClick={() => setScreen('mode_select')}>
-                Continue Learning
-              </button>
-              <button className="button button-secondary" onClick={startNewSession}>
-                Reset Progress
-              </button>
-            </div>
-          </div>
-          </>
-        );
-      }
-
-      // No screen matched, return null
-      return null;
-    }
-
-    // Render app
-    const root = ReactDOM.createRoot(document.getElementById('root'));
-    root.render(<App />);
-  </script>
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+</script>
 </body>
 </html>
